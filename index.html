@@ -2219,13 +2219,95 @@
       outline-style: solid !important;
     }
 
+
+    /* ==================== LOGOUT QUICK BUTTON & PWA INSTALL ==================== */
+    .side-logout-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      background: var(--danger-soft);
+      color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .side-logout-btn:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .icon-btn.danger {
+      border-color: rgba(225, 29, 72, 0.28);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-install-pwa {
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-install-pwa:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .pwa-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 12px 0 16px;
+    }
+
+    .pwa-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      line-height: 1.48;
+    }
+
+    .pwa-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     /* Responsive: Tablet Rail */
     @media (max-width: 1080px) and (min-width: 769px) {
       .sidebar { width: 82px; padding: 18px 10px; align-items: center; }
       .side-brand-text, .nav-item span:not(.nav-icon), .nav-badge, .side-user-meta, .side-credit { display: none; }
       .side-brand { padding: 4px 0 20px; justify-content: center; }
       .nav-item { justify-content: center; width: 52px; height: 50px; padding: 0; }
-      .side-user { padding: 8px; justify-content: center; }
+      .side-user { padding: 8px; flex-direction: column; gap: 8px; justify-content: center; }
       .bento-top, .grid-2 { grid-template-columns: 1fr; }
     }
 
@@ -2361,6 +2443,9 @@
         <button type="button" class="icon-btn" data-help="form_manual" title="Catat Manual" onclick="openTxModal()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
+        <button type="button" class="icon-btn danger" id="btn-logout-mobile" data-help="logout" title="Keluar Akun (Logout)" aria-label="Keluar Akun" onclick="logoutAccount()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
       </div>
     </header>
 
@@ -2419,6 +2504,9 @@
           <strong id="side-name">Pengguna</strong>
           <span id="side-email">email@dompetin.app</span>
         </div>
+        <button type="button" class="side-logout-btn" id="btn-logout-sidebar" data-help="logout" title="Keluar Akun (Logout)" aria-label="Keluar Akun" onclick="logoutAccount()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
       </div>
       <div class="side-credit">Dompetin &bull; Dibuat oleh <strong>Randi</strong></div>
     </aside>
@@ -2436,6 +2524,10 @@
             <p class="header-sub">Pantau arus kas, catat secepat chat, dan kelola target tabungan Anda.</p>
           </div>
           <div class="header-controls">
+            <button type="button" class="btn-install-pwa" id="btn-install-header" data-help="instal_pwa" onclick="triggerPwaInstall()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Instal ke HP</span>
+            </button>
             <button type="button" class="btn-secondary" data-help="asisten" onclick="openAssistantModal()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               <span>Panduan Pemula</span>
@@ -3033,7 +3125,7 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" style="flex:1;" onclick="saveProfileName()">Simpan Profil</button>
-              <button type="button" class="btn-danger" onclick="logoutAccount()">Keluar Akun</button>
+              <button type="button" class="btn-danger" data-help="logout" onclick="logoutAccount()">Keluar Akun</button>
             </div>
           </div>
 
@@ -3049,6 +3141,23 @@
               Ubah warna latar belakang secara live (terang berwarna, mode gelap, atau pilih warna Hex bebas) beserta gaya tulisan aplikasi.
             </p>
             <button type="button" class="btn-primary" onclick="openThemeDrawer()">Buka Panel Warna &amp; Tipografi</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;" id="pwa-settings-card" data-help="instal_pwa">
+          <div class="card-head">
+            <div>
+              <h3>Pasang Dompetin ke Layar Utama HP (Bebas Peringatan)</h3>
+              <p id="pwa-install-status">Instal langsung lewat browser tanpa peringatan sumber tidak dikenal / Play Protect</p>
+            </div>
+            <span id="pwa-status-pill" class="sync-pill">Siap Diinstal</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn-primary" style="flex:1;min-width:200px;" id="btn-install-settings" onclick="triggerPwaInstall()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Instal Aplikasi ke HP (1 Klik)
+            </button>
+            <button type="button" class="btn-secondary" onclick="openPwaGuideModal()">Lihat Panduan Instal</button>
           </div>
         </div>
 
@@ -3137,6 +3246,48 @@
         </div>
         <button type="submit" class="btn-primary">Simpan Transaksi</button>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI KELUAR AKUN (LOGOUT) ==================== -->
+  <div id="logout-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeLogoutModal()">
+    <div class="modal-box" style="max-width:410px;" role="dialog" aria-label="Konfirmasi Keluar Akun">
+      <div class="card-head">
+        <div>
+          <h3>Keluar dari Akun?</h3>
+          <p id="logout-email-preview">email@dompetin.app</p>
+        </div>
+        <button type="button" class="mini-action" onclick="closeLogoutModal()" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p style="font-size:0.85rem;line-height:1.55;color:var(--text-muted);margin:0 0 16px;">
+        Semua data transaksi, Safe Dana, dan pengaturan warna Anda tetap tersimpan aman di cloud. Demi keamanan perangkat bersama, <strong>Gemini API Key lokal</strong> di browser ini akan ikut dibersihkan saat keluar.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn-secondary" style="flex:1;" onclick="closeLogoutModal()">Batal</button>
+        <button type="button" class="btn-danger" style="flex:1;" id="btn-confirm-logout" onclick="performLogout()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Ya, Keluar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PANDUAN INSTAL PWA (BEBAS PERINGATAN ANDROID) ==================== -->
+  <div id="pwa-guide-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePwaGuideModal()">
+    <div class="modal-box" style="max-width:440px;" role="dialog" aria-label="Cara Instal Aplikasi Dompetin">
+      <div class="card-head">
+        <div>
+          <h3>Cara Instal Dompetin ke HP</h3>
+          <p>Layar penuh tanpa peringatan virus / Play Protect</p>
+        </div>
+        <button type="button" class="mini-action" onclick="closePwaGuideModal()" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="pwa-guide-content"></div>
+      <button type="button" class="btn-primary" onclick="closePwaGuideModal()">Mengerti</button>
     </div>
   </div>
 
@@ -3400,6 +3551,8 @@
       inspectMode: false,
       inspectTargetEl: null,
       currentExplainInfo: null,
+      deferredInstallPrompt: null,
+      isAppInstalled: false,
       unsubs: [],
       charts: { cashflow: null, category: null }
     };
@@ -3677,10 +3830,36 @@
       }
     });
 
-    async function logoutAccount() {
-      clearSubscriptions();
-      await fbAuth.signOut();
-      showToast("Berhasil keluar akun");
+    function logoutAccount() {
+      if (!state.user) return;
+      const emailEl = document.getElementById("logout-email-preview");
+      if (emailEl) emailEl.textContent = state.user.email || "Akun Dompetin";
+      document.getElementById("logout-modal").classList.remove("hidden");
+    }
+
+    function closeLogoutModal() {
+      document.getElementById("logout-modal").classList.add("hidden");
+    }
+
+    async function performLogout() {
+      const btn = document.getElementById("btn-confirm-logout");
+      if (btn) btn.disabled = true;
+      try {
+        closeLogoutModal();
+        clearSubscriptions();
+        // Bersihkan kunci lokal sensitif demi keamanan perangkat bersama
+        safeStorage.remove("dompetin_gemini_key");
+        const gk = document.getElementById("set-gemini-key");
+        if (gk) gk.value = "";
+        const pw = document.getElementById("auth-password");
+        if (pw) pw.value = "";
+        await fbAuth.signOut();
+        showToast("Berhasil keluar akun dengan aman");
+      } catch (err) {
+        showToast("Gagal keluar akun: " + (err && err.message ? err.message : err));
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     function clearSubscriptions() {
@@ -5248,7 +5427,6 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       const authorName = state.profile.displayName || state.user.displayName || (state.user.email || "Pengguna").split("@")[0];
       const payload = {
         uid: state.user.uid,
-        email: (state.user.email || "").toLowerCase(),
         authorName,
         type,
         title,
@@ -5428,7 +5606,6 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         const authorName = state.profile.displayName || state.user.displayName || (state.user.email || "Pengguna").split("@")[0];
         const payload = {
           uid: state.user.uid,
-          email: (state.user.email || "").toLowerCase(),
           authorName,
           type: "apresiasi",
           title: `Rating ${val} Bintang`,
@@ -5606,6 +5783,18 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         view: "dashboard",
         desc: "Mengaktifkan mode belajar di mana Anda bisa mengetuk tombol atau kartu mana saja di layar untuk membaca penjelasannya tanpa takut salah pencet.",
         example: "Tekan tombol Selesai di bagian atas layar kapan saja untuk kembali ke mode normal."
+      },
+      logout: {
+        title: "Tombol Keluar Akun (Logout)",
+        view: "dashboard",
+        desc: "Keluar dari akun Dompetin dengan aman. Data transaksi dan Safe Dana Anda tetap tersimpan di cloud, sedangkan Gemini API Key lokal di perangkat ini ikut dibersihkan agar aman jika HP dipakai bergantian.",
+        example: "Tersedia di pojok kanan atas layar HP, di samping nama akun pada sidebar, dan di menu Pengaturan."
+      },
+      instal_pwa: {
+        title: "Tombol Instal ke HP (1 Klik)",
+        view: "dashboard",
+        desc: "Memasang Dompetin langsung ke layar utama HP seperti aplikasi Play Store—berjalan layar penuh, otomatis update, dan bebas peringatan sumber tidak dikenal / Play Protect.",
+        example: "Buka link Dompetin di Chrome Android lalu tekan tombol Instal ke HP ini."
       }
     };
 
@@ -6170,10 +6359,109 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       }
     });
 
+    /* ==================== PWA 1-KLIK INSTALLER (BEBAS PERINGATAN ANDROID) ==================== */
+    function checkIsStandalone() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true ||
+        document.referrer.includes("android-app://")
+      );
+    }
+
+    function updatePwaInstallUI() {
+      state.isAppInstalled = checkIsStandalone();
+      const hdrBtn = document.getElementById("btn-install-header");
+      const setBtn = document.getElementById("btn-install-settings");
+      const statusTxt = document.getElementById("pwa-install-status");
+      const statusPill = document.getElementById("pwa-status-pill");
+
+      if (state.isAppInstalled) {
+        if (hdrBtn) hdrBtn.classList.add("hidden");
+        if (setBtn) {
+          setBtn.disabled = true;
+          setBtn.textContent = "Sudah Terpasang di Perangkat Ini";
+        }
+        if (statusTxt) statusTxt.textContent = "Aplikasi Dompetin sudah berjalan dalam mode terinstal (layar penuh).";
+        if (statusPill) statusPill.textContent = "Terinstal";
+      } else {
+        if (hdrBtn) hdrBtn.classList.remove("hidden");
+        if (setBtn) setBtn.disabled = false;
+        if (statusPill) statusPill.textContent = state.deferredInstallPrompt ? "Siap 1-Klik" : "Siap Diinstal";
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      updatePwaInstallUI();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      state.deferredInstallPrompt = null;
+      state.isAppInstalled = true;
+      updatePwaInstallUI();
+      showToast("Dompetin berhasil terpasang di layar utama HP!");
+    });
+
+    async function triggerPwaInstall() {
+      if (checkIsStandalone()) {
+        showToast("Dompetin sudah terpasang di perangkat ini");
+        return;
+      }
+
+      if (state.deferredInstallPrompt) {
+        try {
+          state.deferredInstallPrompt.prompt();
+          const choice = await state.deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            showToast("Memasang Dompetin ke layar utama...");
+          }
+          state.deferredInstallPrompt = null;
+          updatePwaInstallUI();
+          return;
+        } catch {}
+      }
+
+      openPwaGuideModal();
+    }
+
+    function openPwaGuideModal() {
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const box = document.getElementById("pwa-guide-content");
+
+      if (isIOS) {
+        box.innerHTML = `
+          <p style="font-size:0.83rem;color:var(--text-muted);margin:0 0 8px;">Di iPhone / iPad (Safari), ikuti 3 langkah ini:</p>
+          <div class="pwa-step-list">
+            <div class="pwa-step-item"><span class="pwa-step-num">1</span><span>Tekan tombol <strong>Bagikan (Share)</strong> berbentuk kotak dengan panah ke atas di bagian bawah Safari.</span></div>
+            <div class="pwa-step-item"><span class="pwa-step-num">2</span><span>Gulir ke bawah lalu pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong>.</span></div>
+            <div class="pwa-step-item"><span class="pwa-step-num">3</span><span>Tekan <strong>Tambah</strong>. Ikon Dompetin akan langsung tampil layar penuh di layar utama.</span></div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <p style="font-size:0.83rem;color:var(--text-muted);margin:0 0 8px;">Di HP Android (Google Chrome), ikuti 3 langkah cepat ini:</p>
+          <div class="pwa-step-list">
+            <div class="pwa-step-item"><span class="pwa-step-num">1</span><span>Pastikan Anda membuka link Dompetin menggunakan browser <strong>Google Chrome</strong>.</span></div>
+            <div class="pwa-step-item"><span class="pwa-step-num">2</span><span>Ketuk menu titik tiga (<strong>&#8942;</strong>) di pojok kanan atas Chrome.</span></div>
+            <div class="pwa-step-item"><span class="pwa-step-num">3</span><span>Pilih <strong>Instal aplikasi</strong> (atau <strong>Tambahkan ke layar utama</strong>), lalu tekan <strong>Instal</strong>. Bebas peringatan Play Protect dan otomatis ter-update.</span></div>
+          </div>
+        `;
+      }
+      document.getElementById("pwa-guide-modal").classList.remove("hidden");
+    }
+
+    function closePwaGuideModal() {
+      document.getElementById("pwa-guide-modal").classList.add("hidden");
+    }
+
     /* ==================== BOOTSTRAP ==================== */
     initSelectors();
     applyTheme(false);
     renderStarPicker("feed-star-picker", state.feedRating, "setFeedRating");
+    updatePwaInstallUI();
     initFirebase();
     scheduleSupportPopup();
 
