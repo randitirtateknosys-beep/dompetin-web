@@ -1469,10 +1469,343 @@
       font-size: 0.84rem;
     }
 
+
+    /* ==================== WELCOME BANNER & MAKER CREDIT ==================== */
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeUp 0.25s ease;
+    }
+
+    .welcome-banner-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .welcome-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .welcome-banner h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .welcome-banner p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .welcome-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .maker-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .auth-welcome-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .auth-welcome-box strong {
+      color: var(--text-main);
+    }
+
+    .side-credit {
+      text-align: center;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding-top: 4px;
+    }
+
+    .mobile-feed-btn {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    /* ==================== FEED (CATATAN & SARAN) ==================== */
+    .star-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-btn {
+      border: none;
+      background: transparent;
+      padding: 3px;
+      cursor: pointer;
+      color: var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .star-btn:hover { transform: scale(1.14); }
+    .star-btn.filled { color: #f59e0b; }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .feed-item {
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+    }
+
+    .feed-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feed-author {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .feed-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feed-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .feed-badge.saran { background: var(--accent-soft); color: var(--accent); }
+    .feed-badge.keluhan { background: var(--danger-soft); color: var(--danger); }
+    .feed-badge.apresiasi { background: var(--amber-soft); color: var(--amber); }
+    .feed-badge.catatan { background: var(--indigo-soft); color: var(--indigo); }
+
+    .feed-body {
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .dana-box {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.13), rgba(5, 150, 105, 0.12));
+      border: 1px solid rgba(14, 165, 233, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dana-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .dana-number {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* ==================== 5-SECOND SUPPORT & RATING NOTIFICATION ==================== */
+    .support-popup {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: calc(100% - 28px);
+      max-width: 392px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--accent);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.24);
+      z-index: 110;
+      animation: popupSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popupSlideIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .support-popup-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .support-popup-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .support-popup-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .support-popup h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+
+    .support-popup-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .support-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .support-close-btn:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .support-popup-msg {
+      margin: 0 0 12px;
+      font-size: 0.84rem;
+      line-height: 1.52;
+      color: var(--text-main);
+    }
+
+    .support-rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .support-popup-foot {
+      display: flex;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
     /* Responsive: Tablet Rail */
     @media (max-width: 1080px) and (min-width: 769px) {
       .sidebar { width: 82px; padding: 18px 10px; align-items: center; }
-      .side-brand-text, .nav-item span:not(.nav-icon), .nav-badge, .side-user-meta { display: none; }
+      .side-brand-text, .nav-item span:not(.nav-icon), .nav-badge, .side-user-meta, .side-credit { display: none; }
       .side-brand { padding: 4px 0 20px; justify-content: center; }
       .nav-item { justify-content: center; width: 52px; height: 50px; padding: 0; }
       .side-user { padding: 8px; justify-content: center; }
@@ -1511,6 +1844,14 @@
       .quick-send-btn { width: 45px; padding: 0; justify-content: center; }
       .tx-filter-grid { grid-template-columns: 1fr 1fr !important; }
       .tx-filter-grid #tx-search { grid-column: 1 / -1; }
+      .support-popup {
+        left: 12px;
+        right: 12px;
+        bottom: calc(82px + var(--safe-bottom));
+        max-width: none;
+        width: auto;
+      }
+      .welcome-banner { padding: 14px; }
     }
   </style>
 </head>
@@ -1531,6 +1872,10 @@
           <h1>Dompetin</h1>
           <p>Aplikasi Pintar Pengelola Keuangan</p>
         </div>
+      </div>
+
+      <div class="auth-welcome-box">
+        <strong>Selamat Datang di Dompetin!</strong> Aplikasi ini dibuat oleh <strong>Randi</strong> untuk membantu mencatat keuangan Anda. Jika ada keluhan atau saran, silakan isi di <strong>Kolom Feed (Catatan &amp; Saran)</strong>.
       </div>
 
       <div class="auth-tabs" role="tablist">
@@ -1579,7 +1924,11 @@
         </div>
         <strong>Dompetin</strong>
       </div>
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;gap:7px;align-items:center;">
+        <button type="button" class="mobile-feed-btn" title="Catatan & Saran (Feed)" onclick="switchView('feed')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Feed</span>
+        </button>
         <button type="button" class="icon-btn" title="Ubah Warna & Tema" onclick="openThemeDrawer()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
         </button>
@@ -1626,6 +1975,12 @@
           <span>Safe Dana</span>
         </button>
 
+        <button type="button" class="nav-item" data-view="feed" onclick="switchView('feed')" title="Catatan & Saran (Feed)">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          <span>Catatan &amp; Saran</span>
+          <span class="nav-badge">FEED</span>
+        </button>
+
         <button type="button" class="nav-item" data-view="settings" onclick="switchView('settings')" title="Pengaturan">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <span>Pengaturan</span>
@@ -1639,6 +1994,7 @@
           <span id="side-email">email@dompetin.app</span>
         </div>
       </div>
+      <div class="side-credit">Dompetin &bull; Dibuat oleh <strong>Randi</strong></div>
     </aside>
 
     <!-- Main Area -->
@@ -1659,6 +2015,33 @@
               <span>Ubah Warna &amp; Tema</span>
             </button>
           </div>
+        </div>
+
+        <!-- Sapaan Selamat Datang & Info Pembuat -->
+        <div class="welcome-banner" id="welcome-banner">
+          <div class="welcome-banner-left">
+            <div class="welcome-icon-box" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <h3 style="margin:0;">Selamat Datang di Dompetin!</h3>
+                <span class="maker-chip">Dibuat oleh Randi</span>
+              </div>
+              <p>
+                Terima kasih telah menggunakan <strong>Dompetin</strong>. Aplikasi pengelola keuangan pintar ini dibuat oleh <strong>Randi</strong> untuk memudahkan pencatatan harian Anda. Jika ada keluhan, masukan, atau saran pengembangan, silakan tulis langsung di <strong>Kolom Feed (Catatan &amp; Saran)</strong>.
+              </p>
+              <div class="welcome-actions">
+                <button type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.78rem;" onclick="switchView('feed')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  Isi Kolom Feed / Saran
+                </button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="mini-action" title="Tutup sapaan" aria-label="Tutup sapaan" onclick="document.getElementById('welcome-banner').classList.add('hidden')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
 
         <!-- Period Filter Bar -->
@@ -1770,7 +2153,7 @@
           <div class="quick-chat-top">
             <div class="quick-chat-label">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <span>Catat Cepat</span>
+              <span>Catat Cepat Seperti Telegram</span>
             </div>
             <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.75rem;" onclick="switchView('chat', true)">Buka Mode Chat Penuh</button>
           </div>
@@ -2017,6 +2400,126 @@
         </div>
       </section>
 
+      <!-- ==================== VIEW: CATATAN & SARAN (FEED) ==================== -->
+      <section id="view-feed" class="app-view hidden">
+        <div class="page-header">
+          <div>
+            <div class="greeting-row">
+              <h2 style="margin:0;">Catatan &amp; Saran (Kolom Feed)</h2>
+              <span class="maker-chip">Dibuat oleh Randi</span>
+            </div>
+            <p class="header-sub">Sampaikan keluhan, saran fitur baru, rating bintang, atau simpan catatan keuangan pribadi Anda.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Form Kirim Catatan / Keluhan / Saran -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Tulis ke Kolom Feed</h3>
+                <p>Masukan Anda sangat berarti untuk pengembangan Dompetin</p>
+              </div>
+            </div>
+
+            <form id="feed-form" onsubmit="handleSubmitFeed(event)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="field">
+                  <label for="feed-type">Kategori Kiriman</label>
+                  <select id="feed-type" class="input-base" onchange="onFeedTypeChange()">
+                    <option value="saran">Saran Fitur</option>
+                    <option value="keluhan">Keluhan / Bug</option>
+                    <option value="apresiasi">Apresiasi / Ulasan</option>
+                    <option value="catatan">Catatan Pribadi</option>
+                  </select>
+                </div>
+                <div class="field" id="feed-rating-field">
+                  <label>Rating Aplikasi</label>
+                  <div style="display:flex;align-items:center;gap:8px;height:44px;">
+                    <div class="star-picker" id="feed-star-picker" role="radiogroup" aria-label="Rating bintang"></div>
+                    <span class="mono" id="feed-rating-text" style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">5/5</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="feed-title">Judul Singkat (Opsional)</label>
+                <input type="text" id="feed-title" class="input-base" placeholder="Contoh: Tambah fitur pengingat tagihan" />
+              </div>
+
+              <div class="field">
+                <label for="feed-message">Isi Catatan / Keluhan / Saran</label>
+                <textarea id="feed-message" class="input-base" rows="4" required placeholder="Tulis keluhan, saran perbaikan, atau catatan Anda di sini..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary" id="btn-feed-submit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Kirim ke Kolom Feed
+              </button>
+            </form>
+          </div>
+
+          <!-- Info Pembuat & Dukungan DANA -->
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Tentang Pembuat Aplikasi</h3>
+                  <p>Dompetin &mdash; Aplikasi Pintar Pengelola Keuangan</p>
+                </div>
+              </div>
+              <p style="font-size:0.85rem;line-height:1.6;color:var(--text-muted);margin:0 0 12px;">
+                Halo! Aplikasi <strong>Dompetin</strong> dirancang dan dibuat oleh <strong>Randi</strong> agar pencatatan keuangan harian bisa semudah mengirim chat dan foto struk.
+              </p>
+              <p style="font-size:0.84rem;line-height:1.6;color:var(--text-muted);margin:0;">
+                Semua <strong>Keluhan &amp; Saran</strong> yang dikirim melalui Kolom Feed akan dibaca untuk pembaruan versi berikutnya. Sementara kategori <strong>Catatan Pribadi</strong> tersimpan privat khusus di akun Anda sendiri.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-head" style="margin-bottom:10px;">
+                <div>
+                  <h3>Dukung Pengembangan Dompetin</h3>
+                  <p>Jika aplikasi ini bermanfaat untuk Anda</p>
+                </div>
+              </div>
+              <p style="font-size:0.83rem;line-height:1.55;color:var(--text-muted);margin:0 0 12px;">
+                Beri <strong>rating bintang 5</strong> bila Anda menyukai Dompetin, dan jika berkenan mendukung biaya server &amp; pengembangan selanjutnya, Anda dapat berdonasi melalui:
+              </p>
+              <div class="dana-box">
+                <div>
+                  <div class="dana-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    DANA Support (Randi)
+                  </div>
+                  <div class="dana-number mono">085178520505</div>
+                </div>
+                <button type="button" class="btn-secondary" style="padding:8px 12px;font-size:0.78rem;" onclick="copyDanaNumber()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Salin Nomor
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Kolom Feed -->
+        <div class="card">
+          <div class="card-head" style="flex-wrap:wrap;">
+            <div>
+              <h3>Kolom Feed (Riwayat Catatan &amp; Saran)</h3>
+              <p id="feed-count-text">0 kiriman tampil</p>
+            </div>
+            <div class="period-pills">
+              <button type="button" class="period-btn active" data-feed-filter="all" onclick="setFeedFilter('all')">Semua</button>
+              <button type="button" class="period-btn" data-feed-filter="public" onclick="setFeedFilter('public')">Keluhan &amp; Saran</button>
+              <button type="button" class="period-btn" data-feed-filter="catatan" onclick="setFeedFilter('catatan')">Catatan Pribadi</button>
+            </div>
+          </div>
+          <div id="feed-list-container" class="feed-list"></div>
+        </div>
+      </section>
+
       <!-- ==================== VIEW: SETTINGS ==================== -->
       <section id="view-settings" class="app-view hidden">
         <div class="page-header">
@@ -2108,6 +2611,19 @@
               Ubah warna latar belakang secara live (terang berwarna, mode gelap, atau pilih warna Hex bebas) beserta gaya tulisan aplikasi.
             </p>
             <button type="button" class="btn-primary" onclick="openThemeDrawer()">Buka Panel Warna &amp; Tipografi</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Catatan, Saran &amp; Dukungan Aplikasi</h3>
+              <p>Dompetin dibuat oleh Randi &bull; Support DANA: <span class="mono">085178520505</span></p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" style="flex:1;min-width:180px;" onclick="switchView('feed')">Buka Kolom Feed (Catatan &amp; Saran)</button>
+            <button type="button" class="btn-secondary" onclick="copyDanaNumber()">Salin DANA 085178520505</button>
           </div>
         </div>
       </section>
@@ -2224,6 +2740,46 @@
     </div>
   </div>
 
+  <!-- ==================== NOTIFIKASI 5 DETIK: RATING & SUPPORT DANA ==================== -->
+  <aside id="support-popup" class="support-popup hidden" role="dialog" aria-label="Rating dan Dukungan Dompetin">
+    <div class="support-popup-head">
+      <div class="support-popup-title-wrap">
+        <div class="support-popup-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div>
+          <h4>Suka dengan Dompetin?</h4>
+          <div class="support-popup-sub">Dibuat oleh Randi &bull; Terima kasih sudah memakai</div>
+        </div>
+      </div>
+      <button type="button" class="support-close-btn" onclick="dismissSupportPopup()" aria-label="Tutup notifikasi" title="Tutup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <p class="support-popup-msg">
+      Jika Anda suka dengan aplikasi ini, yuk beri <strong>rating bintang 5</strong>! Jika Anda ingin support pengembangan Dompetin, silakan ke <strong>DANA 085178520505</strong>. Terima kasih!
+    </p>
+
+    <div class="support-rating-row">
+      <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);" id="popup-rating-label">Beri Rating:</span>
+      <div class="star-picker" id="popup-star-picker" role="radiogroup" aria-label="Pilih rating bintang"></div>
+    </div>
+
+    <div class="dana-box" style="padding:10px 12px;">
+      <div>
+        <div class="dana-badge">DANA Support</div>
+        <div class="dana-number mono" style="font-size:0.96rem;">085178520505</div>
+      </div>
+      <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:0.75rem;" onclick="copyDanaNumber()">Salin</button>
+    </div>
+
+    <div class="support-popup-foot">
+      <button type="button" class="btn-primary" style="padding:9px 12px;font-size:0.81rem;" onclick="openFeedFromSupportPopup()">Tulis Saran di Feed</button>
+      <button type="button" class="btn-secondary" style="padding:9px 12px;font-size:0.81rem;" onclick="dismissSupportPopup()">Nanti Saja</button>
+    </div>
+  </aside>
+
   <script>
     /* ==================== CONFIG & STATE ==================== */
     const FIREBASE_CONFIG = {
@@ -2306,6 +2862,14 @@
         font: safeStorage.get("dompetin_font", "editorial")
       },
       chatMessages: [],
+      publicFeeds: [],
+      privateFeeds: [],
+      feedFilter: "all",
+      feedRating: 5,
+      popupRating: 5,
+      supportPopupClosed: false,
+      supportPopupScheduled: false,
+      supportPopupTimer: null,
       unsubs: [],
       charts: { cashflow: null, category: null }
     };
@@ -2461,7 +3025,7 @@
       if (state.user) renderCharts();
 
       if (saveCloud && state.user && fbDb) {
-        fbDb.collection("users").document(state.user.uid).set({
+        fbDb.collection("users").doc(state.user.uid).set({
           themeBg: bg,
           themeAccent: acc.name,
           fontStyle: fontObj.id
@@ -2562,7 +3126,7 @@
           const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
           const displayName = name || email.split("@")[0];
           await cred.user.updateProfile({ displayName });
-          await fbDb.collection("users").document(cred.user.uid).set({
+          await fbDb.collection("users").doc(cred.user.uid).set({
             email: email.toLowerCase(),
             displayName,
             themeBg: state.theme.bg,
@@ -2629,7 +3193,7 @@
     }
 
     function subscribeUserData(user) {
-      const userRef = fbDb.collection("users").document(user.uid);
+      const userRef = fbDb.collection("users").doc(user.uid);
 
       // 1. Profile, theme, & Telegram status (auto-init for new users)
       const uProfile = userRef.onSnapshot(async (snap) => {
@@ -2715,7 +3279,53 @@
         renderAll();
       });
 
-      state.unsubs.push(uProfile, uTx, uSafe);
+      // 4. Private notes & fallback feedback (users/{uid}/notes_feed)
+      const uPrivFeed = userRef.collection("notes_feed").onSnapshot((snap) => {
+        const list = [];
+        snap.forEach((doc) => {
+          const item = doc.data() || {};
+          list.push({
+            id: doc.id,
+            scope: "private",
+            type: item.type || "catatan",
+            title: item.title || "",
+            message: item.message || "",
+            rating: Number(item.rating) || 0,
+            authorName: item.authorName || state.profile.displayName || user.displayName || "Anda",
+            uid: item.uid || user.uid,
+            createdAtMs: item.created_at && item.created_at.toMillis ? item.created_at.toMillis() : (item.createdAtMs || 0)
+          });
+        });
+        state.privateFeeds = list;
+        renderFeedList();
+      }, () => {});
+
+      // 5. Public feedbacks collection (Keluhan & Saran untuk Randi)
+      const uPubFeed = fbDb.collection("feedbacks").onSnapshot((snap) => {
+        const list = [];
+        snap.forEach((doc) => {
+          const item = doc.data() || {};
+          list.push({
+            id: doc.id,
+            scope: "public",
+            type: item.type || "saran",
+            title: item.title || "",
+            message: item.message || "",
+            rating: Number(item.rating) || 0,
+            authorName: item.authorName || "Pengguna Dompetin",
+            uid: item.uid || "",
+            createdAtMs: item.created_at && item.created_at.toMillis ? item.created_at.toMillis() : (item.createdAtMs || 0)
+          });
+        });
+        state.publicFeeds = list;
+        renderFeedList();
+      }, () => {
+        // Fallback otomatis bila rules koleksi 'feedbacks' belum dipublish
+        state.publicFeeds = [];
+        renderFeedList();
+      });
+
+      state.unsubs.push(uProfile, uTx, uSafe, uPrivFeed, uPubFeed);
     }
 
     /* ==================== NAVIGATION ==================== */
@@ -2738,6 +3348,9 @@
       } else if (viewName === "safedana") {
         runSafeCalc();
         renderSafeDana();
+      } else if (viewName === "feed") {
+        renderStarPicker("feed-star-picker", state.feedRating, "setFeedRating");
+        renderFeedList();
       }
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -3074,10 +3687,10 @@
       };
       if (!payload.title || payload.amount <= 0) return;
 
-      const col = fbDb.collection("users").document(state.user.uid).collection("transactions");
+      const col = fbDb.collection("users").doc(state.user.uid).collection("transactions");
       try {
         if (editId) {
-          await col.document(editId).update(payload);
+          await col.doc(editId).update(payload);
           let chatUpdated = false;
           state.chatMessages.forEach(m => {
             if (m.tx && m.tx.id === editId) {
@@ -3105,7 +3718,7 @@
     async function deleteTransaction(txId, silent = false) {
       if (!state.user || !txId) return false;
       try {
-        await fbDb.collection("users").document(state.user.uid).collection("transactions").document(txId).delete();
+        await fbDb.collection("users").doc(state.user.uid).collection("transactions").doc(txId).delete();
         if (!silent) showToast("Transaksi dihapus");
         return true;
       } catch (err) {
@@ -3616,7 +4229,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       }
 
       // 4. Save all parsed items to Cloud Firestore
-      const col = fbDb.collection("users").document(state.user.uid).collection("transactions");
+      const col = fbDb.collection("users").doc(state.user.uid).collection("transactions");
       let lastSaved = null;
       let lastMsgId = null;
 
@@ -3777,7 +4390,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
           };
           if (item.amount <= 0) throw new Error("Nominal pada struk tidak terbaca jelas.");
 
-          const docRef = await fbDb.collection("users").document(state.user.uid).collection("transactions").add({
+          const docRef = await fbDb.collection("users").doc(state.user.uid).collection("transactions").add({
             ...item,
             source: "web_photo_ai",
             created_at: firebase.firestore.FieldValue.serverTimestamp()
@@ -3854,7 +4467,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       const targetDate = document.getElementById("sd-date").value || "";
       if (!name || target <= 0) return;
 
-      await fbDb.collection("users").document(state.user.uid).collection("safe_dana").add({
+      await fbDb.collection("users").doc(state.user.uid).collection("safe_dana").add({
         name, target, current, targetDate,
         created_at: firebase.firestore.FieldValue.serverTimestamp()
       });
@@ -3917,7 +4530,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       if (val === null) return;
       const add = Math.round(Number(val.replace(/[^\d]/g, "")) || 0);
       if (add <= 0) return;
-      await fbDb.collection("users").document(state.user.uid).collection("safe_dana").document(id).update({
+      await fbDb.collection("users").doc(state.user.uid).collection("safe_dana").doc(id).update({
         current: current + add
       });
       showToast(`Tabungan bertambah ${formatRp(add)}`);
@@ -3925,7 +4538,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
 
     async function deleteSafeDana(id) {
       if (!confirm("Hapus target Safe Dana ini?")) return;
-      await fbDb.collection("users").document(state.user.uid).collection("safe_dana").document(id).delete();
+      await fbDb.collection("users").doc(state.user.uid).collection("safe_dana").doc(id).delete();
       showToast("Target Safe Dana dihapus");
     }
 
@@ -3964,7 +4577,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
 
         const expiresAt = firebase.firestore.Timestamp.fromDate(new Date(Date.now() + 10 * 60 * 1000));
-        await fbDb.collection("telegram_pair_codes").document(code).set({
+        await fbDb.collection("telegram_pair_codes").doc(code).set({
           uid: state.user.uid,
           email: (state.user.email || "").toLowerCase(),
           used: false,
@@ -3972,7 +4585,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
           created_at: firebase.firestore.FieldValue.serverTimestamp()
         });
 
-        await fbDb.collection("users").document(state.user.uid).set({
+        await fbDb.collection("users").doc(state.user.uid).set({
           telegram_bot_username: rawUser
         }, { merge: true });
 
@@ -4004,16 +4617,265 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       if (!state.user) return;
       const name = document.getElementById("set-display-name").value.trim();
       if (!name) return;
-      await fbDb.collection("users").document(state.user.uid).set({ displayName: name }, { merge: true });
+      await fbDb.collection("users").doc(state.user.uid).set({ displayName: name }, { merge: true });
       await state.user.updateProfile({ displayName: name }).catch(() => {});
       updateUserChrome(name, state.user.email || "");
       showToast("Nama profil diperbarui");
     }
 
+    /* ==================== FEED (CATATAN & SARAN) & 5-SEC SUPPORT POPUP ==================== */
+    const STAR_SVG_FILLED = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+    const STAR_SVG_EMPTY = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+    const STAR_MINI_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+
+    function renderStarPicker(containerId, activeVal, fnName) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      let out = "";
+      for (let i = 1; i <= 5; i++) {
+        const filled = i <= activeVal;
+        out += `<button type="button" class="star-btn ${filled ? "filled" : ""}" aria-label="${i} bintang" onclick="${fnName}(${i})">${filled ? STAR_SVG_FILLED : STAR_SVG_EMPTY}</button>`;
+      }
+      wrap.innerHTML = out;
+    }
+
+    function setFeedRating(val) {
+      state.feedRating = val;
+      renderStarPicker("feed-star-picker", val, "setFeedRating");
+      const txt = document.getElementById("feed-rating-text");
+      if (txt) txt.textContent = `${val}/5`;
+    }
+
+    function onFeedTypeChange() {
+      const t = document.getElementById("feed-type").value;
+      const rf = document.getElementById("feed-rating-field");
+      if (rf) rf.classList.toggle("hidden", t === "catatan");
+    }
+
+    async function handleSubmitFeed(e) {
+      e.preventDefault();
+      if (!state.user) return;
+      const type = document.getElementById("feed-type").value;
+      const title = document.getElementById("feed-title").value.trim();
+      const message = document.getElementById("feed-message").value.trim();
+      if (!message) return;
+
+      const btn = document.getElementById("btn-feed-submit");
+      btn.disabled = true;
+
+      const authorName = state.profile.displayName || state.user.displayName || (state.user.email || "Pengguna").split("@")[0];
+      const payload = {
+        uid: state.user.uid,
+        email: (state.user.email || "").toLowerCase(),
+        authorName,
+        type,
+        title,
+        message,
+        rating: type === "catatan" ? 0 : state.feedRating,
+        createdAtMs: Date.now(),
+        created_at: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        if (type === "catatan") {
+          await fbDb.collection("users").doc(state.user.uid).collection("notes_feed").add(payload);
+        } else {
+          // Simpan ke koleksi publik 'feedbacks' agar terbaca oleh Randi; fallback ke users/{uid}/notes_feed jika rules belum dibuka
+          try {
+            await fbDb.collection("feedbacks").add(payload);
+          } catch (pubErr) {
+            await fbDb.collection("users").doc(state.user.uid).collection("notes_feed").add(payload);
+          }
+        }
+        document.getElementById("feed-form").reset();
+        setFeedRating(5);
+        onFeedTypeChange();
+        showToast(type === "catatan" ? "Catatan pribadi disimpan" : "Terima kasih! Masukan Anda terkirim ke Kolom Feed");
+      } catch (err) {
+        showToast("Gagal mengirim: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function setFeedFilter(f) {
+      state.feedFilter = f;
+      document.querySelectorAll("[data-feed-filter]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-feed-filter") === f);
+      });
+      renderFeedList();
+    }
+
+    function feedTypeMeta(t) {
+      const m = {
+        saran: { label: "Saran Fitur", cls: "saran" },
+        keluhan: { label: "Keluhan / Bug", cls: "keluhan" },
+        apresiasi: { label: "Apresiasi", cls: "apresiasi" },
+        catatan: { label: "Catatan Pribadi", cls: "catatan" }
+      };
+      return m[t] || m.saran;
+    }
+
+    function formatFeedTime(ms) {
+      if (!ms) return "Baru saja";
+      const d = new Date(ms);
+      return `${String(d.getDate()).padStart(2, "0")} ${MONTHS_ID[d.getMonth()].slice(0, 3)} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function renderFeedList() {
+      const box = document.getElementById("feed-list-container");
+      const countEl = document.getElementById("feed-count-text");
+      if (!box) return;
+
+      const combined = [...state.publicFeeds, ...state.privateFeeds].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      const filtered = combined.filter(item => {
+        if (state.feedFilter === "catatan") return item.type === "catatan";
+        if (state.feedFilter === "public") return item.type !== "catatan";
+        return true;
+      });
+
+      if (countEl) countEl.textContent = `${filtered.length} kiriman tampil`;
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty-box">Belum ada kiriman di Kolom Feed ini. Jadilah yang pertama menulis catatan atau saran untuk Randi!</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(item => {
+        const meta = feedTypeMeta(item.type);
+        const isMine = state.user && item.uid === state.user.uid;
+        const starsHtml = item.rating > 0
+          ? `<span style="display:inline-flex;align-items:center;gap:2px;margin-left:6px;">${STAR_MINI_SVG.repeat(Math.min(5, item.rating))}</span>`
+          : "";
+        return `
+          <div class="feed-item">
+            <div class="feed-item-head">
+              <div class="feed-author">
+                <div class="feed-avatar">${esc((item.authorName || "P").charAt(0).toUpperCase())}</div>
+                <div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:0.88rem;">${esc(item.authorName)}</strong>
+                    <span class="feed-badge ${meta.cls}">${meta.label}</span>
+                    ${starsHtml}
+                  </div>
+                  <div style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">${formatFeedTime(item.createdAtMs)}</div>
+                </div>
+              </div>
+              ${isMine ? `
+                <button type="button" class="mini-action del" title="Hapus kiriman" onclick="deleteFeedItem('${esc(item.scope)}','${esc(item.id)}')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                </button>
+              ` : ""}
+            </div>
+            ${item.title ? `<div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">${esc(item.title)}</div>` : ""}
+            <div class="feed-body">${esc(item.message)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function deleteFeedItem(scope, id) {
+      if (!state.user || !id) return;
+      try {
+        if (scope === "public") {
+          await fbDb.collection("feedbacks").doc(id).delete();
+        } else {
+          await fbDb.collection("users").doc(state.user.uid).collection("notes_feed").doc(id).delete();
+        }
+        showToast("Kiriman dihapus");
+      } catch (err) {
+        showToast("Gagal menghapus: " + err.message);
+      }
+    }
+
+    function copyDanaNumber() {
+      const nomor = "085178520505";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(nomor)
+          .then(() => showToast("Nomor DANA 085178520505 disalin!"))
+          .catch(() => fallbackCopyText(nomor));
+      } else {
+        fallbackCopyText(nomor);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Nomor DANA 085178520505 disalin!"); } catch {}
+      ta.remove();
+    }
+
+    function scheduleSupportPopup() {
+      // Hanya dijadwalkan 1x saat aplikasi dibuka; jika ditutup lewat ikon X, tidak akan muncul lagi sampai aplikasi dibuka ulang
+      if (state.supportPopupScheduled || state.supportPopupClosed) return;
+      state.supportPopupScheduled = true;
+      renderStarPicker("popup-star-picker", state.popupRating, "selectPopupRating");
+      state.supportPopupTimer = setTimeout(() => {
+        if (state.supportPopupClosed) return;
+        const pop = document.getElementById("support-popup");
+        if (pop) pop.classList.remove("hidden");
+      }, 5000);
+    }
+
+    function dismissSupportPopup() {
+      state.supportPopupClosed = true;
+      if (state.supportPopupTimer) {
+        clearTimeout(state.supportPopupTimer);
+        state.supportPopupTimer = null;
+      }
+      const pop = document.getElementById("support-popup");
+      if (pop) pop.classList.add("hidden");
+    }
+
+    async function selectPopupRating(val) {
+      state.popupRating = val;
+      renderStarPicker("popup-star-picker", val, "selectPopupRating");
+      const lbl = document.getElementById("popup-rating-label");
+      if (lbl) lbl.textContent = `Rating Anda: ${val}/5`;
+      showToast(`Terima kasih atas rating ${val} bintang untuk Dompetin!`);
+
+      // Simpan otomatis ke Feed jika pengguna sedang login
+      if (state.user && fbDb) {
+        const authorName = state.profile.displayName || state.user.displayName || (state.user.email || "Pengguna").split("@")[0];
+        const payload = {
+          uid: state.user.uid,
+          email: (state.user.email || "").toLowerCase(),
+          authorName,
+          type: "apresiasi",
+          title: `Rating ${val} Bintang`,
+          message: `Memberikan rating ${val}/5 bintang untuk aplikasi Dompetin.`,
+          rating: val,
+          createdAtMs: Date.now(),
+          created_at: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        try {
+          await fbDb.collection("feedbacks").add(payload);
+        } catch {
+          await fbDb.collection("users").doc(state.user.uid).collection("notes_feed").add(payload).catch(() => {});
+        }
+      }
+    }
+
+    function openFeedFromSupportPopup() {
+      dismissSupportPopup();
+      if (state.user) {
+        setFeedRating(state.popupRating || 5);
+        switchView("feed");
+      } else {
+        showToast("Silakan masuk akun terlebih dahulu untuk mengisi Kolom Feed");
+      }
+    }
+
     /* ==================== BOOTSTRAP ==================== */
     initSelectors();
     applyTheme(false);
+    renderStarPicker("feed-star-picker", state.feedRating, "setFeedRating");
     initFirebase();
+    scheduleSupportPopup();
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
