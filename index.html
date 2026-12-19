@@ -1802,6 +1802,423 @@
       margin-top: 11px;
     }
 
+
+    /* ==================== ASISTEN DOMPETIN (SMART GUIDE & TOUR) ==================== */
+    .assistant-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      height: 48px;
+      padding: 0 16px 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      z-index: 75;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+    }
+
+    .assistant-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.28);
+    }
+
+    .assistant-fab:active { transform: scale(0.97); }
+
+    .assistant-fab-pulse {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Assistant Hub Modal / Sheet */
+    .assistant-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 105;
+    }
+
+    .assistant-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .assistant-head {
+      padding: 18px 20px 14px;
+      background: linear-gradient(135deg, var(--hero-from), var(--hero-mid));
+      color: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .assistant-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .assistant-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .assistant-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #fff;
+    }
+
+    .assistant-head p {
+      margin: 3px 0 0;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .assistant-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .assistant-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .assistant-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .assistant-mode-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--bg-surface-2);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+    }
+
+    .assistant-mode-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .assistant-mode-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .assistant-mode-card strong {
+      font-size: 0.88rem;
+      display: block;
+    }
+
+    .assistant-mode-card span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .assistant-context-box {
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(5, 150, 105, 0.24);
+    }
+
+    .assistant-context-box strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .assistant-context-box p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .assistant-voice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+    }
+
+    .voice-switch {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .voice-switch.on {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+    }
+
+    .guide-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .guide-card-title {
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .guide-card-desc {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .guide-card-example {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .guide-card-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Spotlight Overlay & Tour Card */
+    .tour-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      z-index: 125;
+      pointer-events: auto;
+    }
+
+    .tour-spotlight {
+      position: fixed;
+      z-index: 126;
+      border-radius: 16px;
+      border: 3px solid #10b981;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.58), 0 0 0 6px rgba(16, 185, 129, 0.32);
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tour-card {
+      position: fixed;
+      z-index: 128;
+      width: 365px;
+      max-width: calc(100vw - 24px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--accent);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.35);
+      animation: fadeUp 0.2s ease;
+    }
+
+    .tour-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tour-step-pill {
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tour-progress {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-color);
+      overflow: hidden;
+      margin-bottom: 11px;
+    }
+
+    .tour-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--indigo));
+      transition: width 0.25s ease;
+    }
+
+    .tour-card h4 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+    }
+
+    .tour-card p {
+      margin: 0 0 9px;
+      font-size: 0.83rem;
+      line-height: 1.54;
+      color: var(--text-muted);
+    }
+
+    .tour-tip {
+      font-size: 0.77rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border-left: 3px solid var(--accent);
+      margin-bottom: 12px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .tour-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Mode Tunjuk & Tanya (Inspect Banner) */
+    .inspect-banner {
+      position: fixed;
+      top: calc(10px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 580px;
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      color: #ffffff;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      border-radius: 16px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 130;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.34);
+      animation: fadeUp 0.2s ease;
+    }
+
+    .inspect-banner-text {
+      font-size: 0.8rem;
+      line-height: 1.38;
+    }
+
+    body.inspect-mode-active [data-help] {
+      outline: 2px dashed rgba(16, 185, 129, 0.65) !important;
+      outline-offset: 2px;
+      cursor: help !important;
+    }
+
+    body.inspect-mode-active [data-help]:hover {
+      outline-color: #10b981 !important;
+      outline-style: solid !important;
+    }
+
     /* Responsive: Tablet Rail */
     @media (max-width: 1080px) and (min-width: 769px) {
       .sidebar { width: 82px; padding: 18px 10px; align-items: center; }
@@ -1852,6 +2269,15 @@
         width: auto;
       }
       .welcome-banner { padding: 14px; }
+      .assistant-fab {
+        right: 14px;
+        bottom: calc(82px + var(--safe-bottom));
+        height: 44px;
+        padding: 0 14px 0 10px;
+        font-size: 0.8rem;
+      }
+      .assistant-mode-grid { grid-template-columns: 1fr; }
+      .assistant-panel { max-height: 90dvh; border-radius: 20px; }
     }
   </style>
 </head>
@@ -1925,14 +2351,14 @@
         <strong>Dompetin</strong>
       </div>
       <div style="display:flex;gap:7px;align-items:center;">
-        <button type="button" class="mobile-feed-btn" title="Catatan & Saran (Feed)" onclick="switchView('feed')">
+        <button type="button" class="mobile-feed-btn" data-help="menu_feed" title="Catatan & Saran (Feed)" onclick="switchView('feed')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span>Feed</span>
         </button>
-        <button type="button" class="icon-btn" title="Ubah Warna & Tema" onclick="openThemeDrawer()">
+        <button type="button" class="icon-btn" id="btn-theme-mobile" data-help="tema" title="Ubah Warna & Tema" onclick="openThemeDrawer()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
         </button>
-        <button type="button" class="icon-btn" title="Catat Manual" onclick="openTxModal()">
+        <button type="button" class="icon-btn" data-help="form_manual" title="Catat Manual" onclick="openTxModal()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
       </div>
@@ -1954,34 +2380,34 @@
       </div>
 
       <nav class="nav-list">
-        <button type="button" class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')" title="Ringkasan">
+        <button type="button" class="nav-item active" data-view="dashboard" data-help="menu_dashboard" onclick="switchView('dashboard')" title="Ringkasan">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
           <span>Ringkasan</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="chat" onclick="switchView('chat')" title="Chat Cepat & Scan">
+        <button type="button" class="nav-item" data-view="chat" data-help="menu_chat" onclick="switchView('chat')" title="Chat Cepat & Scan">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
           <span>Chat Cepat</span>
           <span class="nav-badge">BARU</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="transactions" onclick="switchView('transactions')" title="Transaksi">
+        <button type="button" class="nav-item" data-view="transactions" data-help="menu_transactions" onclick="switchView('transactions')" title="Transaksi">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
           <span>Transaksi</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="safedana" onclick="switchView('safedana')" title="Safe Dana">
+        <button type="button" class="nav-item" data-view="safedana" data-help="menu_safedana" onclick="switchView('safedana')" title="Safe Dana">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></span>
           <span>Safe Dana</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="feed" onclick="switchView('feed')" title="Catatan & Saran (Feed)">
+        <button type="button" class="nav-item" data-view="feed" data-help="menu_feed" onclick="switchView('feed')" title="Catatan & Saran (Feed)">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
           <span>Catatan &amp; Saran</span>
           <span class="nav-badge">FEED</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="settings" onclick="switchView('settings')" title="Pengaturan">
+        <button type="button" class="nav-item" data-view="settings" data-help="menu_settings" onclick="switchView('settings')" title="Pengaturan">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <span>Pengaturan</span>
         </button>
@@ -2010,7 +2436,11 @@
             <p class="header-sub">Pantau arus kas, catat secepat chat, dan kelola target tabungan Anda.</p>
           </div>
           <div class="header-controls">
-            <button type="button" class="btn-secondary" onclick="openThemeDrawer()">
+            <button type="button" class="btn-secondary" data-help="asisten" onclick="openAssistantModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Panduan Pemula</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btn-theme-desktop" data-help="tema" onclick="openThemeDrawer()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
               <span>Ubah Warna &amp; Tema</span>
             </button>
@@ -2032,7 +2462,15 @@
                 Terima kasih telah menggunakan <strong>Dompetin</strong>. Aplikasi pengelola keuangan pintar ini dibuat oleh <strong>Randi</strong> untuk memudahkan pencatatan harian Anda. Jika ada keluhan, masukan, atau saran pengembangan, silakan tulis langsung di <strong>Kolom Feed (Catatan &amp; Saran)</strong>.
               </p>
               <div class="welcome-actions">
-                <button type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.78rem;" onclick="switchView('feed')">
+                <button type="button" class="btn-primary" style="width:auto;padding:7px 13px;font-size:0.78rem;" data-help="asisten" onclick="startGuidedTour()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                  Mulai Panduan Pemula
+                </button>
+                <button type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.78rem;" data-help="mode_tunjuk" onclick="startInspectMode()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+                  Tunjuk Tombol
+                </button>
+                <button type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.78rem;" data-help="menu_feed" onclick="switchView('feed')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                   Isi Kolom Feed / Saran
                 </button>
@@ -2045,7 +2483,7 @@
         </div>
 
         <!-- Period Filter Bar -->
-        <div class="period-bar">
+        <div class="period-bar" id="tour-period-bar" data-help="filter_periode">
           <div class="period-pills">
             <button type="button" class="period-btn" data-period="today" onclick="setPeriod('today')">Hari Ini</button>
             <button type="button" class="period-btn active" data-period="month" onclick="setPeriod('month')">Bulan Ini</button>
@@ -2064,7 +2502,7 @@
 
         <!-- Bento Top: Hero + 4 KPIs -->
         <div class="bento-top">
-          <div class="hero-card">
+          <div class="hero-card" id="tour-hero-card" data-help="hero_saldo">
             <div class="hero-top-row">
               <span class="hero-label">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -2074,23 +2512,23 @@
             </div>
             <div class="hero-balance mono" id="hero-total-balance">Rp 0</div>
             <div class="hero-actions">
-              <button type="button" class="hero-btn primary" onclick="switchView('chat', true)">
+              <button type="button" class="hero-btn primary" data-help="menu_chat" onclick="switchView('chat', true)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 Catat Chat
               </button>
-              <button type="button" class="hero-btn" onclick="triggerChatPhotoScan()">
+              <button type="button" class="hero-btn" data-help="scan_struk" onclick="triggerChatPhotoScan()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                 Scan Struk
               </button>
-              <button type="button" class="hero-btn" onclick="openTxModal()">
+              <button type="button" class="hero-btn" data-help="form_manual" onclick="openTxModal()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Form Manual
               </button>
             </div>
           </div>
 
-          <div class="kpi-grid">
-            <div class="kpi-card kpi-in">
+          <div class="kpi-grid" id="tour-kpi-grid">
+            <div class="kpi-card kpi-in" data-help="kpi_pemasukan">
               <div class="kpi-head">
                 <span class="kpi-title">Pemasukan</span>
                 <div class="kpi-icon" style="background:linear-gradient(135deg,#10b981,#059669);">
@@ -2104,7 +2542,7 @@
               </div>
             </div>
 
-            <div class="kpi-card kpi-out">
+            <div class="kpi-card kpi-out" data-help="kpi_pengeluaran">
               <div class="kpi-head">
                 <span class="kpi-title">Pengeluaran</span>
                 <div class="kpi-icon" style="background:linear-gradient(135deg,#f43f5e,#e11d48);">
@@ -2118,7 +2556,7 @@
               </div>
             </div>
 
-            <div class="kpi-card kpi-ratio">
+            <div class="kpi-card kpi-ratio" data-help="kpi_rasio">
               <div class="kpi-head">
                 <span class="kpi-title">Rasio Tabungan</span>
                 <div class="kpi-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
@@ -2132,7 +2570,7 @@
               </div>
             </div>
 
-            <div class="kpi-card kpi-safe">
+            <div class="kpi-card kpi-safe" data-help="kpi_safedana">
               <div class="kpi-head">
                 <span class="kpi-title">Total Safe Dana</span>
                 <div class="kpi-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">
@@ -2149,7 +2587,7 @@
         </div>
 
         <!-- Inline Quick Chat Bar (Telegram-style right on Dashboard!) -->
-        <div class="quick-chat-card">
+        <div class="quick-chat-card" id="tour-quick-chat" data-help="catat_cepat">
           <div class="quick-chat-top">
             <div class="quick-chat-label">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2225,7 +2663,7 @@
 
       <!-- ==================== VIEW: CHAT CEPAT (TELEGRAM STYLE) ==================== -->
       <section id="view-chat" class="app-view hidden">
-        <div class="chat-shell">
+        <div class="chat-shell" id="tour-chat-shell">
           <div class="chat-header">
             <div class="chat-header-left">
               <div class="chat-bot-avatar">
@@ -2254,9 +2692,9 @@
             <button type="button" class="suggest-pill" onclick="sendQuickPrompt('hari ini')">Ringkasan Hari Ini</button>
           </div>
 
-          <form class="chat-composer" id="chat-form" onsubmit="handleChatSubmit(event)">
+          <form class="chat-composer" id="chat-form" data-help="chat_composer" onsubmit="handleChatSubmit(event)">
             <input type="file" id="chat-photo-input" accept="image/*" capture="environment" class="hidden" onchange="handleChatPhotoSelected(event)" />
-            <button type="button" class="chat-round-btn" title="Kirim / Foto Struk" onclick="document.getElementById('chat-photo-input').click()">
+            <button type="button" class="chat-round-btn" data-help="scan_struk" title="Kirim / Foto Struk" onclick="document.getElementById('chat-photo-input').click()">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
             <textarea id="chat-input" class="chat-textarea" rows="1" placeholder='Ketik misal: "beli gorengan 5rb" atau "saldo"...'></textarea>
@@ -2275,7 +2713,7 @@
             <p class="header-sub">Cari, filter, ubah, atau ekspor catatan keuangan Anda.</p>
           </div>
           <div class="header-controls">
-            <button type="button" class="btn-secondary" onclick="exportTransactionsCSV()">
+            <button type="button" class="btn-secondary" data-help="ekspor_csv" onclick="exportTransactionsCSV()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Ekspor CSV
             </button>
@@ -2287,7 +2725,7 @@
         </div>
 
         <div class="card" style="margin-bottom:14px;">
-          <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;" class="tx-filter-grid">
+          <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;" class="tx-filter-grid" id="tour-tx-filter" data-help="filter_transaksi">
             <input type="search" id="tx-search" class="input-base" placeholder="Cari judul atau catatan..." oninput="renderTransactions()" />
             <select id="tx-filter-type" class="input-base" onchange="renderTransactions()">
               <option value="all">Semua Tipe</option>
@@ -2326,7 +2764,7 @@
 
         <div class="grid-2-eq">
           <!-- Kalkulator 2 Mode -->
-          <div class="card">
+          <div class="card" id="tour-safedana-calc" data-help="kalkulator_safedana">
             <div class="card-head">
               <div>
                 <h3>Kalkulator Target Menabung</h3>
@@ -2422,7 +2860,7 @@
               </div>
             </div>
 
-            <form id="feed-form" onsubmit="handleSubmitFeed(event)">
+            <form id="feed-form" data-help="form_feed" onsubmit="handleSubmitFeed(event)">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div class="field">
                   <label for="feed-type">Kategori Kiriman</label>
@@ -2548,7 +2986,7 @@
             </div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-primary" style="flex:1;" id="btn-link-tg" onclick="connectTelegramOneClick()">
+              <button type="button" class="btn-primary" style="flex:1;" id="btn-link-tg" data-help="telegram_1klik" onclick="connectTelegramOneClick()">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 Hubungkan ke Bot Telegram (1 Klik)
               </button>
@@ -2568,7 +3006,7 @@
             </div>
             <div class="field">
               <label for="set-gemini-key">Gemini API Key (Opsional untuk foto struk di web)</label>
-              <input type="password" id="set-gemini-key" class="input-base mono" placeholder="AIzaSy..." autocomplete="off" />
+              <input type="password" id="set-gemini-key" data-help="gemini_key" class="input-base mono" placeholder="AIzaSy..." autocomplete="off" />
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
               <button type="button" class="btn-primary" style="flex:1;" onclick="saveGeminiKey()">Simpan API Key</button>
@@ -2631,29 +3069,29 @@
 
     <!-- Android Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Navigasi Utama">
-      <button type="button" class="bnav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+      <button type="button" class="bnav-btn active" data-view="dashboard" data-help="menu_dashboard" onclick="switchView('dashboard')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
         <span>Ringkasan</span>
       </button>
 
-      <button type="button" class="bnav-btn" data-view="transactions" onclick="switchView('transactions')">
+      <button type="button" class="bnav-btn" data-view="transactions" data-help="menu_transactions" onclick="switchView('transactions')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         <span>Transaksi</span>
       </button>
 
       <div class="bnav-fab-wrap">
-        <button type="button" class="bnav-fab" data-view="chat" onclick="switchView('chat', true)" aria-label="Chat Cepat">
+        <button type="button" class="bnav-fab" data-view="chat" data-help="menu_chat" onclick="switchView('chat', true)" aria-label="Chat Cepat">
           <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </button>
         <span style="font-size:0.65rem;font-weight:800;color:var(--accent);margin-top:2px;">Chat</span>
       </div>
 
-      <button type="button" class="bnav-btn" data-view="safedana" onclick="switchView('safedana')">
+      <button type="button" class="bnav-btn" data-view="safedana" data-help="menu_safedana" onclick="switchView('safedana')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span>Safe Dana</span>
       </button>
 
-      <button type="button" class="bnav-btn" data-view="settings" onclick="switchView('settings')">
+      <button type="button" class="bnav-btn" data-view="settings" data-help="menu_settings" onclick="switchView('settings')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Atur</span>
       </button>
@@ -2738,6 +3176,91 @@
         <div style="display:flex;flex-direction:column;gap:8px;" id="font-preset-list"></div>
       </div>
     </div>
+  </div>
+
+  <!-- ==================== TOMBOL MELAYANG ASISTEN DOMPETIN ==================== -->
+  <button type="button" id="assistant-fab" class="assistant-fab hidden" onclick="openAssistantModal()" aria-label="Buka Asisten Dompetin">
+    <span class="assistant-fab-pulse" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </span>
+    <span>Asisten</span>
+  </button>
+
+  <!-- ==================== PANEL HUB ASISTEN DOMPETIN ==================== -->
+  <div id="assistant-modal" class="assistant-backdrop hidden" onclick="if(event.target===this) closeAssistantModal()">
+    <div class="assistant-panel" role="dialog" aria-label="Asisten Pintar Dompetin">
+      <div class="assistant-head">
+        <div class="assistant-head-left">
+          <div class="assistant-avatar" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v1H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3V5a3 3 0 0 0-3-3z"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><path d="M9 16c1.5 1 4.5 1 6 0"/></svg>
+          </div>
+          <div>
+            <h3>Asisten Pintar Dompetin</h3>
+            <p>Panduan ramah pemula untuk semua menu &amp; tombol</p>
+          </div>
+        </div>
+        <button type="button" class="assistant-close" onclick="closeAssistantModal()" aria-label="Tutup Asisten">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="assistant-body">
+        <div class="assistant-context-box" id="assistant-context-box">
+          <strong>Anda sedang di menu Ringkasan</strong>
+          <p>Pilih mode belajar di bawah ini atau cari fungsi tombol yang ingin Anda pahami.</p>
+        </div>
+
+        <div class="assistant-mode-grid">
+          <button type="button" class="assistant-mode-card" onclick="closeAssistantModal();startGuidedTour()">
+            <div class="assistant-mode-icon" style="background:linear-gradient(135deg,#10b981,#059669);">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            </div>
+            <strong>Tur Interaktif (10 Langkah)</strong>
+            <span>Asisten akan menyorot tiap menu &amp; tombol satu per satu secara otomatis.</span>
+          </button>
+
+          <button type="button" class="assistant-mode-card" onclick="closeAssistantModal();startInspectMode()">
+            <div class="assistant-mode-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+            </div>
+            <strong>Mode Tunjuk Tombol</strong>
+            <span>Ketuk tombol atau kartu mana saja di layar untuk langsung tahu fungsinya.</span>
+          </button>
+        </div>
+
+        <div class="assistant-voice-bar">
+          <div>
+            <strong style="display:block;font-size:0.82rem;">Bacakan Penjelasan dengan Suara</strong>
+            <span style="font-size:0.73rem;color:var(--text-muted);">Asisten membacakan panduan dalam Bahasa Indonesia</span>
+          </div>
+          <button type="button" id="btn-voice-toggle" class="voice-switch" onclick="toggleAssistantVoice()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span id="voice-toggle-label">Mati</span>
+          </button>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="assistant-search">Cari Fungsi Menu atau Tombol</label>
+          <input type="search" id="assistant-search" class="input-base" placeholder='Ketik misal: "scan struk", "telegram", "safe dana", "minus"...' oninput="renderAssistantGuideList()" />
+        </div>
+
+        <div id="assistant-guide-list" class="guide-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SPOTLIGHT TOUR & MODE TUNJUK OVERLAY ==================== -->
+  <div id="tour-backdrop" class="tour-backdrop hidden" onclick="handleTourBackdropClick()"></div>
+  <div id="tour-spotlight" class="tour-spotlight hidden"></div>
+  <div id="tour-card" class="tour-card hidden" role="dialog" aria-label="Panduan Asisten Dompetin"></div>
+
+  <!-- Banner Mode Tunjuk Tombol -->
+  <div id="inspect-banner" class="inspect-banner hidden">
+    <div class="inspect-banner-text">
+      <strong>Mode Tunjuk Tombol Aktif</strong><br />
+      Ketuk menu, kartu, atau tombol bergaris putus-putus untuk melihat penjelasannya.
+    </div>
+    <button type="button" class="btn-primary" style="width:auto;padding:7px 13px;font-size:0.78rem;flex-shrink:0;" onclick="stopInspectMode()">Selesai</button>
   </div>
 
   <!-- ==================== NOTIFIKASI 5 DETIK: RATING & SUPPORT DANA ==================== -->
@@ -2870,6 +3393,13 @@
       supportPopupClosed: false,
       supportPopupScheduled: false,
       supportPopupTimer: null,
+      currentView: "dashboard",
+      assistantVoice: safeStorage.get("dompetin_voice", "0") === "1",
+      tourActive: false,
+      tourStep: 0,
+      inspectMode: false,
+      inspectTargetEl: null,
+      currentExplainInfo: null,
       unsubs: [],
       charts: { cashflow: null, category: null }
     };
@@ -3165,11 +3695,15 @@
       if (!user) {
         document.getElementById("auth-view").classList.remove("hidden");
         document.getElementById("app-shell").classList.add("hidden");
+        document.getElementById("assistant-fab").classList.add("hidden");
+        endGuidedTour();
+        stopInspectMode();
         return;
       }
 
       document.getElementById("auth-view").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
+      updateAssistantFabVisibility();
 
       const fallbackName = user.displayName || (user.email ? user.email.split("@")[0] : "Pengguna");
       updateUserChrome(fallbackName, user.email || "");
@@ -3330,6 +3864,7 @@
 
     /* ==================== NAVIGATION ==================== */
     function switchView(viewName, focusChat = false) {
+      state.currentView = viewName;
       document.querySelectorAll(".app-view").forEach(el => el.classList.add("hidden"));
       const target = document.getElementById(`view-${viewName}`);
       if (target) target.classList.remove("hidden");
@@ -4162,12 +4697,59 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         `;
       }
 
-      if (low === "bantuan" || low === "/help" || low === "help") {
-        return `<strong>Cara Pakai Chat Cepat:</strong><br>
+      if (low === "bantuan" || low === "/help" || low === "help" || low === "panduan" || low === "cara pakai" || low === "tur") {
+        return `<strong>Asisten Dompetin Siap Membantu!</strong><br>
           1. Catat pengeluaran: <code>beli gorengan 5rb</code>, <code>bensin 50rb kemarin</code><br>
           2. Catat pemasukan: <code>gajian 6jt</code>, <code>dapat bonus 500rb</code><br>
-          3. Banyak sekaligus (pisahkan baris):<br><code>gorengan 5rb<br>es teh 4rb</code><br>
-          4. Cek ringkasan: ketik <code>saldo</code> atau <code>hari ini</code>.`;
+          3. Cek ringkasan: ketik <code>saldo</code> atau <code>hari ini</code>.<br>
+          4. Tanya fitur: coba ketik <code>fungsi safe dana</code>, <code>cara scan struk</code>, atau <code>cara hubungkan telegram</code>.
+          <div class="chat-receipt-actions">
+            <button type="button" class="chat-chip-btn" onclick="startGuidedTour()">Mulai Tur Interaktif</button>
+            <button type="button" class="chat-chip-btn" onclick="openAssistantModal()">Buka Kamus Fitur</button>
+          </div>`;
+      }
+
+      if (/(safe\s*dana|target\s*tabungan)/i.test(low) && !/\d/.test(low)) {
+        return `<strong>Apa itu Safe Dana?</strong><br>
+          Menu untuk merencanakan target tabungan seperti dana darurat, beli HP, atau liburan. Dilengkapi <strong>Kalkulator 2 Mode</strong> (hitung berapa bulan tercapai atau berapa rupiah nabung per hari/bulan).
+          <div class="chat-receipt-actions">
+            <button type="button" class="chat-chip-btn" onclick="switchView('safedana')">Buka Safe Dana</button>
+          </div>`;
+      }
+
+      if (/(scan|foto\s*struk|kamera)/i.test(low) && !/\d/.test(low)) {
+        return `<strong>Cara Scan Foto Struk Otomatis:</strong><br>
+          1. Tekan ikon <strong>kamera</strong> di sebelah kiri kotak ketik ini.<br>
+          2. Foto struk belanja atau pilih dari galeri.<br>
+          3. Pastikan <strong>Gemini API Key</strong> sudah diisi di menu <em>Pengaturan</em> (atau kirim foto langsung ke Bot Telegram Dompetin).
+          <div class="chat-receipt-actions">
+            <button type="button" class="chat-chip-btn" onclick="document.getElementById('chat-photo-input').click()">Foto Struk Sekarang</button>
+            <button type="button" class="chat-chip-btn" onclick="switchView('settings')">Buka Pengaturan</button>
+          </div>`;
+      }
+
+      if (/(telegram|hubungkan\s*bot)/i.test(low) && !/\d/.test(low)) {
+        return `<strong>Cara Hubungkan Bot Telegram (1 Klik):</strong><br>
+          Buka menu <strong>Pengaturan</strong> → isi username bot Telegram Anda (tanpa @) → klik <strong>Hubungkan ke Bot Telegram (1 Klik)</strong> → tekan <strong>Start</strong> di Telegram. Semua foto struk &amp; chat dari Telegram akan otomatis masuk ke sini!
+          <div class="chat-receipt-actions">
+            <button type="button" class="chat-chip-btn" onclick="switchView('settings')">Buka Pengaturan Telegram</button>
+          </div>`;
+      }
+
+      if (/(warna|tema|gelap|dark\s*mode|font|tulisan)/i.test(low) && !/\d/.test(low)) {
+        return `<strong>Cara Mengubah Warna &amp; Tema:</strong><br>
+          Anda bisa memilih warna terang, mode gelap, warna bebas (Hex), dan gaya tulisan. Pengaturan tersimpan otomatis ke akun Anda.
+          <div class="chat-receipt-actions">
+            <button type="button" class="chat-chip-btn" onclick="openThemeDrawer()">Buka Panel Warna</button>
+          </div>`;
+      }
+
+      if (/(minus|saldo\s*aneh|saldo\s*beda|transaksi\s*hilang)/i.test(low)) {
+        return `<strong>Kenapa Total Saldo Bisa Berbeda dengan Bulan Ini?</strong><br>
+          Kartu <strong>Total Saldo Keseluruhan</strong> menghitung transaksi dari <em>semua waktu</em>, sedangkan grafik &amp; daftar biasanya menampilkan <em>Bulan Ini</em> saja. Klik tombol <strong>Semua</strong> pada Filter Periode di Ringkasan untuk melihat semua transaksi lama.
+          <div class="chat-receipt-actions">
+            <button type="button" class="chat-chip-btn" onclick="switchView('dashboard');setPeriod('all')">Lihat Semua Periode</button>
+          </div>`;
       }
 
       return null;
@@ -4816,8 +5398,10 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       renderStarPicker("popup-star-picker", state.popupRating, "selectPopupRating");
       state.supportPopupTimer = setTimeout(() => {
         if (state.supportPopupClosed) return;
+        if (state.tourActive || state.inspectMode) return;
         const pop = document.getElementById("support-popup");
         if (pop) pop.classList.remove("hidden");
+        updateAssistantFabVisibility();
       }, 5000);
     }
 
@@ -4829,6 +5413,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       }
       const pop = document.getElementById("support-popup");
       if (pop) pop.classList.add("hidden");
+      updateAssistantFabVisibility();
     }
 
     async function selectPopupRating(val) {
@@ -4869,6 +5454,721 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         showToast("Silakan masuk akun terlebih dahulu untuk mengisi Kolom Feed");
       }
     }
+
+    /* ==================== ASISTEN PINTAR DOMPETIN (PANDUAN, TUR & MODE TUNJUK) ==================== */
+    const HELP_CATALOG = {
+      menu_dashboard: {
+        title: "Menu Ringkasan (Dashboard)",
+        view: "dashboard",
+        desc: "Halaman utama untuk melihat kondisi keuangan Anda secara cepat: Total Saldo, Pemasukan, Pengeluaran, grafik arus kas, dan kotak Catat Cepat.",
+        example: "Cocok dibuka setiap hari untuk memantau sisa uang dan kesehatan arus kas Anda."
+      },
+      hero_saldo: {
+        title: "Kartu Total Saldo Keseluruhan",
+        view: "dashboard",
+        desc: "Menampilkan total seluruh pemasukan dikurangi seluruh pengeluaran sejak awal Anda memakai Dompetin. Di dalamnya ada 3 tombol pintas: Catat Chat, Scan Struk, dan Form Manual.",
+        example: "Angka Arus Kas di pojok kanan atas kartu menunjukkan selisih masuk/keluar khusus di periode yang sedang dipilih."
+      },
+      filter_periode: {
+        title: "Filter Periode Waktu",
+        view: "dashboard",
+        desc: "Mengatur rentang data yang ditampilkan pada kartu KPI, grafik, dan daftar transaksi: Hari Ini, Bulan Ini, Tahun Ini, Custom (pilih tanggal sendiri), atau Semua.",
+        example: "Tips: Jika Total Saldo terlihat tidak cocok dengan transaksi bulan ini, klik Semua untuk mengecek transaksi di bulan lain."
+      },
+      kpi_pemasukan: {
+        title: "Kartu Pemasukan",
+        view: "dashboard",
+        desc: "Total seluruh uang masuk (gaji, bonus, usaha, transfer masuk) pada periode yang sedang dipilih, beserta jumlah transaksi dan rata-ratanya.",
+        example: "Akan bertambah otomatis saat Anda mengetik misal: gajian 5jt atau dapat bonus 300rb."
+      },
+      kpi_pengeluaran: {
+        title: "Kartu Pengeluaran",
+        view: "dashboard",
+        desc: "Total seluruh uang keluar (makan, bensin, belanja, tagihan) pada periode aktif, lengkap dengan persentasenya dibanding pemasukan.",
+        example: "Usahakan persentase pengeluaran tetap di bawah 80% dari pemasukan agar arus kas sehat."
+      },
+      kpi_rasio: {
+        title: "Kartu Rasio Tabungan",
+        view: "dashboard",
+        desc: "Mengukur berapa persen sisa uang dari pemasukan Anda setelah dikurangi pengeluaran. Status Sehat jika rasio mencapai 20% atau lebih.",
+        example: "Contoh: Pemasukan Rp 5 juta dan Pengeluaran Rp 3,5 juta -> Rasio Tabungan 30% (Sehat)."
+      },
+      kpi_safedana: {
+        title: "Kartu Total Safe Dana",
+        view: "dashboard",
+        desc: "Menampilkan gabungan dana yang sudah terkumpul di seluruh target tabungan Safe Dana Anda beserta persentase pencapaiannya.",
+        example: "Klik menu Safe Dana untuk menambah tabungan atau menghitung target baru."
+      },
+      catat_cepat: {
+        title: "Kotak Catat Cepat Seperti Telegram",
+        view: "dashboard",
+        desc: "Cara paling cepat mencatat keuangan tanpa mengisi formulir panjang. Cukup ketik kalimat biasa lalu tekan Catat — asisten langsung membaca nominal, kategori, dan menyimpannya.",
+        example: "Contoh ketikan: beli gorengan 5rb, isi bensin 50rb kemarin, gajian 6jt, atau ketik saldo."
+      },
+      menu_chat: {
+        title: "Menu Chat Cepat (Asisten Dompetin)",
+        view: "chat",
+        desc: "Ruang obrolan pencatat keuangan mirip Telegram langsung di dalam aplikasi. Setiap transaksi yang Anda ketik atau foto struk yang dikirim akan langsung dibalas kartu rincian beserta tombol Ubah dan Batalkan.",
+        example: "Anda bisa mengetik banyak item sekaligus dalam beberapa baris, atau ketik hari ini untuk ringkasan."
+      },
+      chat_composer: {
+        title: "Kolom Ketik Chat & Tombol Kamera",
+        view: "chat",
+        desc: "Ketik pengeluaran/pemasukan di kolom teks, tekan ikon kamera di kiri untuk foto struk belanja, lalu tekan tombol kirim di kanan.",
+        example: "Bisa juga menanyakan fitur di sini, misalnya ketik: cara scan struk atau fungsi safe dana."
+      },
+      scan_struk: {
+        title: "Tombol Scan Foto Struk AI",
+        view: "chat",
+        desc: "Membuka kamera HP atau galeri untuk memotret struk minimarket, restoran, atau kwitansi. AI Gemini akan membaca nama toko, total belanja, tanggal, dan kategorinya secara otomatis.",
+        example: "Pastikan Gemini API Key sudah diisi di Pengaturan, atau kirim foto struk lewat Bot Telegram yang terhubung."
+      },
+      form_manual: {
+        title: "Tombol Form Manual (+ Catat)",
+        view: "dashboard",
+        desc: "Membuka formulir standar jika Anda ingin mengisi tipe, judul, nominal, kategori, tanggal, dan catatan transaksi secara rinci satu per satu.",
+        example: "Cocok dipakai saat ingin memilih tanggal tertentu atau mengedit detail catatan."
+      },
+      menu_transactions: {
+        title: "Menu Transaksi (Buku Transaksi)",
+        view: "transactions",
+        desc: "Menampilkan seluruh riwayat pemasukan dan pengeluaran Anda secara lengkap. Bisa dicari berdasarkan kata kunci, difilter per kategori, diubah, dihapus, atau diunduh ke Excel (CSV).",
+        example: "Semua catatan dari Chat Cepat, Form Manual, dan Bot Telegram berkumpul rapi di sini."
+      },
+      filter_transaksi: {
+        title: "Pencarian & Filter Transaksi",
+        view: "transactions",
+        desc: "Gunakan kotak cari untuk menemukan transaksi tertentu (misal kopi atau bensin), lalu saring berdasarkan Tipe, Kategori, atau Periode.",
+        example: "Klik ikon pensil pada baris transaksi untuk mengubah nominal, atau ikon tong sampah untuk menghapus."
+      },
+      ekspor_csv: {
+        title: "Tombol Ekspor CSV (Excel)",
+        view: "transactions",
+        desc: "Mengunduh daftar transaksi yang sedang tampil menjadi file .csv agar bisa dibuka di Microsoft Excel atau Google Sheets untuk laporan pribadi.",
+        example: "Atur filter periode terlebih dahulu (misal Bulan Ini), lalu klik Ekspor CSV."
+      },
+      menu_safedana: {
+        title: "Menu Safe Dana (Target Tabungan)",
+        view: "safedana",
+        desc: "Fitur khusus untuk merencanakan dan memantau target tabungan seperti Dana Darurat, beli gadget, DP rumah, atau liburan.",
+        example: "Dilengkapi bar progres dan tombol + Tambah Tabungan setiap kali Anda menyisihkan uang."
+      },
+      kalkulator_safedana: {
+        title: "Kalkulator Target Menabung (2 Mode)",
+        view: "safedana",
+        desc: "Mode Hitung Waktu menghitung berapa bulan target tercapai dari kemampuan nabung bulanan Anda. Mode Hitung Setoran menghitung berapa rupiah harus ditabung per hari/minggu/bulan sesuai target tanggal.",
+        example: "Coba ubah angka Target Nominal dan lihat hasil hitungannya muncul otomatis secara langsung."
+      },
+      menu_feed: {
+        title: "Menu Catatan & Saran (Kolom Feed)",
+        view: "feed",
+        desc: "Tempat menyampaikan keluhan, saran fitur baru, atau rating bintang langsung untuk Randi (pembuat Dompetin), sekaligus menyimpan Catatan Pribadi Anda.",
+        example: "Pilih kategori Catatan Pribadi jika ingin catatan hanya terlihat oleh akun Anda sendiri."
+      },
+      form_feed: {
+        title: "Formulir Kirim Feed / Catatan",
+        view: "feed",
+        desc: "Pilih jenis kiriman (Saran Fitur, Keluhan/Bug, Apresiasi, atau Catatan Pribadi), beri rating bintang 1 sampai 5, tulis pesan Anda, lalu klik Kirim.",
+        example: "Di sebelahnya juga tersedia informasi dukungan pengembangan aplikasi melalui DANA."
+      },
+      menu_settings: {
+        title: "Menu Pengaturan & Integrasi",
+        view: "settings",
+        desc: "Pusat pengaturan akun Anda: menghubungkan Bot Telegram 1-Klik, mengisi Gemini API Key untuk scan foto struk, mengganti nama panggilan, warna tema, dan keluar akun.",
+        example: "Setiap pengguna baru otomatis mendapatkan ruang data dan pengaturan yang terpisah aman."
+      },
+      telegram_1klik: {
+        title: "Hubungkan Bot Telegram (1 Klik)",
+        view: "settings",
+        desc: "Menyambungkan akun Dompetin Anda dengan Bot Telegram secara otomatis tanpa perlu mengetik perintah manual. Cukup isi username bot (tanpa @), klik tombol ini, lalu tekan Start di Telegram.",
+        example: "Setelah terhubung, Anda bisa kirim foto struk di Telegram dan datanya langsung muncul real-time di aplikasi ini."
+      },
+      gemini_key: {
+        title: "Kolom Gemini API Key",
+        view: "settings",
+        desc: "Kunci opsional dari Google AI Studio agar fitur Scan Foto Struk AI bisa berjalan langsung dari kamera browser/APK. Untuk input chat teks biasa, API Key ini tidak wajib diisi.",
+        example: "API Key disimpan aman di perangkat Anda sendiri dan bisa dihapus kapan saja."
+      },
+      tema: {
+        title: "Tombol Ubah Warna & Tema",
+        view: "dashboard",
+        desc: "Mengubah warna latar belakang aplikasi (terang berwarna, mode gelap, atau pilih warna bebas kode Hex), warna aksen, dan gaya tulisan secara langsung.",
+        example: "Pilihan warna Anda otomatis tersimpan ke akun sehingga tetap sama saat dibuka di perangkat lain."
+      },
+      asisten: {
+        title: "Asisten Pintar Dompetin",
+        view: "dashboard",
+        desc: "Pemandu interaktif bawaan aplikasi untuk membantu pengguna baru mengenal fungsi setiap menu dan tombol, lengkap dengan Tur Langkah demi Langkah, Mode Tunjuk Tombol, dan fitur suara.",
+        example: "Anda bisa membukanya kapan saja lewat tombol Asisten di pojok kanan bawah."
+      },
+      mode_tunjuk: {
+        title: "Mode Tunjuk Tombol",
+        view: "dashboard",
+        desc: "Mengaktifkan mode belajar di mana Anda bisa mengetuk tombol atau kartu mana saja di layar untuk membaca penjelasannya tanpa takut salah pencet.",
+        example: "Tekan tombol Selesai di bagian atas layar kapan saja untuk kembali ke mode normal."
+      }
+    };
+
+    const VIEW_CONTEXT_INFO = {
+      dashboard: {
+        name: "Ringkasan (Dashboard)",
+        summary: "Di sini Anda melihat Total Saldo Keseluruhan, 4 kartu statistik keuangan, kotak Catat Cepat seperti Telegram, dan grafik arus kas.",
+        keys: ["hero_saldo", "catat_cepat", "filter_periode", "kpi_pemasukan", "kpi_pengeluaran", "kpi_rasio", "tema"]
+      },
+      chat: {
+        name: "Chat Cepat",
+        summary: "Ketik pengeluaran/pemasukan seperti chat biasa (misal: beli gorengan 5rb) atau tekan ikon kamera untuk scan foto struk.",
+        keys: ["chat_composer", "scan_struk", "menu_chat"]
+      },
+      transactions: {
+        name: "Buku Transaksi",
+        summary: "Semua riwayat transaksi tercatat di sini. Anda dapat mencari, menyaring per kategori, mengubah/menghapus, atau Ekspor CSV.",
+        keys: ["filter_transaksi", "ekspor_csv", "form_manual"]
+      },
+      safedana: {
+        name: "Safe Dana",
+        summary: "Hitung target menabung dengan Kalkulator 2 Mode lalu simpan target tabungan Anda agar progresnya terpantau otomatis.",
+        keys: ["kalkulator_safedana", "menu_safedana"]
+      },
+      feed: {
+        name: "Catatan & Saran (Kolom Feed)",
+        summary: "Sampaikan saran fitur, keluhan, atau rating untuk Randi (pembuat Dompetin), atau tulis Catatan Pribadi Anda.",
+        keys: ["form_feed", "menu_feed"]
+      },
+      settings: {
+        name: "Pengaturan & Integrasi",
+        summary: "Hubungkan Bot Telegram dalam 1 klik, atur Gemini API Key untuk scan foto struk, ubah profil, atau atur warna tema.",
+        keys: ["telegram_1klik", "gemini_key", "tema"]
+      }
+    };
+
+    const GUIDED_TOUR_STEPS = [
+      {
+        view: "dashboard",
+        selector: "#tour-hero-card",
+        title: "1. Total Saldo & Aksi Cepat",
+        desc: "Ini kartu utama Anda. Angka besar menampilkan Total Saldo Keseluruhan dari semua waktu. Tiga tombol di bawahnya adalah jalan pintas cepat untuk Catat Chat, Scan Struk, dan Form Manual.",
+        tip: "Paling mudah untuk pemula: klik tombol putih Catat Chat atau ketik langsung di kotak Catat Cepat."
+      },
+      {
+        view: "dashboard",
+        selector: "#tour-period-bar",
+        title: "2. Filter Periode Waktu",
+        desc: "Gunakan tombol ini untuk memilih rentang waktu laporan: Hari Ini, Bulan Ini, Tahun Ini, Custom, atau Semua.",
+        tip: "Penting: Jika Total Saldo berbeda dengan catatan bulan ini, klik Semua untuk melihat transaksi dari bulan atau tahun lain."
+      },
+      {
+        view: "dashboard",
+        selector: "#tour-kpi-grid",
+        title: "3. Empat Kartu Ringkasan (KPI)",
+        desc: "Pantau total Pemasukan, total Pengeluaran, Rasio Tabungan (sehat jika minimal 20%), dan jumlah tabungan Safe Dana yang sudah terkumpul.",
+        tip: "Semua angka diperbarui real-time setiap kali ada transaksi baru dari web maupun Bot Telegram."
+      },
+      {
+        view: "dashboard",
+        selector: "#tour-quick-chat",
+        title: "4. Catat Cepat Seperti Telegram",
+        desc: "Tidak perlu repot isi formulir! Ketik langsung kalimat biasa seperti beli gorengan 5rb atau gajian 6jt, lalu tekan Catat — asisten langsung mencatat dan membalas otomatis.",
+        tip: "Bisa juga ketik kata saldo untuk langsung mengecek ringkasan uang Anda."
+      },
+      {
+        view: "chat",
+        selector: "#chat-form",
+        title: "5. Mode Chat Penuh & Kamera Struk",
+        desc: "Di halaman Chat Cepat ini, Anda bisa mengetik transaksi satu per satu, memakai tombol saran cepat di atasnya, atau menekan ikon kamera di sebelah kiri untuk memfoto struk belanja.",
+        tip: "Salah ketik nominal? Setiap balasan asisten dilengkapi tombol Ubah dan Batalkan (Undo)."
+      },
+      {
+        view: "transactions",
+        selector: "#tour-tx-filter",
+        title: "6. Buku Transaksi & Ekspor CSV",
+        desc: "Seluruh riwayat catatan berkumpul rapi di sini. Gunakan kotak pencarian atau filter kategori untuk menemukan transaksi tertentu, dan tombol Ekspor CSV di atas untuk mengunduh ke Excel.",
+        tip: "Di sebelah kanan setiap transaksi ada ikon pensil (Ubah) dan tong sampah (Hapus)."
+      },
+      {
+        view: "safedana",
+        selector: "#tour-safedana-calc",
+        title: "7. Safe Dana & Kalkulator Tabungan",
+        desc: "Ingin menabung untuk Dana Darurat atau beli barang impian? Gunakan Kalkulator 2 Mode (Hitung Waktu atau Hitung Setoran), lalu simpan targetnya agar progresnya selalu terpantau.",
+        tip: "Setiap kali Anda menyisihkan uang, klik + Tambah Tabungan pada daftar target di bawah."
+      },
+      {
+        view: "feed",
+        selector: "#feed-form",
+        title: "8. Kolom Feed (Catatan & Saran)",
+        desc: "Punya keluhan, ide fitur baru, atau ingin memberi ulasan bintang 5 untuk Randi? Tulis di formulir ini! Anda juga bisa memilih Catatan Pribadi untuk catatan khusus milik Anda sendiri.",
+        tip: "Di menu ini juga tersedia informasi dukungan pengembangan aplikasi melalui DANA."
+      },
+      {
+        view: "settings",
+        selector: "#btn-link-tg",
+        title: "9. Hubungkan Bot Telegram 1-Klik",
+        desc: "Ingin mencatat sambil chatting di Telegram? Masukkan username bot Telegram Anda di atas tombol ini, klik Hubungkan ke Bot Telegram (1 Klik), lalu tekan Start di Telegram.",
+        tip: "Di sebelahnya ada kolom Gemini API Key (opsional) jika ingin scan foto struk langsung dari aplikasi web/Android."
+      },
+      {
+        view: "dashboard",
+        selector: "#btn-theme-desktop, #btn-theme-mobile",
+        title: "10. Ubah Warna Latar & Gaya Tulisan",
+        desc: "Buat Dompetin sesuai selera Anda! Pilih preset warna terang, mode gelap (Midnight Slate / Zamrud Malam), warna bebas Hex, dan gaya tulisan modern.",
+        tip: "Selesai! Kapan pun Anda lupa fungsi sebuah tombol, cukup klik tombol Asisten di pojok kanan bawah."
+      }
+    ];
+
+    function speakAssistantText(text, force = false) {
+      if ((!state.assistantVoice && !force) || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(text || "").replace(/<[^>]+>/g, " "));
+        utter.lang = "id-ID";
+        utter.rate = 1.02;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("id"));
+        if (idVoice) utter.voice = idVoice;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
+    function speakHelpKey(key) {
+      const it = HELP_CATALOG[key];
+      if (!it) return;
+      speakAssistantText(`${it.title}. ${it.desc}`, true);
+    }
+
+    function speakCurrentTourStep() {
+      const step = GUIDED_TOUR_STEPS[state.tourStep];
+      if (!step) return;
+      speakAssistantText(`${step.title}. ${step.desc} ${step.tip || ""}`, true);
+    }
+
+    function speakCurrentExplain() {
+      const info = state.currentExplainInfo;
+      if (!info) return;
+      speakAssistantText(`${info.title}. ${info.desc}`, true);
+    }
+
+    function handleTourBackdropClick() {
+      if (state.tourActive) {
+        endGuidedTour();
+      } else {
+        closeSingleExplain();
+      }
+    }
+
+    function stopAssistantVoice() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    function updateVoiceButtonUI() {
+      const btn = document.getElementById("btn-voice-toggle");
+      const lbl = document.getElementById("voice-toggle-label");
+      if (btn) btn.classList.toggle("on", state.assistantVoice);
+      if (lbl) lbl.textContent = state.assistantVoice ? "Aktif" : "Mati";
+    }
+
+    function toggleAssistantVoice() {
+      state.assistantVoice = !state.assistantVoice;
+      safeStorage.set("dompetin_voice", state.assistantVoice ? "1" : "0");
+      updateVoiceButtonUI();
+      if (state.assistantVoice) {
+        speakAssistantText("Halo! Suara Asisten Dompetin aktif. Saya siap memandu Anda.", true);
+        showToast("Suara Asisten diaktifkan");
+      } else {
+        stopAssistantVoice();
+        showToast("Suara Asisten dimatikan");
+      }
+    }
+
+    function updateAssistantFabVisibility() {
+      const fab = document.getElementById("assistant-fab");
+      if (!fab) return;
+      const pop = document.getElementById("support-popup");
+      const popOpen = pop && !pop.classList.contains("hidden");
+      const shouldShow = Boolean(state.user) && !popOpen && !state.tourActive && !state.inspectMode;
+      fab.classList.toggle("hidden", !shouldShow);
+    }
+
+    function openAssistantModal() {
+      stopInspectMode();
+      endGuidedTour();
+      updateVoiceButtonUI();
+      renderAssistantContext();
+      renderAssistantGuideList();
+      document.getElementById("assistant-modal").classList.remove("hidden");
+    }
+
+    function closeAssistantModal() {
+      stopAssistantVoice();
+      document.getElementById("assistant-modal").classList.add("hidden");
+    }
+
+    function renderAssistantContext() {
+      const box = document.getElementById("assistant-context-box");
+      if (!box) return;
+      const ctx = VIEW_CONTEXT_INFO[state.currentView] || VIEW_CONTEXT_INFO.dashboard;
+      box.innerHTML = `
+        <strong>Anda sedang di menu ${esc(ctx.name)}</strong>
+        <p>${esc(ctx.summary)}</p>
+      `;
+    }
+
+    function renderAssistantGuideList() {
+      const wrap = document.getElementById("assistant-guide-list");
+      if (!wrap) return;
+      const q = (document.getElementById("assistant-search")?.value || "").toLowerCase().trim();
+      const ctx = VIEW_CONTEXT_INFO[state.currentView] || VIEW_CONTEXT_INFO.dashboard;
+
+      const allEntries = Object.entries(HELP_CATALOG).map(([key, item]) => ({ key, ...item }));
+      let list;
+      if (q) {
+        list = allEntries.filter(it => `${it.title} ${it.desc} ${it.example}`.toLowerCase().includes(q));
+      } else {
+        const priority = ctx.keys || [];
+        const mainMenus = ["menu_dashboard", "menu_chat", "menu_transactions", "menu_safedana", "menu_feed", "menu_settings"];
+        const orderedKeys = [...new Set([...priority, ...mainMenus])];
+        list = orderedKeys.filter(k => HELP_CATALOG[k]).map(k => ({ key: k, ...HELP_CATALOG[k] }));
+      }
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-box">Tidak ditemukan panduan untuk kata kunci tersebut. Coba kata seperti "struk", "telegram", "safe dana", atau "warna".</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(item => `
+        <div class="guide-card">
+          <div class="guide-card-top">
+            <div class="guide-card-title">
+              <span class="sync-dot"></span>
+              <span>${esc(item.title)}</span>
+            </div>
+            <button type="button" class="mini-action" title="Bacakan penjelasan" onclick="speakHelpKey('${esc(item.key)}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+          </div>
+          <p class="guide-card-desc">${esc(item.desc)}</p>
+          ${item.example ? `<div class="guide-card-example">${esc(item.example)}</div>` : ""}
+          <div class="guide-card-actions">
+            <button type="button" class="chat-chip-btn" onclick="jumpToFeature('${esc(item.key)}')">Buka &amp; Tunjuk di Layar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function findVisibleElement(selector) {
+      const parts = selector.split(",").map(s => s.trim());
+      for (const sel of parts) {
+        const els = document.querySelectorAll(sel);
+        for (const el of els) {
+          const rect = el.getBoundingClientRect();
+          const style = window.getComputedStyle(el);
+          if (rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden") {
+            return el;
+          }
+        }
+      }
+      return null;
+    }
+
+    function jumpToFeature(helpKey) {
+      const info = HELP_CATALOG[helpKey];
+      if (!info) return;
+      closeAssistantModal();
+      if (info.view && info.view !== state.currentView) {
+        switchView(info.view);
+      }
+      setTimeout(() => {
+        const target = findVisibleElement(`[data-help="${helpKey}"]`);
+        if (target) {
+          showSingleExplainSpotlight(target, info, false);
+        } else {
+          showToast(`Anda berada di menu ${info.title}`);
+        }
+      }, 150);
+    }
+
+    /* ---------- SPOTLIGHT POSITIONING ENGINE ---------- */
+    function positionSpotlightAndCard(targetEl, cardEl) {
+      const spot = document.getElementById("tour-spotlight");
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (!targetEl) {
+        spot.classList.add("hidden");
+        cardEl.style.left = "50%";
+        cardEl.style.top = "50%";
+        cardEl.style.bottom = "auto";
+        cardEl.style.transform = "translate(-50%, -50%)";
+        return;
+      }
+
+      const rect = targetEl.getBoundingClientRect();
+      const pad = 6;
+      spot.style.left = Math.max(4, rect.left - pad) + "px";
+      spot.style.top = Math.max(4, rect.top - pad) + "px";
+      spot.style.width = Math.min(vw - 8, rect.width + pad * 2) + "px";
+      spot.style.height = Math.min(vh - 8, rect.height + pad * 2) + "px";
+      spot.classList.remove("hidden");
+
+      cardEl.style.transform = "none";
+      const cardRect = cardEl.getBoundingClientRect();
+      const cardH = cardRect.height || 240;
+      const cardW = cardRect.width || 350;
+
+      if (vw <= 768) {
+        cardEl.style.left = "12px";
+        cardEl.style.right = "12px";
+        cardEl.style.width = "auto";
+        if (rect.bottom > vh * 0.62) {
+          cardEl.style.top = "calc(14px + env(safe-area-inset-top, 0px))";
+          cardEl.style.bottom = "auto";
+        } else {
+          cardEl.style.top = "auto";
+          cardEl.style.bottom = "calc(14px + env(safe-area-inset-bottom, 0px))";
+        }
+      } else {
+        cardEl.style.right = "auto";
+        cardEl.style.width = "365px";
+        cardEl.style.bottom = "auto";
+
+        let top = rect.bottom + 16;
+        if (top + cardH > vh - 16) {
+          top = rect.top - cardH - 16;
+        }
+        if (top < 16) {
+          top = Math.max(16, Math.min(vh - cardH - 16, rect.top));
+        }
+
+        let left = rect.left;
+        if (left + cardW > vw - 16) left = vw - cardW - 16;
+        if (left < 16) left = 16;
+
+        cardEl.style.top = top + "px";
+        cardEl.style.left = left + "px";
+      }
+    }
+
+    /* ---------- GUIDED TOUR (10 LANGKAH) ---------- */
+    function startGuidedTour(stepIdx = 0) {
+      if (!state.user) return;
+      stopInspectMode();
+      dismissSupportPopup();
+      state.tourActive = true;
+      state.tourStep = Math.max(0, Math.min(GUIDED_TOUR_STEPS.length - 1, stepIdx));
+      updateAssistantFabVisibility();
+      renderGuidedTourStep();
+    }
+
+    function renderGuidedTourStep() {
+      if (!state.tourActive) return;
+      const step = GUIDED_TOUR_STEPS[state.tourStep];
+      const total = GUIDED_TOUR_STEPS.length;
+
+      if (step.view && state.currentView !== step.view) {
+        switchView(step.view);
+      }
+
+      document.getElementById("tour-backdrop").classList.remove("hidden");
+      const card = document.getElementById("tour-card");
+      const pct = Math.round(((state.tourStep + 1) / total) * 100);
+
+      card.innerHTML = `
+        <div class="tour-step-row">
+          <span class="tour-step-pill">Langkah ${state.tourStep + 1} dari ${total}</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="mini-action" title="Bacakan suara" onclick="speakCurrentTourStep()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button type="button" class="mini-action" title="Tutup tur" onclick="endGuidedTour()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tour-progress"><div class="tour-progress-fill" style="width:${pct}%"></div></div>
+        <h4>${esc(step.title)}</h4>
+        <p>${esc(step.desc)}</p>
+        <div class="tour-tip">${esc(step.tip)}</div>
+        <div class="tour-footer">
+          <button type="button" class="btn-secondary" style="padding:8px 12px;font-size:0.79rem;" onclick="${state.tourStep > 0 ? "prevGuidedTourStep()" : "endGuidedTour()"}">
+            ${state.tourStep > 0 ? "Sebelumnya" : "Lewati"}
+          </button>
+          <button type="button" class="btn-primary" style="width:auto;padding:8px 16px;font-size:0.81rem;" onclick="${state.tourStep < total - 1 ? "nextGuidedTourStep()" : "endGuidedTour(true)"}">
+            ${state.tourStep < total - 1 ? "Lanjut" : "Selesai & Mulai Pakai"}
+          </button>
+        </div>
+      `;
+      card.classList.remove("hidden");
+
+      setTimeout(() => {
+        if (!state.tourActive) return;
+        const targetEl = findVisibleElement(step.selector);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => {
+            if (state.tourActive) positionSpotlightAndCard(targetEl, card);
+          }, 260);
+        } else {
+          positionSpotlightAndCard(null, card);
+        }
+        speakAssistantText(`${step.title}. ${step.desc}`);
+      }, 90);
+    }
+
+    function nextGuidedTourStep() {
+      if (state.tourStep < GUIDED_TOUR_STEPS.length - 1) {
+        state.tourStep++;
+        renderGuidedTourStep();
+      } else {
+        endGuidedTour(true);
+      }
+    }
+
+    function prevGuidedTourStep() {
+      if (state.tourStep > 0) {
+        state.tourStep--;
+        renderGuidedTourStep();
+      }
+    }
+
+    function endGuidedTour(completed = false) {
+      state.tourActive = false;
+      stopAssistantVoice();
+      document.getElementById("tour-backdrop")?.classList.add("hidden");
+      document.getElementById("tour-spotlight")?.classList.add("hidden");
+      document.getElementById("tour-card")?.classList.add("hidden");
+      updateAssistantFabVisibility();
+      if (completed) showToast("Panduan selesai! Selamat mengelola keuangan dengan Dompetin.");
+    }
+
+    /* ---------- MODE TUNJUK & TANYA (INSPECT ELEMENT MODE) ---------- */
+    function startInspectMode() {
+      if (!state.user) return;
+      endGuidedTour();
+      dismissSupportPopup();
+      state.inspectMode = true;
+      document.body.classList.add("inspect-mode-active");
+      document.getElementById("inspect-banner").classList.remove("hidden");
+      updateAssistantFabVisibility();
+      showToast("Mode Tunjuk aktif — ketuk tombol atau menu apa saja untuk melihat fungsinya");
+      speakAssistantText("Mode tunjuk tombol aktif. Silakan ketuk tombol atau menu apa saja untuk melihat penjelasannya.");
+    }
+
+    function stopInspectMode() {
+      state.inspectMode = false;
+      state.inspectTargetEl = null;
+      state.currentExplainInfo = null;
+      stopAssistantVoice();
+      document.body.classList.remove("inspect-mode-active");
+      document.getElementById("inspect-banner")?.classList.add("hidden");
+      if (!state.tourActive) {
+        document.getElementById("tour-backdrop")?.classList.add("hidden");
+        document.getElementById("tour-spotlight")?.classList.add("hidden");
+        document.getElementById("tour-card")?.classList.add("hidden");
+      }
+      updateAssistantFabVisibility();
+    }
+
+    function showSingleExplainSpotlight(targetEl, info, allowExecute = false) {
+      state.inspectTargetEl = targetEl;
+      state.currentExplainInfo = info;
+      document.getElementById("tour-backdrop").classList.remove("hidden");
+      const card = document.getElementById("tour-card");
+
+      card.innerHTML = `
+        <div class="tour-step-row">
+          <span class="tour-step-pill">Penjelasan Asisten Dompetin</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="mini-action" title="Bacakan suara" onclick="speakCurrentExplain()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button type="button" class="mini-action" title="Tutup" onclick="closeSingleExplain()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <h4>${esc(info.title)}</h4>
+        <p>${esc(info.desc)}</p>
+        ${info.example ? `<div class="tour-tip">${esc(info.example)}</div>` : ""}
+        <div class="tour-footer">
+          ${allowExecute
+            ? `<button type="button" class="btn-secondary" style="padding:8px 12px;font-size:0.79rem;" onclick="closeSingleExplain()">Jelajah Lagi</button>
+               <button type="button" class="btn-primary" style="width:auto;padding:8px 14px;font-size:0.8rem;" onclick="executeInspectedElement()">Jalankan Tombol Ini</button>`
+            : `<button type="button" class="btn-primary" style="width:100%;padding:9px 14px;font-size:0.82rem;" onclick="closeSingleExplain()">Mengerti</button>`
+          }
+        </div>
+      `;
+      card.classList.remove("hidden");
+      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => positionSpotlightAndCard(targetEl, card), 220);
+      speakAssistantText(`${info.title}. ${info.desc}`);
+    }
+
+    function closeSingleExplain() {
+      stopAssistantVoice();
+      document.getElementById("tour-backdrop")?.classList.add("hidden");
+      document.getElementById("tour-spotlight")?.classList.add("hidden");
+      document.getElementById("tour-card")?.classList.add("hidden");
+    }
+
+    function executeInspectedElement() {
+      const el = state.inspectTargetEl;
+      stopInspectMode();
+      if (el && typeof el.click === "function") {
+        setTimeout(() => el.click(), 60);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!state.inspectMode) return;
+      if (
+        e.target.closest("#inspect-banner") ||
+        e.target.closest("#tour-card") ||
+        e.target.closest("#assistant-modal") ||
+        e.target.closest("#toast-wrap")
+      ) {
+        return;
+      }
+
+      if (e.target.closest("#tour-backdrop")) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSingleExplain();
+        return;
+      }
+
+      const helpEl = e.target.closest("[data-help]");
+      if (helpEl) {
+        e.preventDefault();
+        e.stopPropagation();
+        const key = helpEl.getAttribute("data-help");
+        const info = HELP_CATALOG[key];
+        if (info) {
+          showSingleExplainSpotlight(helpEl, info, true);
+        }
+        return;
+      }
+
+      const clickable = e.target.closest("button, a, select, input");
+      if (clickable) {
+        e.preventDefault();
+        e.stopPropagation();
+        const label = (clickable.getAttribute("title") || clickable.getAttribute("aria-label") || clickable.textContent || "Tombol Aplikasi").trim().slice(0, 60);
+        showSingleExplainSpotlight(clickable, {
+          title: label || "Tombol Interaktif",
+          desc: "Elemen ini digunakan untuk berinteraksi dengan data pada halaman yang sedang terbuka. Tekan Jalankan Tombol Ini untuk mencobanya langsung.",
+          example: "Tips: Coba ketuk elemen yang memiliki garis putus-putus hijau untuk penjelasan fitur lengkap."
+        }, true);
+      }
+    }, true);
+
+    window.addEventListener("resize", () => {
+      if (state.tourActive) {
+        const step = GUIDED_TOUR_STEPS[state.tourStep];
+        const el = step ? findVisibleElement(step.selector) : null;
+        positionSpotlightAndCard(el, document.getElementById("tour-card"));
+      }
+    });
 
     /* ==================== BOOTSTRAP ==================== */
     initSelectors();
