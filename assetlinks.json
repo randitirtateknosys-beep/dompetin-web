@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.dompetin_web.twa",
+        "sha256_cert_fingerprints": ["92:B6:65:17:8F:1F:08:1E:2C:24:76:7F:A5:0E:81:BA:42:00:66:6A:36:61:D2:07:DD:7D:22:25:E2:80:6A:A6"]
+      }
+    }]
