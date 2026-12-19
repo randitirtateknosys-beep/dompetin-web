@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#d8f0e5" />
+  <title>Dompetin — Aplikasi Pintar Pengelola Keuangan</title>
+  <link rel="manifest" href="/manifest.json">
+	<meta name="theme-color" content="#059669">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<link rel="icon" href="/icon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/icon-192.png">
+
+  <!-- Google Fonts: 3 Non-Template Typography Pairings + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js v4.4.1 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Firebase Compat SDK v10.14.1 (Non-Module) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: #d8f0e5;
+      --bg-sidebar: rgba(226, 244, 236, 0.88);
+      --bg-surface: #f7fcf9;
+      --bg-surface-hover: #eef8f3;
+      --bg-input: #fbfefd;
+      --border-color: rgba(15, 23, 42, 0.11);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.14);
+      --accent-strong: #115e59;
+      --hero-grad-1: #0f172a;
+      --hero-grad-2: #047857;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --shadow-card: 0 8px 26px -8px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-hero: 0 20px 40px -12px rgba(15, 23, 42, 0.30);
+    }
+
+    html, body {
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Core Theme Utility Classes (Zero Hardcoded White) */
+    .theme-canvas { background-color: var(--bg-canvas); color: var(--text-primary); }
+    .theme-sidebar {
+      background-color: var(--bg-sidebar);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: var(--border-color);
+    }
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+    }
+    .theme-surface-flat {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+    .theme-hover:hover { background-color: var(--bg-surface-hover); }
+    .theme-input {
+      background-color: var(--bg-input);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+    .theme-input::placeholder { color: var(--text-muted); }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .theme-border { border-color: var(--border-color); }
+    .theme-text { color: var(--text-primary); }
+    .theme-text-sec { color: var(--text-secondary); }
+    .theme-text-muted { color: var(--text-muted); }
+
+    .accent-btn { background-color: var(--accent); color: #ffffff; }
+    .accent-btn:hover { background-color: var(--accent-strong); }
+    .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent); }
+    .accent-text { color: var(--accent); }
+
+    .hero-surface {
+      background: linear-gradient(135deg, var(--hero-grad-1) 0%, var(--accent) 55%, var(--hero-grad-2) 100%);
+      box-shadow: var(--shadow-hero);
+    }
+
+    /* Harmonious KPI Card Tints (Work on both Light & Dark themes) */
+    .kpi-emerald { background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), var(--bg-surface) 75%); border-color: rgba(16, 185, 129, 0.28); }
+    .kpi-rose    { background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), var(--bg-surface) 75%); border-color: rgba(244, 63, 94, 0.28); }
+    .kpi-indigo  { background: linear-gradient(145deg, rgba(99, 102, 241, 0.14), var(--bg-surface) 75%); border-color: rgba(99, 102, 241, 0.28); }
+    .kpi-violet  { background: linear-gradient(145deg, rgba(139, 92, 246, 0.15), var(--bg-surface) 75%); border-color: rgba(139, 92, 246, 0.28); }
+
+    .font-display { font-family: var(--font-display); letter-spacing: -0.025em; }
+    .font-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 9999px; }
+
+    .view-panel { animation: fadeSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .safe-bottom-nav { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      .main-content-pad { padding-bottom: calc(6.25rem + env(safe-area-inset-bottom)); }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .rail-item:hover .rail-tooltip { opacity: 1; transform: translateX(0); pointer-events: auto; }
+    }
+
+    select option {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+  <!-- ==================== 1. CLEAN AUTHENTICATION SCREEN ==================== -->
+  <div id="auth-view" class="theme-canvas min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-25 blur-3xl" style="background: var(--accent);"></div>
+      <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full opacity-20 blur-3xl" style="background: var(--hero-grad-2);"></div>
+    </div>
+
+    <div class="relative w-full max-w-md theme-surface rounded-[28px] border p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-14 h-14 rounded-2xl hero-surface flex items-center justify-center text-white mb-4">
+          <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+            <rect x="3" y="6" width="22" height="17" rx="4.5" stroke="currentColor" stroke-width="2.1"/>
+            <path d="M7 6V5.5C7 4.11929 8.11929 3 9.5 3H18.5C19.8807 3 21 4.11929 21 5.5V6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M16 14.5C16 13.1193 17.1193 12 18.5 12H25V17H18.5C17.1193 17 16 15.8807 16 14.5Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2"/>
+            <circle cx="19" cy="14.5" r="1.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <h1 class="font-display text-2xl sm:text-[26px] font-extrabold theme-text">Dompetin</h1>
+        <p class="text-xs font-medium theme-text-sec mt-1">Aplikasi Pintar Pengelola Keuangan</p>
+      </div>
+
+      <!-- Mode Switcher: Masuk / Daftar Akun -->
+      <div class="grid grid-cols-2 p-1 rounded-2xl theme-input border">
+        <button type="button" id="auth-tab-login" onclick="setAuthMode('login')" class="py-2.5 rounded-xl text-xs font-bold transition-all accent-btn">Masuk</button>
+        <button type="button" id="auth-tab-register" onclick="setAuthMode('register')" class="py-2.5 rounded-xl text-xs font-bold transition-all theme-text-sec">Daftar Akun</button>
+      </div>
+
+      <!-- Chrome Autofill Compatible Form -->
+      <form id="auth-form" autocomplete="on" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="auth-name-wrap" class="hidden">
+          <label for="auth-name" class="block text-xs font-bold theme-text-sec mb-1.5">Nama Lengkap</label>
+          <input id="auth-name" name="name" type="text" autocomplete="name" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-2xl border theme-input text-sm font-medium transition-all" />
+        </div>
+
+        <div>
+          <label for="auth-email" class="block text-xs font-bold theme-text-sec mb-1.5">Alamat Email</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-2xl border theme-input text-sm font-medium transition-all" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="auth-password" class="block text-xs font-bold theme-text-sec">Kata Sandi</label>
+            <button type="button" id="btn-forgot-pw" onclick="handleResetPassword()" class="text-[11px] font-bold accent-text hover:underline">Lupa sandi?</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimal 6 karakter" class="flex-1 min-w-0 px-4 py-3 rounded-2xl border theme-input text-sm font-medium transition-all" />
+            <button type="button" onclick="toggleAuthPassword()" aria-label="Tampilkan atau sembunyikan kata sandi" class="shrink-0 w-12 h-[46px] rounded-2xl border theme-input theme-hover theme-text-sec flex items-center justify-center transition-colors">
+              <svg id="eye-icon-show" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eye-icon-hide" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="auth-error-box" class="hidden rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-600 text-xs font-semibold p-3.5 leading-relaxed"></div>
+
+        <button id="auth-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl accent-btn text-sm font-bold transition-all active:scale-[0.99]">
+          Masuk ke Dompetin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="hidden theme-canvas min-h-screen flex flex-col md:flex-row">
+
+    <!-- Tablet (76px Icon Rail) & Desktop (248px Full Sidebar) -->
+    <aside class="hidden md:flex md:flex-col md:w-[76px] lg:w-[248px] md:fixed md:inset-y-0 theme-sidebar border-r z-30 transition-all">
+      <div class="px-4 lg:px-5 py-5 flex items-center justify-center lg:justify-start gap-3">
+        <div class="w-10 h-10 rounded-2xl hero-surface flex items-center justify-center text-white shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
+            <rect x="3" y="6" width="22" height="17" rx="4.5" stroke="currentColor" stroke-width="2.1"/>
+            <path d="M7 6V5.5C7 4.11929 8.11929 3 9.5 3H18.5C19.8807 3 21 4.11929 21 5.5V6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M16 14.5C16 13.1193 17.1193 12 18.5 12H25V17H18.5C17.1193 17 16 15.8807 16 14.5Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2"/>
+            <circle cx="19" cy="14.5" r="1.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="hidden lg:block min-w-0">
+          <h1 class="font-display text-lg font-extrabold theme-text leading-tight">Dompetin</h1>
+          <p class="text-[11px] font-medium theme-text-muted truncate">Pengelola Keuangan</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-2.5 lg:px-3.5 py-2 space-y-1.5 overflow-y-auto overflow-x-visible">
+        <button data-tab="ringkasan" class="nav-btn rail-item relative w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-2xl text-sm font-bold transition-all">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="7" height="9" x="3" y="3" rx="2"/><rect width="7" height="5" x="14" y="3" rx="2"/><rect width="7" height="9" x="14" y="12" rx="2"/><rect width="7" height="5" x="3" y="16" rx="2"/></svg>
+          <span class="hidden lg:inline">Ringkasan</span>
+          <span class="rail-tooltip hidden md:block lg:hidden opacity-0 pointer-events-none absolute left-[64px] px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap transition-all -translate-x-1 z-50">Ringkasan</span>
+        </button>
+
+        <button data-tab="transaksi" class="nav-btn rail-item relative w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-2xl text-sm font-bold transition-all">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+          <span class="hidden lg:inline">Transaksi</span>
+          <span class="rail-tooltip hidden md:block lg:hidden opacity-0 pointer-events-none absolute left-[64px] px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap transition-all -translate-x-1 z-50">Transaksi</span>
+        </button>
+
+        <button data-tab="scan" class="nav-btn rail-item relative w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-2xl text-sm font-bold transition-all">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+          <span class="hidden lg:inline">Scan Struk</span>
+          <span class="hidden lg:inline ml-auto text-[10px] font-extrabold px-2 py-0.5 rounded-full accent-soft-bg">AI</span>
+          <span class="rail-tooltip hidden md:block lg:hidden opacity-0 pointer-events-none absolute left-[64px] px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap transition-all -translate-x-1 z-50">Scan Struk AI</span>
+        </button>
+
+        <button data-tab="safedana" class="nav-btn rail-item relative w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-2xl text-sm font-bold transition-all">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
+          <span class="hidden lg:inline">Safe Dana</span>
+          <span class="rail-tooltip hidden md:block lg:hidden opacity-0 pointer-events-none absolute left-[64px] px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap transition-all -translate-x-1 z-50">Safe Dana</span>
+        </button>
+
+        <button data-tab="pengaturan" class="nav-btn rail-item relative w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-2xl text-sm font-bold transition-all">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="hidden lg:inline">Pengaturan</span>
+          <span class="rail-tooltip hidden md:block lg:hidden opacity-0 pointer-events-none absolute left-[64px] px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap transition-all -translate-x-1 z-50">Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="p-3 lg:p-4 border-t theme-border">
+        <button type="button" onclick="switchTab('pengaturan')" class="w-full rounded-2xl theme-surface-flat theme-hover border p-2 lg:p-2.5 flex items-center justify-center lg:justify-start gap-3 transition-colors text-left">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded-xl hero-surface text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">U</div>
+          <div class="hidden lg:block min-w-0 flex-1">
+            <p id="sidebar-user-name" class="text-xs font-bold theme-text truncate">Pengguna</p>
+            <p id="sidebar-user-email" class="text-[11px] theme-text-muted truncate">-</p>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 md:pl-[76px] lg:pl-[248px] flex flex-col min-w-0 theme-canvas">
+
+      <!-- Mobile Top Sticky Bar (< 768px) -->
+      <header class="md:hidden sticky top-0 z-30 theme-sidebar border-b px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl hero-surface flex items-center justify-center text-white shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 28 28" fill="none"><rect x="3" y="6" width="22" height="17" rx="4.5" stroke="currentColor" stroke-width="2.4"/><path d="M16 14.5C16 13.1193 17.1193 12 18.5 12H25V17H18.5C17.1193 17 16 15.8807 16 14.5Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p id="mob-greeting" class="font-display text-sm font-extrabold theme-text truncate leading-tight">Dompetin</p>
+            <button type="button" onclick="switchTab('pengaturan')" class="flex items-center gap-1.5 mt-0.5">
+              <span id="mob-tg-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span id="mob-tg-label" class="text-[10px] font-bold theme-text-muted">Hubungkan Telegram</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openThemeDrawer()" aria-label="Ubah Warna & Tema" class="w-9 h-9 rounded-xl border theme-surface-flat theme-hover theme-text flex items-center justify-center">
+            <svg class="w-4 h-4 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <button type="button" onclick="openAddTxModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl accent-btn text-xs font-bold active:scale-95 transition-all">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Catat
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace -->
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-6 main-content-pad theme-canvas">
+        <div class="max-w-7xl mx-auto space-y-5">
+
+          <!-- Dynamic Page Header & Quick Theme Drawer Button -->
+          <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <h2 id="page-title" class="font-display theme-text text-xl sm:text-2xl font-extrabold">Ringkasan</h2>
+                  <button type="button" onclick="switchTab('pengaturan')" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full theme-surface-flat border text-[11px] font-bold theme-text-sec theme-hover transition-colors">
+                    <span id="header-tg-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span id="header-tg-text">Hubungkan Telegram</span>
+                  </button>
+                </div>
+                <p id="page-subtitle" class="theme-text-sec text-xs sm:text-sm mt-0.5">Pantau arus kas dan target tabungan Anda secara real-time.</p>
+              </div>
+
+              <!-- Quick Theme Button (Tablet & Desktop) -->
+              <button type="button" onclick="openThemeDrawer()" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl theme-surface-flat border theme-hover text-xs font-bold theme-text transition-colors shrink-0">
+                <svg class="w-4 h-4 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                <span>Ubah Warna &amp; Tema</span>
+              </button>
+            </div>
+
+            <!-- Global Period Filter Bar -->
+            <div id="global-filter-bar" class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center p-1 rounded-2xl theme-surface-flat border overflow-x-auto no-scrollbar max-w-full">
+                <button data-period="harian" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">Hari Ini</button>
+                <button data-period="bulanan" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">Bulan Ini</button>
+                <button data-period="tahunan" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">Tahun Ini</button>
+                <button data-period="custom" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">Custom</button>
+                <button data-period="semua" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">Semua</button>
+              </div>
+
+              <div id="filter-input-harian" class="hidden items-center gap-1.5">
+                <input type="date" id="date-daily" class="px-3 py-2 rounded-xl border theme-input text-xs font-bold" />
+              </div>
+
+              <div id="filter-input-bulanan" class="flex items-center gap-1.5">
+                <select id="select-month" class="px-3 py-2 rounded-xl border theme-input text-xs font-bold"></select>
+                <select id="select-year-monthly" class="px-3 py-2 rounded-xl border theme-input text-xs font-bold"></select>
+              </div>
+
+              <div id="filter-input-tahunan" class="hidden items-center gap-1.5">
+                <select id="select-year-only" class="px-3 py-2 rounded-xl border theme-input text-xs font-bold"></select>
+              </div>
+
+              <div id="filter-input-custom" class="hidden items-center gap-1.5 flex-wrap">
+                <input type="date" id="date-custom-start" class="px-3 py-2 rounded-xl border theme-input text-xs font-bold" />
+                <span class="theme-text-muted text-xs font-bold">s/d</span>
+                <input type="date" id="date-custom-end" class="px-3 py-2 rounded-xl border theme-input text-xs font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB 1: RINGKASAN (BENTO GRID) ==================== -->
+          <section id="tab-ringkasan" class="view-panel space-y-5">
+
+            <!-- BENTO ROW 1: Hero Wallet Card + 4 Colored KPI Widgets -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+              <!-- Hero Balance Card: Active Period Balance + All-time Info -->
+              <div class="xl:col-span-5 rounded-[24px] hero-surface text-white p-6 relative overflow-hidden flex flex-col justify-between min-h-[234px]">
+                <svg class="pointer-events-none absolute -right-10 -top-10 w-56 h-56 text-white/10" viewBox="0 0 200 200" fill="none">
+                  <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="100" cy="100" r="32" fill="currentColor" fill-opacity="0.35"/>
+                </svg>
+
+                <div class="relative space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span id="kpi-saldo-label" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/80">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h.01"/></svg>
+                        Saldo Periode Aktif
+                      </span>
+                      <h3 id="kpi-saldo-period" class="font-num text-3xl sm:text-[34px] font-bold mt-2 leading-none">Rp 0</h3>
+                    </div>
+                    <div class="px-2.5 py-1.5 rounded-xl bg-black/20 backdrop-blur-sm border border-white/15 text-right shrink-0">
+                      <span class="block text-[9px] uppercase tracking-wider text-white/70 font-bold">Total Keseluruhan</span>
+                      <span id="kpi-saldo-total" class="font-num text-xs font-bold text-white">Rp 0</span>
+                    </div>
+                  </div>
+
+                  <div id="saldo-diff-hint" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-xl bg-black/20 border border-white/15 text-[11px] text-white/90">
+                    <span>Ada transaksi di luar periode aktif.</span>
+                    <button type="button" onclick="setPeriodMode('semua')" class="font-bold underline hover:text-white shrink-0">Lihat Semua</button>
+                  </div>
+                </div>
+
+                <!-- 3 Quick Action Buttons -->
+                <div class="relative grid grid-cols-3 gap-2.5 mt-5">
+                  <button type="button" onclick="openAddTxModal()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-white/95 text-slate-900 hover:bg-white text-xs font-extrabold shadow-sm transition-all active:scale-95">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Catat
+                  </button>
+                  <button type="button" onclick="switchTab('scan')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-bold backdrop-blur-sm transition-all active:scale-95">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+                    Scan Struk
+                  </button>
+                  <button type="button" onclick="switchTab('safedana')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-bold backdrop-blur-sm transition-all active:scale-95">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg>
+                    Safe Dana
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4 Colored KPI Widgets (Harmonious on Light & Dark) -->
+              <div class="xl:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4">
+
+                <!-- Widget 1: Pemasukan -->
+                <div class="rounded-[22px] kpi-emerald border p-4 sm:p-5 flex flex-col justify-between" style="box-shadow: var(--shadow-card);">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-600">Pemasukan</p>
+                      <h4 id="kpi-income-total" class="font-num text-lg sm:text-2xl font-bold theme-text mt-1.5 truncate">Rp 0</h4>
+                    </div>
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t theme-border flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                    <span id="kpi-income-count" class="font-semibold theme-text-sec">0 transaksi</span>
+                    <span id="kpi-income-avg" class="font-num font-bold text-emerald-600">Rata Rp 0</span>
+                  </div>
+                </div>
+
+                <!-- Widget 2: Pengeluaran -->
+                <div class="rounded-[22px] kpi-rose border p-4 sm:p-5 flex flex-col justify-between" style="box-shadow: var(--shadow-card);">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-rose-500">Pengeluaran</p>
+                      <h4 id="kpi-expense-total" class="font-num text-lg sm:text-2xl font-bold theme-text mt-1.5 truncate">Rp 0</h4>
+                    </div>
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-rose-500 text-white flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t theme-border flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                    <span id="kpi-expense-count" class="font-semibold theme-text-sec">0 transaksi</span>
+                    <span id="kpi-expense-ratio" class="font-num font-bold text-rose-500">0% pemasukan</span>
+                  </div>
+                </div>
+
+                <!-- Widget 3: Rasio Tabungan -->
+                <div class="rounded-[22px] kpi-indigo border p-4 sm:p-5 flex flex-col justify-between" style="box-shadow: var(--shadow-card);">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-indigo-500">Rasio Tabungan</p>
+                      <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+                        <h4 id="kpi-saving-rate" class="font-num text-lg sm:text-2xl font-bold theme-text">0%</h4>
+                        <span id="kpi-health-label" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500">Netral</span>
+                      </div>
+                    </div>
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-indigo-500 text-white flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t theme-border space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span class="font-semibold theme-text-sec">Arus Kas</span>
+                      <span id="kpi-net-cashflow" class="font-num font-bold text-indigo-500">Rp 0</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--border-color);">
+                      <div id="kpi-saving-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-teal-500 transition-all duration-500" style="width:0%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Widget 4: Total Safe Dana -->
+                <div class="rounded-[22px] kpi-violet border p-4 sm:p-5 flex flex-col justify-between" style="box-shadow: var(--shadow-card);">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-violet-500">Safe Dana</p>
+                      <h4 id="kpi-safedana-total" class="font-num text-lg sm:text-2xl font-bold theme-text mt-1.5 truncate">Rp 0</h4>
+                    </div>
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-violet-500 text-white flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t theme-border space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span id="kpi-safedana-target" class="font-num font-semibold theme-text-sec truncate">Target Rp 0</span>
+                      <span id="kpi-safedana-pct" class="font-num font-bold text-violet-500 ml-1">0%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--border-color);">
+                      <div id="kpi-safedana-bar" class="h-full rounded-full bg-gradient-to-r from-violet-500 to-amber-500 transition-all duration-500" style="width:0%"></div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- BENTO ROW 2: Interactive Charts -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
+              <div class="md:col-span-1 lg:col-span-7 theme-surface rounded-[24px] border p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="font-display text-base font-extrabold theme-text">Arus Kas</h3>
+                    <p id="cashflow-chart-subtitle" class="text-xs theme-text-sec mt-0.5">Perbandingan pemasukan &amp; pengeluaran</p>
+                  </div>
+                  <div class="flex items-center gap-3 text-[11px] font-bold">
+                    <span class="flex items-center gap-1.5 theme-text-sec"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Pemasukan</span>
+                    <span class="flex items-center gap-1.5 theme-text-sec"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Pengeluaran</span>
+                  </div>
+                </div>
+                <div class="h-64 sm:h-72 relative">
+                  <canvas id="cashflowChart"></canvas>
+                </div>
+              </div>
+
+              <div class="md:col-span-1 lg:col-span-5 theme-surface rounded-[24px] border p-5 sm:p-6 flex flex-col">
+                <div class="mb-4">
+                  <h3 class="font-display text-base font-extrabold theme-text">Proporsi Pengeluaran</h3>
+                  <p class="text-xs theme-text-sec mt-0.5">Distribusi pengeluaran per kategori</p>
+                </div>
+                <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div class="sm:col-span-5 h-48 relative flex items-center justify-center">
+                    <canvas id="categoryChart"></canvas>
+                    <div id="category-center-label" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                      <span class="text-[10px] font-bold uppercase tracking-wider theme-text-muted">Total</span>
+                      <span id="category-center-total" class="font-num text-xs font-bold theme-text mt-0.5">Rp 0</span>
+                    </div>
+                    <div id="category-empty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <div class="w-10 h-10 rounded-2xl theme-input border theme-text-muted flex items-center justify-center mb-2">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+                      </div>
+                      <p class="text-xs font-semibold theme-text-muted">Belum ada pengeluaran</p>
+                    </div>
+                  </div>
+                  <div id="category-legend" class="sm:col-span-7 space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BENTO ROW 3: Recent Transactions & Top Safe Dana -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
+              <div class="md:col-span-1 lg:col-span-7 theme-surface rounded-[24px] border overflow-hidden">
+                <div class="px-5 sm:px-6 py-4 border-b theme-border flex items-center justify-between">
+                  <div>
+                    <h3 class="font-display text-base font-extrabold theme-text">Transaksi Terbaru</h3>
+                    <p class="text-xs theme-text-sec">6 catatan terakhir pada periode aktif</p>
+                  </div>
+                  <button type="button" onclick="switchTab('transaksi')" class="text-xs font-bold accent-text inline-flex items-center gap-1 px-3 py-1.5 rounded-xl accent-soft-bg transition-colors">
+                    Semua
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+                <div id="recent-tx-list" class="divide-y" style="border-color: var(--border-color);"></div>
+              </div>
+
+              <div class="md:col-span-1 lg:col-span-5 theme-surface rounded-[24px] border p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <div>
+                      <h3 class="font-display text-base font-extrabold theme-text">Target Safe Dana</h3>
+                      <p class="text-xs theme-text-sec">3 rencana tabungan teratas</p>
+                    </div>
+                    <button type="button" onclick="switchTab('safedana')" class="text-xs font-bold text-violet-500 px-3 py-1.5 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 transition-colors">
+                      Kelola
+                    </button>
+                  </div>
+                  <div id="dashboard-safedana-list" class="space-y-3"></div>
+                </div>
+                <button type="button" onclick="openGoalModal()" class="mt-4 w-full py-2.5 rounded-2xl border border-dashed border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/20 text-violet-500 text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  Buat Target Safe Dana
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 2: TRANSAKSI (BUKU BESAR) ==================== -->
+          <section id="tab-transaksi" class="view-panel hidden space-y-4">
+            <div class="theme-surface rounded-[22px] border p-4 space-y-3">
+              <div class="flex flex-col md:flex-row md:items-center gap-2.5">
+                <div class="relative flex-1">
+                  <svg class="w-4 h-4 theme-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input id="tx-search" type="text" placeholder="Cari judul transaksi, toko, atau catatan..." class="w-full pl-10 pr-3 py-2.5 rounded-xl border theme-input text-xs font-medium" />
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="tx-filter-type" class="px-3 py-2.5 rounded-xl border theme-input text-xs font-bold">
+                    <option value="all">Semua Tipe</option>
+                    <option value="income">Pemasukan</option>
+                    <option value="expense">Pengeluaran</option>
+                  </select>
+                  <select id="tx-filter-category" class="px-3 py-2.5 rounded-xl border theme-input text-xs font-bold">
+                    <option value="all">Semua Kategori</option>
+                  </select>
+                  <select id="tx-filter-source" class="px-3 py-2.5 rounded-xl border theme-input text-xs font-bold">
+                    <option value="all">Semua Sumber</option>
+                    <option value="telegram">Telegram</option>
+                    <option value="web">Web</option>
+                  </select>
+                  <button type="button" onclick="exportTransactionsCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border theme-input theme-hover text-xs font-bold theme-text transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    Ekspor CSV
+                  </button>
+                  <button type="button" onclick="openAddTxModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl accent-btn text-xs font-bold transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Tambah
+                  </button>
+                </div>
+              </div>
+              <div class="pt-3 border-t theme-border flex flex-wrap items-center gap-4 text-xs">
+                <span class="theme-text-sec">Menampilkan <strong id="tx-table-count" class="theme-text font-num">0</strong> transaksi</span>
+                <span class="text-emerald-600 font-bold font-num">Pemasukan: <span id="tx-sum-in">Rp 0</span></span>
+                <span class="text-rose-500 font-bold font-num">Pengeluaran: <span id="tx-sum-out">Rp 0</span></span>
+              </div>
+            </div>
+
+            <div class="theme-surface rounded-[22px] border overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[740px]">
+                  <thead>
+                    <tr class="border-b theme-border text-[11px] font-bold uppercase tracking-wider theme-text-muted" style="background: var(--bg-surface-hover);">
+                      <th class="py-3.5 px-4">Tanggal</th>
+                      <th class="py-3.5 px-4">Transaksi</th>
+                      <th class="py-3.5 px-4">Kategori</th>
+                      <th class="py-3.5 px-4">Sumber</th>
+                      <th class="py-3.5 px-4 text-right">Nominal</th>
+                      <th class="py-3.5 px-4 text-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tx-table-body" class="divide-y text-xs" style="border-color: var(--border-color);"></tbody>
+                </table>
+              </div>
+              <div id="tx-table-empty" class="hidden py-14 text-center px-4">
+                <div class="w-12 h-12 rounded-2xl theme-input border theme-text-muted flex items-center justify-center mx-auto mb-3">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </div>
+                <p class="text-sm font-bold theme-text">Belum ada transaksi pada periode ini</p>
+                <p class="text-xs theme-text-sec mt-1">Kirim foto struk lewat Bot Telegram atau catat transaksi baru.</p>
+                <button type="button" onclick="setPeriodMode('semua')" class="mt-3 px-4 py-2 rounded-xl accent-soft-bg text-xs font-bold transition-colors">
+                  Tampilkan Semua Periode
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 3: SCAN STRUK AI ==================== -->
+          <section id="tab-scan" class="view-panel hidden space-y-5">
+            <div class="rounded-[24px] bg-gradient-to-r from-sky-600 to-indigo-600 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="box-shadow: var(--shadow-card);">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-base font-extrabold">Lebih Cepat Lewat Bot Telegram</h3>
+                  <p class="text-xs text-sky-100 mt-0.5">Kirim foto struk atau ketik transaksi langsung di chat Telegram, otomatis tersimpan ke akun Anda.</p>
+                </div>
+              </div>
+              <a id="scan-open-tg-link" href="#" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white text-sky-700 hover:bg-sky-50 text-xs font-extrabold transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                Buka Bot Telegram
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-5 theme-surface rounded-[24px] border p-5 sm:p-6 space-y-4">
+                <div>
+                  <h3 class="font-display text-base font-extrabold theme-text">Pindai Struk Langsung di Web</h3>
+                  <p class="text-xs theme-text-sec mt-0.5">Gunakan kamera HP atau galeri untuk membaca struk dengan Gemini AI Vision.</p>
+                </div>
+
+                <div id="scan-quick-key-box" class="hidden rounded-2xl bg-amber-500/15 border border-amber-500/30 p-3.5 space-y-2">
+                  <p class="text-xs font-bold text-amber-600">Masukkan Gemini API Key untuk Scan AI di Web</p>
+                  <div class="flex gap-2">
+                    <input id="scan-quick-key-input" type="password" placeholder="Tempel AIzaSy..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border theme-input text-xs font-medium" />
+                    <button type="button" onclick="saveQuickGeminiKey()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">Simpan</button>
+                  </div>
+                </div>
+
+                <input id="scan-file-gallery" type="file" accept="image/*" class="hidden" onchange="handleScanFileSelected(event)" />
+                <input id="scan-file-camera" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleScanFileSelected(event)" />
+
+                <div onclick="document.getElementById('scan-file-gallery').click()" class="border-2 border-dashed theme-border theme-input rounded-2xl p-6 text-center transition-colors cursor-pointer">
+                  <div id="scan-placeholder" class="space-y-2.5 py-4">
+                    <div class="w-12 h-12 rounded-2xl theme-surface-flat border theme-text-sec flex items-center justify-center mx-auto">
+                      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </div>
+                    <p class="text-xs font-bold theme-text">Ketuk untuk pilih foto struk</p>
+                    <p class="text-[11px] theme-text-muted">JPG, PNG, atau WebP</p>
+                  </div>
+                  <img id="scan-preview-img" src="" alt="Pratinjau Struk" class="hidden max-h-72 mx-auto rounded-xl object-contain" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="document.getElementById('scan-file-camera').click()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl border theme-input theme-hover theme-text text-xs font-bold transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    Kamera HP
+                  </button>
+                  <button type="button" onclick="document.getElementById('scan-file-gallery').click()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl border theme-input theme-hover theme-text text-xs font-bold transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    Galeri
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button id="btn-run-ocr" type="button" onclick="analyzeReceiptImage()" disabled class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl accent-btn disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold transition-all">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+                    <span id="btn-run-ocr-text">Analisis Struk dengan AI</span>
+                  </button>
+                  <button type="button" onclick="resetScanner()" class="px-4 py-3 rounded-2xl border theme-input theme-hover text-xs font-bold theme-text-sec">Reset</button>
+                </div>
+
+                <div id="scan-status-box" class="hidden rounded-2xl p-3.5 text-xs font-semibold"></div>
+              </div>
+
+              <div class="lg:col-span-7 theme-surface rounded-[24px] border p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 class="font-display text-base font-extrabold theme-text">Verifikasi Hasil Scan</h3>
+                    <p class="text-xs theme-text-sec">Periksa kembali data sebelum disimpan ke akun Anda.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full accent-soft-bg text-[11px] font-bold">Scan Web</span>
+                </div>
+
+                <form id="scan-verify-form" onsubmit="saveScannedTransaction(event)" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label class="block text-xs font-bold theme-text-sec mb-1.5">Tipe Transaksi</label>
+                      <select id="scan-type" class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-bold">
+                        <option value="expense">Pengeluaran</option>
+                        <option value="income">Pemasukan</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold theme-text-sec mb-1.5">Tanggal</label>
+                      <input id="scan-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-bold" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold theme-text-sec mb-1.5">Judul / Nama Toko</label>
+                      <input id="scan-title" type="text" required placeholder="Contoh: Indomaret, Kopi Kenangan" class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-medium" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold theme-text-sec mb-1.5">Kategori</label>
+                      <select id="scan-category" class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-bold"></select>
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-xs font-bold theme-text-sec mb-1.5">Nominal Total (Rp)</label>
+                      <input id="scan-amount" type="number" min="1" required placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border theme-input font-num text-base font-bold" />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-xs font-bold theme-text-sec mb-1.5">Catatan / Ringkasan Item</label>
+                      <textarea id="scan-notes" rows="3" placeholder="Daftar item singkat..." class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs"></textarea>
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors inline-flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                    Simpan Transaksi
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 4: PROGRAM SAFE DANA ==================== -->
+          <section id="tab-safedana" class="view-panel hidden space-y-5">
+            <div class="rounded-[24px] bg-gradient-to-br from-violet-700 via-indigo-700 to-slate-900 p-6 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative overflow-hidden" style="box-shadow: var(--shadow-card);">
+              <svg class="pointer-events-none absolute -right-8 -bottom-8 w-44 h-44 text-white/10" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="45" fill="currentColor" fill-opacity="0.3"/></svg>
+              <div class="relative">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg>
+                  Program Safe Dana
+                </span>
+                <h3 class="font-display text-xl font-extrabold mt-2">Wujudkan Target Finansial Anda</h3>
+                <p class="text-xs text-indigo-100 mt-1 max-w-xl">Hitung otomatis estimasi waktu tercapai atau setoran wajib bulanan, mingguan, dan harian.</p>
+              </div>
+              <button type="button" onclick="openGoalModal()" class="relative shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-indigo-800 hover:bg-indigo-50 text-xs font-extrabold transition-all active:scale-95">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Target Baru
+              </button>
+            </div>
+
+            <div id="goals-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          </section>
+
+          <!-- ==================== TAB 5: PENGATURAN ==================== -->
+          <section id="tab-pengaturan" class="view-panel hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+              <!-- Kolom Kiri: Profil & Telegram 1-Klik -->
+              <div class="lg:col-span-6 space-y-5">
+
+                <div class="theme-surface rounded-[24px] border p-5 sm:p-6 space-y-4">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <div id="cfg-avatar" class="w-12 h-12 rounded-2xl hero-surface text-white font-display font-extrabold text-base flex items-center justify-center shrink-0">U</div>
+                      <div class="min-w-0">
+                        <h3 class="font-display text-base font-extrabold theme-text">Profil Pengguna</h3>
+                        <p id="cfg-account-email" class="text-xs font-semibold theme-text-sec truncate">-</p>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-[11px] font-bold text-emerald-600 shrink-0">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      Aktif
+                    </span>
+                  </div>
+
+                  <div class="space-y-2 pt-2 border-t theme-border">
+                    <label for="cfg-display-name" class="block text-xs font-bold theme-text-sec">Nama Tampilan</label>
+                    <div class="flex gap-2">
+                      <input id="cfg-display-name" type="text" placeholder="Nama Anda" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border theme-input text-xs font-semibold" />
+                      <button type="button" onclick="saveDisplayName()" class="px-4 py-2.5 rounded-xl accent-btn text-xs font-bold shrink-0">Simpan</button>
+                    </div>
+                    <p id="cfg-account-uid" class="font-num text-[11px] theme-text-muted truncate">UID: -</p>
+                  </div>
+
+                  <div class="pt-3 border-t theme-border flex justify-end">
+                    <button type="button" onclick="handleLogout()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-bold transition-colors">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                      Keluar dari Akun
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Koneksi Bot Telegram 1-Klik -->
+                <div class="theme-surface rounded-[24px] border p-5 sm:p-6 space-y-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                      </div>
+                      <div>
+                        <h3 class="font-display text-base font-extrabold theme-text">Koneksi Bot Telegram</h3>
+                        <p class="text-xs theme-text-sec">Hubungkan akun ini agar struk di Telegram tercatat otomatis.</p>
+                      </div>
+                    </div>
+                    <span id="tg-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 shrink-0">Belum Terhubung</span>
+                  </div>
+
+                  <div id="tg-unlinked-panel" class="space-y-3">
+                    <button type="button" id="btn-gen-tg-pair" onclick="generateTelegramPairCode()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-all inline-flex items-center justify-center gap-2">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                      Hubungkan ke Bot Telegram (1 Klik)
+                    </button>
+
+                    <div id="tg-pair-box" class="hidden rounded-2xl bg-sky-500/10 border border-sky-500/30 p-4 space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-sky-500">Kode Penghubung Sekali Pakai</span>
+                        <span id="tg-pair-countdown" class="font-num text-[11px] font-bold px-2 py-0.5 rounded-full theme-surface-flat border">10:00</span>
+                      </div>
+                      <div class="flex items-center justify-center py-2 rounded-xl theme-input border">
+                        <span id="tg-pair-code-display" class="font-num text-xl font-extrabold tracking-widest theme-text">------</span>
+                      </div>
+                      <a id="tg-deep-link-btn" href="#" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        Buka Telegram &amp; Hubungkan Otomatis
+                      </a>
+                      <div class="space-y-1.5 pt-2 border-t theme-border">
+                        <p class="text-[11px] font-semibold theme-text-sec">Atau salin perintah manual ke chat bot:</p>
+                        <div class="flex items-center gap-2">
+                          <code id="tg-fallback-cmd" class="flex-1 min-w-0 px-3 py-2 rounded-xl theme-input border font-num text-xs font-bold truncate">/hubungkan email@anda.com</code>
+                          <button type="button" onclick="copyTextValue(document.getElementById('tg-fallback-cmd').textContent, 'Perintah disalin!')" class="px-3 py-2 rounded-xl accent-btn text-xs font-bold shrink-0">Salin</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="tg-linked-panel" class="hidden space-y-3">
+                    <div class="rounded-2xl bg-emerald-500/15 border border-emerald-500/30 p-4 text-xs text-emerald-600 space-y-1">
+                      <p class="font-extrabold">Telegram Terhubung Real-Time</p>
+                      <p>Telegram ID: <code id="tg-linked-id" class="font-num font-bold px-2 py-0.5 rounded-lg theme-input">-</code></p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <a id="tg-open-bot-btn" href="#" target="_blank" rel="noopener" class="py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        Buka Bot &amp; Kirim Struk
+                      </a>
+                      <button type="button" onclick="disconnectTelegram()" class="py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-bold transition-colors">
+                        Putuskan Koneksi
+                      </button>
+                    </div>
+                  </div>
+
+                  <details class="rounded-2xl theme-input border p-3.5 text-xs">
+                    <summary class="font-bold theme-text cursor-pointer select-none">Atur Username Bot Telegram</summary>
+                    <div class="mt-3 space-y-2">
+                      <p class="text-[11px] theme-text-sec">Masukkan username bot dari @BotFather tanpa tanda <code>@</code>.</p>
+                      <div class="flex gap-2">
+                        <input id="cfg-bot-username" type="text" placeholder="dompetin_keuangan_bot" class="flex-1 min-w-0 px-3 py-2 rounded-xl border theme-input font-num text-xs font-semibold" />
+                        <button type="button" onclick="saveBotUsername()" class="px-3.5 py-2 rounded-xl accent-btn text-xs font-bold shrink-0">Simpan</button>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+              </div>
+
+              <!-- Kolom Kanan: Kustomisasi Tampilan Penuh & Gemini API -->
+              <div class="lg:col-span-6 space-y-5">
+
+                <div class="theme-surface rounded-[24px] border p-5 sm:p-6 space-y-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 class="font-display text-base font-extrabold theme-text">Kustomisasi Warna &amp; Tema</h3>
+                      <p class="text-xs theme-text-sec">100% latar belakang berubah otomatis &amp; tersimpan per akun.</p>
+                    </div>
+                    <button type="button" onclick="resetThemeSettings()" class="px-3 py-1.5 rounded-xl border theme-input theme-hover text-[11px] font-bold theme-text-sec">
+                      Reset Default
+                    </button>
+                  </div>
+
+                  <!-- Light & Dark Background Presets -->
+                  <div class="space-y-3">
+                    <div>
+                      <p class="text-[11px] font-bold uppercase tracking-wider theme-text-muted mb-2">Tema Terang Berwarna</p>
+                      <div id="cfg-bg-light" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                    </div>
+                    <div>
+                      <p class="text-[11px] font-bold uppercase tracking-wider theme-text-muted mb-2">Tema Gelap</p>
+                      <div id="cfg-bg-dark" class="grid grid-cols-3 gap-2"></div>
+                    </div>
+                    <!-- Custom Color Picker + Manual Hex -->
+                    <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t theme-border">
+                      <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border theme-input theme-hover cursor-pointer text-xs font-bold theme-text">
+                        <input id="cfg-bg-picker" type="color" value="#d8f0e5" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0" />
+                        <span>Pilih Warna Bebas</span>
+                      </label>
+                      <div class="flex items-center gap-1.5">
+                        <input id="cfg-bg-hex-input" type="text" maxlength="7" placeholder="#d8f0e5" class="w-24 px-3 py-2 rounded-xl border theme-input font-num text-xs font-bold uppercase" />
+                        <button type="button" onclick="applyManualHex('cfg-bg-hex-input')" class="px-3 py-2 rounded-xl accent-btn text-xs font-bold">Terapkan</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Accent Theme -->
+                  <div class="space-y-2.5 pt-3 border-t theme-border">
+                    <label class="block text-xs font-bold theme-text-sec">Warna Aksen Utama</label>
+                    <div id="cfg-accent-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                  </div>
+
+                  <!-- Typography Style -->
+                  <div class="space-y-2.5 pt-3 border-t theme-border">
+                    <label class="block text-xs font-bold theme-text-sec">Gaya Tipografi</label>
+                    <div id="cfg-font-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+                  </div>
+                </div>
+
+                <!-- Gemini API Key -->
+                <div class="theme-surface rounded-[24px] border p-5 sm:p-6 space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                    </div>
+                    <div>
+                      <h3 class="font-display text-base font-extrabold theme-text">Gemini API Key (Opsional)</h3>
+                      <p class="text-xs theme-text-sec">Disimpan lokal di perangkat untuk Scan Struk langsung dari web.</p>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="cfg-gemini-key" type="password" placeholder="Tempel AIzaSy..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border theme-input text-xs font-medium" />
+                    <button type="button" onclick="saveGeminiKey()" class="px-4 py-2.5 rounded-xl accent-btn text-xs font-bold shrink-0">Simpan</button>
+                    <button type="button" onclick="clearGeminiKey()" class="px-3.5 py-2.5 rounded-xl border theme-input theme-hover theme-text-sec text-xs font-bold shrink-0">Hapus</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (< 768px) with Center FAB -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 theme-sidebar border-t z-40 px-2 pt-1.5 safe-bottom-nav grid grid-cols-5 items-end">
+      <button data-tab="ringkasan" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="7" height="9" x="3" y="3" rx="2"/><rect width="7" height="5" x="14" y="3" rx="2"/><rect width="7" height="9" x="14" y="12" rx="2"/><rect width="7" height="5" x="3" y="16" rx="2"/></svg>
+        <span>Ringkasan</span>
+      </button>
+
+      <button data-tab="transaksi" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        <span>Transaksi</span>
+      </button>
+
+      <div class="flex flex-col items-center -mt-6">
+        <button type="button" onclick="switchTab('scan')" aria-label="Scan Struk" class="w-14 h-14 rounded-2xl hero-surface text-white flex items-center justify-center border-4 active:scale-95 transition-transform" style="border-color: var(--bg-canvas);">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+        </button>
+        <span class="text-[10px] font-extrabold accent-text mt-0.5">Scan</span>
+      </div>
+
+      <button data-tab="safedana" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg>
+        <span>Safe Dana</span>
+      </button>
+
+      <button data-tab="pengaturan" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Setelan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== QUICK THEME DRAWER (LIVE PREVIEW) ==================== -->
+  <div id="drawer-theme" class="hidden fixed inset-0 z-50 flex justify-end">
+    <div onclick="closeModal('drawer-theme')" class="fixed inset-0 bg-black/35 backdrop-blur-[2px]"></div>
+    <div class="relative w-full max-w-sm h-full theme-surface border-l overflow-y-auto p-6 space-y-5 z-10">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-base font-extrabold theme-text">Ubah Warna &amp; Tema</h3>
+          <p class="text-[11px] theme-text-sec">Geser warna &amp; lihat layar berubah langsung.</p>
+        </div>
+        <button type="button" onclick="closeModal('drawer-theme')" class="p-1.5 rounded-xl theme-hover theme-text-sec">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <p class="text-[11px] font-bold uppercase tracking-wider theme-text-muted">Tema Terang Berwarna</p>
+        <div id="drawer-bg-light" class="grid grid-cols-2 gap-2"></div>
+
+        <p class="text-[11px] font-bold uppercase tracking-wider theme-text-muted pt-2">Tema Gelap</p>
+        <div id="drawer-bg-dark" class="grid grid-cols-3 gap-2"></div>
+
+        <div class="pt-2 border-t theme-border space-y-2">
+          <p class="text-xs font-bold theme-text-sec">Warna Bebas (Live)</p>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border theme-input theme-hover cursor-pointer text-xs font-bold theme-text">
+              <input id="drawer-bg-picker" type="color" value="#d8f0e5" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0" />
+              <span>Color Picker</span>
+            </label>
+            <input id="drawer-bg-hex-input" type="text" maxlength="7" class="w-24 px-2.5 py-2 rounded-xl border theme-input font-num text-xs font-bold uppercase" />
+            <button type="button" onclick="applyManualHex('drawer-bg-hex-input')" class="px-3 py-2 rounded-xl accent-btn text-xs font-bold">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-3 border-t theme-border">
+        <p class="text-xs font-bold theme-text-sec">Warna Aksen</p>
+        <div id="drawer-accent-grid" class="grid grid-cols-2 gap-2"></div>
+      </div>
+
+      <div class="space-y-2 pt-3 border-t theme-border">
+        <p class="text-xs font-bold theme-text-sec">Gaya Tipografi</p>
+        <div id="drawer-font-grid" class="grid grid-cols-1 gap-2"></div>
+      </div>
+
+      <button type="button" onclick="resetThemeSettings()" class="w-full py-2.5 rounded-xl border theme-input theme-hover text-xs font-bold theme-text-sec">
+        Reset ke Warna Default
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS (ALL THEME-AWARE) ==================== -->
+
+  <!-- Modal: Detail Transaksi -->
+  <div id="modal-tx-detail" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="theme-surface rounded-[24px] border w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-extrabold theme-text">Detail Transaksi</h3>
+        <button type="button" onclick="closeModal('modal-tx-detail')" class="p-1.5 rounded-xl theme-hover theme-text-sec">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="tx-detail-body" class="space-y-3 text-xs"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="detail-btn-edit" class="px-4 py-2 rounded-xl border theme-input theme-hover theme-text text-xs font-bold">Edit</button>
+        <button type="button" id="detail-btn-delete" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-bold">Hapus</button>
+        <button type="button" onclick="closeModal('modal-tx-detail')" class="px-4 py-2 rounded-xl accent-btn text-xs font-bold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Transaction -->
+  <div id="modal-tx" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="theme-surface rounded-[24px] border w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-tx-title" class="font-display text-base font-extrabold theme-text">Tambah Transaksi</h3>
+        <button type="button" onclick="closeModal('modal-tx')" class="p-1.5 rounded-xl theme-hover theme-text-sec">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="tx-form" onsubmit="submitTxForm(event)" class="space-y-3.5">
+        <input type="hidden" id="tx-form-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold theme-text-sec mb-1">Tipe</label>
+            <select id="tx-form-type" class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-bold">
+              <option value="expense">Pengeluaran</option>
+              <option value="income">Pemasukan</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold theme-text-sec mb-1">Tanggal</label>
+            <input id="tx-form-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold theme-text-sec mb-1">Judul / Nama Toko</label>
+          <input id="tx-form-title" type="text" required placeholder="Contoh: Indomaret, Gaji Bulanan" class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-medium" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold theme-text-sec mb-1">Kategori</label>
+            <select id="tx-form-category" class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-bold"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold theme-text-sec mb-1">Nominal (Rp)</label>
+            <input id="tx-form-amount" type="number" min="1" required placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border theme-input font-num text-sm font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold theme-text-sec mb-1">Catatan</label>
+          <textarea id="tx-form-notes" rows="2" placeholder="Opsional..." class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-tx')" class="px-4 py-2.5 rounded-xl border theme-input theme-hover text-xs font-bold theme-text-sec">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl accent-btn text-xs font-bold">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Safe Dana Goal -->
+  <div id="modal-goal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="theme-surface rounded-[24px] border w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-goal-title" class="font-display text-base font-extrabold theme-text">Buat Target Safe Dana</h3>
+        <button type="button" onclick="closeModal('modal-goal')" class="p-1.5 rounded-xl theme-hover theme-text-sec">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="goal-form" onsubmit="submitGoalForm(event)" class="space-y-3.5">
+        <input type="hidden" id="goal-form-id" />
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl theme-input border">
+          <button type="button" data-mode="time" onclick="setGoalCalcMode('time')" class="goal-mode-btn py-2 rounded-xl text-xs font-bold transition-all">Hitung Estimasi Waktu</button>
+          <button type="button" data-mode="monthly" onclick="setGoalCalcMode('monthly')" class="goal-mode-btn py-2 rounded-xl text-xs font-bold transition-all">Hitung Setoran Wajib</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold theme-text-sec mb-1">Nama Target</label>
+          <input id="goal-name" type="text" required placeholder="Contoh: Laptop Baru, Dana Darurat" class="w-full px-3.5 py-2.5 rounded-xl border theme-input text-xs font-medium" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold theme-text-sec mb-1">Target Harga (Rp)</label>
+            <input id="goal-target" type="number" min="1000" required oninput="updateGoalCalcPreview()" placeholder="12000000" class="w-full px-3.5 py-2.5 rounded-xl border theme-input font-num text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold theme-text-sec mb-1">Dana Awal (Rp)</label>
+            <input id="goal-saved" type="number" min="0" value="0" oninput="updateGoalCalcPreview()" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border theme-input font-num text-xs font-bold" />
+          </div>
+        </div>
+
+        <div id="goal-mode-time-field">
+          <label class="block text-xs font-bold theme-text-sec mb-1">Rencana Setoran per Bulan (Rp)</label>
+          <input id="goal-monthly" type="number" min="1000" value="1000000" oninput="updateGoalCalcPreview()" class="w-full px-3.5 py-2.5 rounded-xl border theme-input font-num text-xs font-bold" />
+        </div>
+
+        <div id="goal-mode-monthly-field" class="hidden">
+          <label class="block text-xs font-bold theme-text-sec mb-1">Target Tanggal Tercapai</label>
+          <input id="goal-target-date" type="date" oninput="updateGoalCalcPreview()" class="w-full px-3.5 py-2.5 rounded-xl border theme-input font-num text-xs font-bold" />
+        </div>
+
+        <div id="goal-calc-preview" class="rounded-2xl bg-violet-500/15 border border-violet-500/30 p-4 text-xs space-y-1.5"></div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-goal')" class="px-4 py-2.5 rounded-xl border theme-input theme-hover text-xs font-bold theme-text-sec">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">Simpan Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Setor Dana Cepat -->
+  <div id="modal-deposit" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="theme-surface rounded-[24px] border w-full max-w-sm p-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-base font-extrabold theme-text">Setor Dana Tabungan</h3>
+        <button type="button" onclick="closeModal('modal-deposit')" class="p-1.5 rounded-xl theme-hover theme-text-sec">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="submitDepositForm(event)" class="space-y-3.5">
+        <input type="hidden" id="deposit-goal-id" />
+        <p id="deposit-goal-name" class="text-xs font-bold text-violet-500 bg-violet-500/15 px-3.5 py-2.5 rounded-xl"></p>
+        <div>
+          <label class="block text-xs font-bold theme-text-sec mb-1">Nominal Setoran (Rp)</label>
+          <input id="deposit-amount" type="number" min="1000" required placeholder="500000" class="w-full px-3.5 py-2.5 rounded-xl border theme-input font-num text-sm font-bold" />
+        </div>
+        <label class="flex items-center gap-2 text-xs theme-text-sec cursor-pointer">
+          <input id="deposit-record-tx" type="checkbox" checked class="rounded" />
+          Catat juga sebagai pengeluaran di Buku Transaksi
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-deposit')" class="px-4 py-2.5 rounded-xl border theme-input theme-hover text-xs font-bold theme-text-sec">Batal</button>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">Simpan Setoran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Konfirmasi -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="theme-surface rounded-[24px] border w-full max-w-sm p-6 space-y-4">
+      <h3 id="confirm-title" class="font-display text-base font-extrabold theme-text">Konfirmasi</h3>
+      <p id="confirm-message" class="text-xs theme-text-sec leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-confirm')" class="px-4 py-2.5 rounded-xl border theme-input theme-hover text-xs font-bold theme-text-sec">Batal</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function() {
+      // =========================================================================
+      // 1. KONFIGURASI UTAMA (FIREBASE & BOT TELEGRAM)
+      // =========================================================================
+      const DEFAULT_TELEGRAM_BOT_USERNAME = "dompetin_keuangan_bot";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyAoaAqThAlKTQgVXiUjIhCtxiplnmH-6j4",
+        authDomain: "dompetin-6cf71.firebaseapp.com",
+        projectId: "dompetin-6cf71",
+        storageBucket: "dompetin-6cf71.firebasestorage.app",
+        messagingSenderId: "715045057008",
+        appId: "1:715045057008:web:074af5702d2865a424ad35",
+        measurementId: "G-4WY8H4WCT8"
+      };
+
+      const LS_GEMINI_KEY = "dompetin_gemini_api_key";
+      const LS_BOT_USER = "dompetin_bot_username";
+      const LS_SETTINGS = "dompetin_theme_settings_v2";
+
+      const safeStorage = {
+        get: function(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
+        set: function(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} },
+        remove: function(k) { try { window.localStorage.removeItem(k); } catch (_) {} }
+      };
+
+      // =========================================================================
+      // 2. PRESET WARNA BACKGROUND (TERANG & GELAP), AKSEN & TIPOGRAFI
+      // =========================================================================
+      const DEFAULT_SETTINGS = { bgColor: '#d8f0e5', accentTheme: 'emerald', fontStyle: 'bricolage' };
+
+      const BG_LIGHT_PRESETS = [
+        { name: 'Mint Segar', hex: '#d8f0e5' },
+        { name: 'Pasir Hangat', hex: '#f4e7cf' },
+        { name: 'Langit Lembut', hex: '#d7e7fb' },
+        { name: 'Lavender Mist', hex: '#e5ddfb' },
+        { name: 'Mawar Pastel', hex: '#f7dce7' },
+        { name: 'Hijau Sage', hex: '#dfe9dc' }
+      ];
+
+      const BG_DARK_PRESETS = [
+        { name: 'Midnight Slate', hex: '#111827' },
+        { name: 'Zamrud Malam', hex: '#0d2420' },
+        { name: 'Indigo Malam', hex: '#16142e' }
+      ];
+
+      const ACCENT_THEMES = {
+        emerald: { label: 'Emerald', swatch: '#0f766e', accent: '#0f766e', strong: '#115e59', soft: 'rgba(15, 118, 110, 0.16)', g1: '#0f172a', g2: '#047857' },
+        ocean:   { label: 'Ocean Blue', swatch: '#0284c7', accent: '#0284c7', strong: '#0369a1', soft: 'rgba(2, 132, 199, 0.16)', g1: '#0c192c', g2: '#0369a1' },
+        violet:  { label: 'Royal Violet', swatch: '#6d28d9', accent: '#6d28d9', strong: '#5b21b6', soft: 'rgba(109, 40, 217, 0.16)', g1: '#1e1b4b', g2: '#7c3aed' },
+        coral:   { label: 'Coral Sunset', swatch: '#ea580c', accent: '#ea580c', strong: '#c2410c', soft: 'rgba(234, 88, 12, 0.16)', g1: '#29150e', g2: '#f97316' }
+      };
+
+      const FONT_STYLES = {
+        bricolage: { label: 'Bricolage + Jakarta', sample: 'Bricolage', display: '"Bricolage Grotesque", system-ui, sans-serif', body: '"Plus Jakarta Sans", system-ui, sans-serif' },
+        space:     { label: 'Space Grotesk + Outfit', sample: 'Space Grotesk', display: '"Space Grotesk", system-ui, sans-serif', body: '"Outfit", system-ui, sans-serif' },
+        sora:      { label: 'Sora + DM Sans', sample: 'Sora', display: '"Sora", system-ui, sans-serif', body: '"DM Sans", system-ui, sans-serif' }
+      };
+
+      const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const CATEGORIES = [
+        "Makanan & Minuman", "Transportasi", "Belanja", "Tagihan & Utilitas",
+        "Kesehatan", "Hiburan", "Gaji", "Bonus / Usaha", "Lainnya"
+      ];
+
+      const CATEGORY_META = {
+        "Makanan & Minuman": { color: "#F59E0B", bg: "rgba(245, 158, 11, 0.16)", svg: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
+        "Transportasi": { color: "#0EA5E9", bg: "rgba(14, 165, 233, 0.16)", svg: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>' },
+        "Belanja": { color: "#6366F1", bg: "rgba(99, 102, 241, 0.16)", svg: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+        "Tagihan & Utilitas": { color: "#F43F5E", bg: "rgba(244, 63, 94, 0.16)", svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+        "Kesehatan": { color: "#10B981", bg: "rgba(16, 185, 129, 0.16)", svg: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>' },
+        "Hiburan": { color: "#EC4899", bg: "rgba(236, 72, 153, 0.16)", svg: '<rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/>' },
+        "Gaji": { color: "#14B8A6", bg: "rgba(20, 184, 166, 0.16)", svg: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>' },
+        "Bonus / Usaha": { color: "#8B5CF6", bg: "rgba(139, 92, 246, 0.16)", svg: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
+        "Lainnya": { color: "#64748B", bg: "rgba(100, 116, 139, 0.16)", svg: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>' }
+      };
+
+      const today = new Date();
+      const state = {
+        authMode: 'login',
+        user: null,
+        userProfile: null,
+        settings: Object.assign({}, DEFAULT_SETTINGS),
+        isDarkTheme: false,
+        activeTab: 'ringkasan',
+        periodMode: 'bulanan',
+        selectedDate: toISODate(today),
+        selectedMonth: today.getMonth(),
+        selectedYear: today.getFullYear(),
+        customStart: toISODate(new Date(today.getFullYear(), today.getMonth(), 1)),
+        customEnd: toISODate(today),
+        transactions: [],
+        goals: [],
+        goalCalcMode: 'time',
+        scannedBase64: null,
+        scannedMime: 'image/jpeg',
+        unsubscribers: [],
+        pairTimerId: null
+      };
+
+      let fbAuth = null;
+      let fbDb = null;
+      let cashflowChartInst = null;
+      let categoryChartInst = null;
+
+      // =========================================================================
+      // 3. MESIN TEMA DINAMIS (MATEMATIS BERBASIS LUMINANCE)
+      // =========================================================================
+      function hexToRgb(hex) {
+        const clean = String(hex || '#d8f0e5').replace('#', '').trim();
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 216, g: 240, b: 229 };
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16)
+        };
+      }
+
+      function rgbToHex(r, g, b) {
+        const clamp = function(v) { return Math.max(0, Math.min(255, Math.round(v))); };
+        return '#' + [clamp(r), clamp(g), clamp(b)].map(function(x) { return x.toString(16).padStart(2, '0'); }).join('');
+      }
+
+      function mixHex(hexA, hexB, weightA) {
+        const a = hexToRgb(hexA);
+        const b = hexToRgb(hexB);
+        const w = Math.max(0, Math.min(1, weightA));
+        return rgbToHex(a.r * w + b.r * (1 - w), a.g * w + b.g * (1 - w), a.b * w + b.b * (1 - w));
+      }
+
+      function getRelativeLuminance(hex) {
+        const rgb = hexToRgb(hex);
+        const chan = [rgb.r, rgb.g, rgb.b].map(function(v) {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * chan[0] + 0.7152 * chan[1] + 0.0722 * chan[2];
+      }
+
+      function applyThemeVisuals(settingsObj, updateChartsNow) {
+        const cfg = Object.assign({}, DEFAULT_SETTINGS, settingsObj || {});
+        if (!/^#[0-9a-fA-F]{6}$/.test(cfg.bgColor)) cfg.bgColor = DEFAULT_SETTINGS.bgColor;
+        state.settings = cfg;
+
+        const bg = cfg.bgColor;
+        const L = getRelativeLuminance(bg);
+        const isLight = L >= 0.45;
+        state.isDarkTheme = !isLight;
+
+        const root = document.documentElement;
+        const accent = ACCENT_THEMES[cfg.accentTheme] || ACCENT_THEMES.emerald;
+        const font = FONT_STYLES[cfg.fontStyle] || FONT_STYLES.bricolage;
+
+        let sidebarColor, surfaceColor, surfaceHover, inputColor, borderColor, textPri, textSec, textMuted, shadowCard;
+
+        if (isLight) {
+          // Sidebar: 75% chosen color + 25% white (with subtle transparency for backdrop-blur)
+          const sbRgb = hexToRgb(mixHex(bg, '#ffffff', 0.75));
+          sidebarColor = 'rgba(' + sbRgb.r + ',' + sbRgb.g + ',' + sbRgb.b + ',0.88)';
+          // Surface/cards: 22% chosen color + 78% white
+          surfaceColor = mixHex(bg, '#ffffff', 0.22);
+          surfaceHover = mixHex(bg, '#ffffff', 0.34);
+          inputColor = mixHex(bg, '#ffffff', 0.14);
+          const brRgb = hexToRgb(mixHex(bg, '#0f172a', 0.55));
+          borderColor = 'rgba(' + brRgb.r + ',' + brRgb.g + ',' + brRgb.b + ',0.16)';
+          textPri = '#0f172a';
+          textSec = '#475569';
+          textMuted = '#64748b';
+          shadowCard = '0 8px 24px -8px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.05)';
+        } else {
+          // Dark mode: NEVER white!
+          const sbRgb = hexToRgb(mixHex(bg, '#000000', 0.78));
+          sidebarColor = 'rgba(' + sbRgb.r + ',' + sbRgb.g + ',' + sbRgb.b + ',0.90)';
+          surfaceColor = mixHex(bg, '#ffffff', 0.92); // +8% lighter
+          surfaceHover = mixHex(bg, '#ffffff', 0.86); // +14% lighter
+          inputColor = mixHex(bg, '#ffffff', 0.95);   // +5% lighter
+          borderColor = 'rgba(255, 255, 255, 0.14)';
+          textPri = '#f8fafc';
+          textSec = '#cbd5e1';
+          textMuted = '#94a3b8';
+          shadowCard = '0 10px 28px -8px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3)';
+        }
+
+        root.style.setProperty('--bg-canvas', bg);
+        root.style.setProperty('--bg-sidebar', sidebarColor);
+        root.style.setProperty('--bg-surface', surfaceColor);
+        root.style.setProperty('--bg-surface-hover', surfaceHover);
+        root.style.setProperty('--bg-input', inputColor);
+        root.style.setProperty('--border-color', borderColor);
+        root.style.setProperty('--text-primary', textPri);
+        root.style.setProperty('--text-secondary', textSec);
+        root.style.setProperty('--text-muted', textMuted);
+        root.style.setProperty('--accent', accent.accent);
+        root.style.setProperty('--accent-strong', accent.strong);
+        root.style.setProperty('--accent-soft', accent.soft);
+        root.style.setProperty('--hero-grad-1', accent.g1);
+        root.style.setProperty('--hero-grad-2', accent.g2);
+        root.style.setProperty('--font-display', font.display);
+        root.style.setProperty('--font-body', font.body);
+        root.style.setProperty('--shadow-card', shadowCard);
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', bg);
+
+        // Sync inputs
+        ['cfg-bg-picker', 'drawer-bg-picker'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.value = bg;
+        });
+        ['cfg-bg-hex-input', 'drawer-bg-hex-input'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el && document.activeElement !== el) el.value = bg.toUpperCase();
+        });
+
+        renderThemeSelectors();
+        if (updateChartsNow !== false && state.user) {
+          renderCharts();
+        }
+      }
+
+      function persistThemeSettings(settingsObj) {
+        safeStorage.set(LS_SETTINGS, JSON.stringify(settingsObj));
+        if (state.user && fbDb) {
+          fbDb.collection('users').doc(state.user.uid).set({ settings: settingsObj }, { merge: true }).catch(function() {});
+        }
+      }
+
+      window.selectThemePartial = function(partial, shouldSave) {
+        const next = Object.assign({}, state.settings, partial);
+        applyThemeVisuals(next, true);
+        if (shouldSave !== false) persistThemeSettings(next);
+      };
+
+      window.applyManualHex = function(inputId) {
+        let val = (document.getElementById(inputId).value || '').trim();
+        if (val && val[0] !== '#') val = '#' + val;
+        if (!/^#[0-9a-fA-F]{6}$/.test(val)) {
+          return showToast('Format hex harus 6 digit, contoh: #d8f0e5', 'error');
+        }
+        window.selectThemePartial({ bgColor: val.toLowerCase() }, true);
+        showToast('Warna latar diperbarui.');
+      };
+
+      window.resetThemeSettings = function() {
+        window.selectThemePartial(DEFAULT_SETTINGS, true);
+        showToast('Tema dikembalikan ke default.', 'info');
+      };
+
+      function renderThemeSelectors() {
+        function buildBgButtons(list) {
+          return list.map(function(p) {
+            const active = state.settings.bgColor.toLowerCase() === p.hex.toLowerCase();
+            return '<button type="button" onclick="selectThemePartial({ bgColor: \'' + p.hex + '\' }, true)" class="flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left transition-all ' + (active ? 'ring-2 ring-offset-1' : 'theme-hover') + '" style="border-color:' + (active ? 'var(--accent)' : 'var(--border-color)') + '; background: var(--bg-input);">' +
+              '<span class="w-5 h-5 rounded-lg shrink-0 border border-black/15" style="background:' + p.hex + '"></span>' +
+              '<span class="text-[11px] font-bold theme-text truncate">' + p.name + '</span>' +
+            '</button>';
+          }).join('');
+        }
+
+        const lightHtml = buildBgButtons(BG_LIGHT_PRESETS);
+        const darkHtml = buildBgButtons(BG_DARK_PRESETS);
+        ['cfg-bg-light', 'drawer-bg-light'].forEach(function(id) { const el = document.getElementById(id); if (el) el.innerHTML = lightHtml; });
+        ['cfg-bg-dark', 'drawer-bg-dark'].forEach(function(id) { const el = document.getElementById(id); if (el) el.innerHTML = darkHtml; });
+
+        const accHtml = Object.keys(ACCENT_THEMES).map(function(k) {
+          const t = ACCENT_THEMES[k];
+          const active = state.settings.accentTheme === k;
+          return '<button type="button" onclick="selectThemePartial({ accentTheme: \'' + k + '\' }, true)" class="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all ' + (active ? 'accent-btn border-transparent' : 'theme-input theme-hover theme-text') + '">' +
+            '<span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/40" style="background:' + t.swatch + '"></span>' +
+            '<span class="truncate">' + t.label + '</span>' +
+          '</button>';
+        }).join('');
+        ['cfg-accent-grid', 'drawer-accent-grid'].forEach(function(id) { const el = document.getElementById(id); if (el) el.innerHTML = accHtml; });
+
+        const fontHtml = Object.keys(FONT_STYLES).map(function(k) {
+          const f = FONT_STYLES[k];
+          const active = state.settings.fontStyle === k;
+          return '<button type="button" onclick="selectThemePartial({ fontStyle: \'' + k + '\' }, true)" class="p-2.5 rounded-xl border text-left transition-all ' + (active ? 'accent-btn border-transparent' : 'theme-input theme-hover theme-text') + '">' +
+            '<p class="text-xs font-extrabold truncate" style="font-family:' + f.display + '">' + f.sample + '</p>' +
+            '<p class="text-[10px] opacity-75 truncate mt-0.5">' + f.label + '</p>' +
+          '</button>';
+        }).join('');
+        ['cfg-font-grid', 'drawer-font-grid'].forEach(function(id) { const el = document.getElementById(id); if (el) el.innerHTML = fontHtml; });
+      }
+
+      window.openThemeDrawer = function() {
+        renderThemeSelectors();
+        document.getElementById('drawer-theme').classList.remove('hidden');
+      };
+
+      // =========================================================================
+      // 4. UTILITAS UMUM
+      // =========================================================================
+      function toISODate(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function formatRp(num) {
+        const n = Math.round(Number(num) || 0);
+        return 'Rp ' + Math.abs(n).toLocaleString('id-ID');
+      }
+
+      function formatDateShort(iso) {
+        if (!iso) return '-';
+        const p = String(iso).split('-').map(Number);
+        if (p.length !== 3 || !p[0]) return iso;
+        return p[2] + ' ' + MONTHS_ID[p[1] - 1].slice(0, 3) + ' ' + p[0];
+      }
+
+      function escHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function(m) {
+          return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m];
+        });
+      }
+
+      function getGreeting() {
+        const h = new Date().getHours();
+        if (h < 11) return 'Selamat Pagi';
+        if (h < 15) return 'Selamat Siang';
+        if (h < 19) return 'Selamat Sore';
+        return 'Selamat Malam';
+      }
+
+      function getDisplayName() {
+        if (state.userProfile && state.userProfile.displayName) return state.userProfile.displayName;
+        if (state.user && state.user.email) {
+          const raw = state.user.email.split('@')[0].split(/[._-]/)[0];
+          return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : 'Pengguna';
+        }
+        return 'Pengguna';
+      }
+
+      function getBotUsername() {
+        const custom = (state.userProfile && state.userProfile.bot_username) || safeStorage.get(LS_BOT_USER);
+        return (custom || DEFAULT_TELEGRAM_BOT_USERNAME).replace(/^@/, '').trim();
+      }
+
+      function getCatMeta(cat) {
+        return CATEGORY_META[cat] || CATEGORY_META["Lainnya"];
+      }
+
+      function getSourceMeta(src) {
+        if (src === 'telegram_photo' || src === 'telegram_text') {
+          return {
+            label: 'Telegram',
+            cls: 'bg-sky-500/15 text-sky-500 border-sky-500/30',
+            icon: '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>'
+          };
+        }
+        return {
+          label: 'Web',
+          cls: 'accent-soft-bg border-transparent',
+          icon: '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>'
+        };
+      }
+
+      function showToast(msg, type) {
+        type = type || 'success';
+        const box = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const cls = type === 'error' ? 'bg-rose-600 text-white' : type === 'info' ? 'bg-slate-900 text-white' : 'bg-teal-700 text-white';
+        const icon = type === 'error'
+          ? '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>'
+          : '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>';
+        el.className = 'pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2.5 transition-all duration-300 ' + cls;
+        el.innerHTML = icon + '<span>' + escHtml(msg) + '</span>';
+        box.appendChild(el);
+        setTimeout(function() {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(function() { el.remove(); }, 250);
+        }, 3400);
+      }
+
+      window.copyTextValue = function(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Berhasil disalin.');
+        } catch (_) {
+          showToast('Gagal menyalin otomatis.', 'error');
+        }
+        document.body.removeChild(ta);
+      };
+
+      // =========================================================================
+      // 5. FIREBASE INIT & MULTI-USER ONBOARDING
+      // =========================================================================
+      function initFirebase() {
+        try {
+          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+          try { fbDb.settings({ experimentalForceLongPolling: true, merge: true }); } catch (_) {}
+
+          fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function() {
+            return fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(function() {
+              return fbAuth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(function() {});
+            });
+          });
+
+          fbAuth.onAuthStateChanged(function(user) {
+            if (user) {
+              state.user = user;
+              ensureUserProfile(user).then(function() {
+                enterAppShell();
+                attachFirestoreListeners(user.uid);
+              });
+            } else {
+              detachListeners();
+              state.user = null;
+              state.userProfile = null;
+              state.transactions = [];
+              state.goals = [];
+              showAuthScreen();
+            }
+          });
+        } catch (err) {
+          showToast('Gagal menginisialisasi layanan: ' + err.message, 'error');
+        }
+      }
+
+      function ensureUserProfile(user, explicitName) {
+        const ref = fbDb.collection('users').doc(user.uid);
+        return ref.get().then(function(doc) {
+          if (!doc.exists) {
+            const fallbackName = explicitName || (user.email ? user.email.split('@')[0].split(/[._-]/)[0] : 'Pengguna');
+            const niceName = fallbackName.charAt(0).toUpperCase() + fallbackName.slice(1);
+            return ref.set({
+              email: user.email,
+              displayName: niceName,
+              created_at: firebase.firestore.FieldValue.serverTimestamp(),
+              telegram_id: null,
+              settings: Object.assign({}, DEFAULT_SETTINGS)
+            }, { merge: true });
+          } else {
+            const data = doc.data() || {};
+            if (!data.settings) {
+              return ref.set({ settings: Object.assign({}, DEFAULT_SETTINGS) }, { merge: true });
+            }
+          }
+        }).catch(function() {});
+      }
+
+      function detachListeners() {
+        state.unsubscribers.forEach(function(fn) { try { fn(); } catch (_) {} });
+        state.unsubscribers = [];
+        if (state.pairTimerId) { clearInterval(state.pairTimerId); state.pairTimerId = null; }
+      }
+
+      function attachFirestoreListeners(uid) {
+        detachListeners();
+
+        const unsubProfile = fbDb.collection('users').doc(uid).onSnapshot(function(snap) {
+          state.userProfile = snap.exists ? snap.data() : { email: state.user ? state.user.email : '' };
+          if (state.userProfile.settings) {
+            applyThemeVisuals(state.userProfile.settings, true);
+            safeStorage.set(LS_SETTINGS, JSON.stringify(state.userProfile.settings));
+          }
+          updateUserIdentityUI();
+          renderSettingsTab();
+        });
+
+        let initialLoaded = false;
+        const unsubTx = fbDb.collection('users').doc(uid).collection('transactions').onSnapshot(function(snap) {
+          if (initialLoaded) {
+            snap.docChanges().forEach(function(change) {
+              if (change.type === 'added') {
+                const d = change.doc.data();
+                if (d.source === 'telegram_photo' || d.source === 'telegram_text') {
+                  showToast('Struk baru dari Telegram: ' + (d.title || 'Transaksi') + ' (' + formatRp(d.amount) + ')', 'info');
+                }
+              }
+            });
+          }
+          initialLoaded = true;
+          state.transactions = snap.docs.map(function(d) { return Object.assign({ id: d.id }, d.data()); });
+          renderAll();
+        }, function(err) {
+          showToast('Gagal memuat transaksi: ' + err.message, 'error');
+        });
+
+        const unsubGoals = fbDb.collection('users').doc(uid).collection('safe_dana').onSnapshot(function(snap) {
+          state.goals = snap.docs.map(function(d) { return Object.assign({ id: d.id }, d.data()); });
+          renderAll();
+        });
+
+        state.unsubscribers = [unsubProfile, unsubTx, unsubGoals];
+      }
+
+      // =========================================================================
+      // 6. AUTENTIKASI
+      // =========================================================================
+      window.setAuthMode = function(mode) {
+        state.authMode = mode;
+        const isLogin = mode === 'login';
+        document.getElementById('auth-tab-login').className = 'py-2.5 rounded-xl text-xs font-bold transition-all ' + (isLogin ? 'accent-btn' : 'theme-text-sec');
+        document.getElementById('auth-tab-register').className = 'py-2.5 rounded-xl text-xs font-bold transition-all ' + (!isLogin ? 'accent-btn' : 'theme-text-sec');
+        document.getElementById('auth-name-wrap').classList.toggle('hidden', isLogin);
+        document.getElementById('auth-submit-btn').textContent = isLogin ? 'Masuk ke Dompetin' : 'Daftar Akun Baru';
+        document.getElementById('btn-forgot-pw').classList.toggle('hidden', !isLogin);
+        document.getElementById('auth-password').setAttribute('autocomplete', isLogin ? 'current-password' : 'new-password');
+        document.getElementById('auth-error-box').classList.add('hidden');
+      };
+
+      window.toggleAuthPassword = function() {
+        const inp = document.getElementById('auth-password');
+        const isPw = inp.type === 'password';
+        inp.type = isPw ? 'text' : 'password';
+        document.getElementById('eye-icon-show').classList.toggle('hidden', isPw);
+        document.getElementById('eye-icon-hide').classList.toggle('hidden', !isPw);
+      };
+
+      window.handleAuthSubmit = function(e) {
+        e.preventDefault();
+        const errBox = document.getElementById('auth-error-box');
+        errBox.classList.add('hidden');
+
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+        const nameVal = document.getElementById('auth-name').value.trim();
+
+        if (!email || !password) {
+          errBox.textContent = 'Mohon lengkapi alamat email dan kata sandi Anda.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const btn = document.getElementById('auth-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Memproses...';
+
+        const promise = state.authMode === 'login'
+          ? fbAuth.signInWithEmailAndPassword(email, password)
+          : fbAuth.createUserWithEmailAndPassword(email, password).then(function(cred) {
+              return ensureUserProfile(cred.user, nameVal);
+            });
+
+        promise.then(function() {
+          showToast(state.authMode === 'login' ? 'Berhasil masuk ke Dompetin.' : 'Akun baru berhasil dibuat.');
+        }).catch(function(err) {
+          const msgMap = {
+            'auth/invalid-credential': 'Email atau kata sandi tidak sesuai.',
+            'auth/wrong-password': 'Kata sandi yang Anda masukkan salah.',
+            'auth/user-not-found': 'Akun dengan email tersebut belum terdaftar.',
+            'auth/email-already-in-use': 'Email ini sudah terdaftar. Silakan masuk.',
+            'auth/weak-password': 'Kata sandi minimal 6 karakter.',
+            'auth/invalid-email': 'Format alamat email tidak valid.',
+            'auth/too-many-requests': 'Terlalu banyak percobaan. Coba beberapa saat lagi.',
+            'auth/unauthorized-domain': 'Domain ini belum diotorisasi di Firebase Authentication.'
+          };
+          errBox.textContent = msgMap[err.code] || err.message;
+          errBox.classList.remove('hidden');
+        }).finally(function() {
+          btn.disabled = false;
+          btn.textContent = state.authMode === 'login' ? 'Masuk ke Dompetin' : 'Daftar Akun Baru';
+        });
+      };
+
+      window.handleResetPassword = function() {
+        const email = document.getElementById('auth-email').value.trim();
+        if (!email) return showToast('Masukkan alamat email Anda terlebih dahulu.', 'error');
+        fbAuth.sendPasswordResetEmail(email).then(function() {
+          showToast('Tautan reset kata sandi telah dikirim ke email Anda.', 'info');
+        }).catch(function(err) {
+          showToast('Gagal mengirim reset sandi: ' + err.message, 'error');
+        });
+      };
+
+      window.handleLogout = function() {
+        if (fbAuth) fbAuth.signOut().then(function() { showToast('Anda telah keluar dari akun.', 'info'); });
+      };
+
+      function showAuthScreen() {
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('auth-view').classList.remove('hidden');
+      }
+
+      function enterAppShell() {
+        document.getElementById('auth-view').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        updateUserIdentityUI();
+        switchTab('ringkasan');
+      }
+
+      function updateUserIdentityUI() {
+        const email = state.user ? state.user.email : '-';
+        const name = getDisplayName();
+        const initial = name.charAt(0).toUpperCase();
+        document.getElementById('sidebar-avatar').textContent = initial;
+        document.getElementById('sidebar-user-name').textContent = name;
+        document.getElementById('sidebar-user-email').textContent = email;
+        document.getElementById('cfg-avatar').textContent = initial;
+        document.getElementById('mob-greeting').textContent = 'Halo, ' + name;
+        if (state.activeTab === 'ringkasan') {
+          document.getElementById('page-title').textContent = getGreeting() + ', ' + name;
+        }
+      }
+
+      // =========================================================================
+      // 7. WEB-TO-TELEGRAM 1-KLIK PAIRING
+      // =========================================================================
+      window.generateTelegramPairCode = function() {
+        if (!state.user || !fbDb) return;
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+
+        const expiresAt = Date.now() + 10 * 60 * 1000;
+        const btn = document.getElementById('btn-gen-tg-pair');
+        btn.disabled = true;
+
+        fbDb.collection('telegram_pair_codes').doc(code).set({
+          uid: state.user.uid,
+          email: state.user.email,
+          created_at: firebase.firestore.FieldValue.serverTimestamp(),
+          expires_at: expiresAt
+        }).then(function() {
+          const botUser = getBotUsername();
+          document.getElementById('tg-pair-code-display').textContent = code;
+          document.getElementById('tg-deep-link-btn').href = 'https://t.me/' + encodeURIComponent(botUser) + '?start=LINK_' + code;
+          document.getElementById('tg-fallback-cmd').textContent = '/hubungkan ' + state.user.email;
+          document.getElementById('tg-pair-box').classList.remove('hidden');
+          startPairCountdown(expiresAt);
+          showToast('Kode hubung siap! Klik Buka Telegram.');
+        }).catch(function(err) {
+          showToast('Gagal membuat kode: ' + err.message, 'error');
+        }).finally(function() {
+          btn.disabled = false;
+        });
+      };
+
+      function startPairCountdown(expiresAt) {
+        if (state.pairTimerId) clearInterval(state.pairTimerId);
+        const el = document.getElementById('tg-pair-countdown');
+        function tick() {
+          const left = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
+          const m = String(Math.floor(left / 60)).padStart(2, '0');
+          const s = String(left % 60).padStart(2, '0');
+          el.textContent = left > 0 ? m + ':' + s : 'Kedaluwarsa';
+          if (left <= 0) { clearInterval(state.pairTimerId); state.pairTimerId = null; }
+        }
+        tick();
+        state.pairTimerId = setInterval(tick, 1000);
+      }
+
+      window.disconnectTelegram = function() {
+        openConfirm('Putuskan Koneksi Telegram', 'Koneksi Telegram pada profil web akan dihapus. Lanjutkan?', function() {
+          fbDb.collection('users').doc(state.user.uid).set({ telegram_id: null }, { merge: true }).then(function() {
+            document.getElementById('tg-pair-box').classList.add('hidden');
+            showToast('Koneksi Telegram diputuskan.', 'info');
+          }).catch(function(err) {
+            showToast('Gagal memutuskan koneksi: ' + err.message, 'error');
+          });
+        });
+      };
+
+      window.saveBotUsername = function() {
+        const val = document.getElementById('cfg-bot-username').value.replace(/^@/, '').trim();
+        if (!val) return showToast('Username bot tidak boleh kosong.', 'error');
+        safeStorage.set(LS_BOT_USER, val);
+        if (state.user && fbDb) {
+          fbDb.collection('users').doc(state.user.uid).set({ bot_username: val }, { merge: true }).catch(function() {});
+        }
+        renderSettingsTab();
+        showToast('Username bot disimpan: @' + val);
+      };
+
+      window.saveDisplayName = function() {
+        const val = document.getElementById('cfg-display-name').value.trim();
+        if (!val) return showToast('Nama tampilan tidak boleh kosong.', 'error');
+        fbDb.collection('users').doc(state.user.uid).set({ displayName: val }, { merge: true }).then(function() {
+          showToast('Nama tampilan diperbarui.');
+        }).catch(function(err) {
+          showToast('Gagal menyimpan nama: ' + err.message, 'error');
+        });
+      };
+
+      // =========================================================================
+      // 8. FILTER PERIODE GLOBAL
+      // =========================================================================
+      function getFilteredByPeriod(list) {
+        return list.filter(function(tx) {
+          if (!tx.date) return false;
+          if (state.periodMode === 'semua') return true;
+          const parts = String(tx.date).split('-').map(Number);
+          if (state.periodMode === 'harian') return tx.date === state.selectedDate;
+          if (state.periodMode === 'bulanan') return parts[0] === state.selectedYear && (parts[1] - 1) === state.selectedMonth;
+          if (state.periodMode === 'tahunan') return parts[0] === state.selectedYear;
+          if (state.periodMode === 'custom') return tx.date >= state.customStart && tx.date <= state.customEnd;
+          return true;
+        }).sort(function(a, b) {
+          return String(b.date || '').localeCompare(String(a.date || ''));
+        });
+      }
+
+      window.setPeriodMode = function(mode) {
+        state.periodMode = mode;
+        document.querySelectorAll('.period-btn').forEach(function(btn) {
+          const active = btn.dataset.period === mode;
+          btn.className = 'period-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ' + (
+            active ? 'accent-btn' : 'theme-text-sec theme-hover'
+          );
+        });
+        document.getElementById('filter-input-harian').className = mode === 'harian' ? 'flex items-center gap-1.5' : 'hidden';
+        document.getElementById('filter-input-bulanan').className = mode === 'bulanan' ? 'flex items-center gap-1.5' : 'hidden';
+        document.getElementById('filter-input-tahunan').className = mode === 'tahunan' ? 'flex items-center gap-1.5' : 'hidden';
+        document.getElementById('filter-input-custom').className = mode === 'custom' ? 'flex items-center gap-1.5 flex-wrap' : 'hidden';
+        renderAll();
+      };
+
+      // =========================================================================
+      // 9. RENDER DASHBOARD, CHARTS (THEME-AWARE) & SEMUA MODUL
+      // =========================================================================
+      function renderAll() {
+        renderKPIs();
+        renderCharts();
+        renderRecentList();
+        renderDashboardSafeDana();
+        renderTransactionTable();
+        renderSafeDana();
+        renderSettingsTab();
+      }
+
+      function renderKPIs() {
+        const allIn = state.transactions.filter(function(t) { return t.type === 'income'; }).reduce(function(s, t) { return s + Number(t.amount || 0); }, 0);
+        const allOut = state.transactions.filter(function(t) { return t.type === 'expense'; }).reduce(function(s, t) { return s + Number(t.amount || 0); }, 0);
+        const saldoAll = allIn - allOut;
+
+        const pTx = getFilteredByPeriod(state.transactions);
+        const pInList = pTx.filter(function(t) { return t.type === 'income'; });
+        const pOutList = pTx.filter(function(t) { return t.type === 'expense'; });
+        const pIn = pInList.reduce(function(s, t) { return s + Number(t.amount || 0); }, 0);
+        const pOut = pOutList.reduce(function(s, t) { return s + Number(t.amount || 0); }, 0);
+        const pNet = pIn - pOut;
+
+        document.getElementById('kpi-saldo-period').textContent = (pNet < 0 ? '-' : '') + formatRp(pNet);
+        document.getElementById('kpi-saldo-total').textContent = (saldoAll < 0 ? '-' : '') + formatRp(saldoAll);
+
+        const diffHint = document.getElementById('saldo-diff-hint');
+        const showHint = state.periodMode !== 'semua' && saldoAll !== pNet;
+        diffHint.classList.toggle('hidden', !showHint);
+        diffHint.classList.toggle('flex', showHint);
+
+        document.getElementById('kpi-income-total').textContent = formatRp(pIn);
+        document.getElementById('kpi-income-count').textContent = pInList.length + ' transaksi';
+        document.getElementById('kpi-income-avg').textContent = 'Rata ' + formatRp(pInList.length ? pIn / pInList.length : 0);
+
+        const expRatio = pIn > 0 ? Math.round((pOut / pIn) * 100) : (pOut > 0 ? 100 : 0);
+        document.getElementById('kpi-expense-total').textContent = formatRp(pOut);
+        document.getElementById('kpi-expense-count').textContent = pOutList.length + ' transaksi';
+        document.getElementById('kpi-expense-ratio').textContent = expRatio + '% pemasukan';
+
+        const savingRate = pIn > 0 ? Math.round(((pIn - pOut) / pIn) * 100) : 0;
+        const clampedRate = Math.max(0, Math.min(100, savingRate));
+        document.getElementById('kpi-saving-rate').textContent = savingRate + '%';
+        document.getElementById('kpi-net-cashflow').textContent = (pNet >= 0 ? '+' : '-') + formatRp(pNet);
+        document.getElementById('kpi-saving-bar').style.width = clampedRate + '%';
+        const healthEl = document.getElementById('kpi-health-label');
+        if (savingRate >= 30) {
+          healthEl.textContent = 'Sangat Sehat';
+          healthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500';
+        } else if (savingRate >= 10) {
+          healthEl.textContent = 'Sehat';
+          healthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500';
+        } else if (pIn === 0 && pOut === 0) {
+          healthEl.textContent = 'Netral';
+          healthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 theme-text-sec';
+        } else {
+          healthEl.textContent = 'Perlu Hemat';
+          healthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500';
+        }
+
+        const sdSaved = state.goals.reduce(function(s, g) { return s + Number(g.saved_amount || 0); }, 0);
+        const sdTarget = state.goals.reduce(function(s, g) { return s + Number(g.target_amount || 0); }, 0);
+        const sdPct = sdTarget > 0 ? Math.min(100, Math.round((sdSaved / sdTarget) * 100)) : 0;
+        document.getElementById('kpi-safedana-total').textContent = formatRp(sdSaved);
+        document.getElementById('kpi-safedana-target').textContent = 'Target ' + formatRp(sdTarget);
+        document.getElementById('kpi-safedana-pct').textContent = sdPct + '%';
+        document.getElementById('kpi-safedana-bar').style.width = sdPct + '%';
+      }
+
+      function renderCharts() {
+        const pTx = getFilteredByPeriod(state.transactions);
+        let labels = [], incData = [], expData = [];
+        const sub = document.getElementById('cashflow-chart-subtitle');
+
+        // Dynamic theme-aware chart colors
+        const tickColor = state.isDarkTheme ? '#cbd5e1' : '#475569';
+        const gridColor = state.isDarkTheme ? 'rgba(255, 255, 255, 0.09)' : 'rgba(15, 23, 42, 0.08)';
+        const surfaceHex = getComputedStyle(document.documentElement).getPropertyValue('--bg-surface').trim() || '#ffffff';
+
+        if (state.periodMode === 'harian') {
+          sub.textContent = 'Transaksi pada ' + formatDateShort(state.selectedDate);
+          labels = pTx.length ? pTx.map(function(t) { return String(t.title || 'Transaksi').slice(0, 14); }) : ['Kosong'];
+          incData = pTx.length ? pTx.map(function(t) { return t.type === 'income' ? Number(t.amount) : 0; }) : [0];
+          expData = pTx.length ? pTx.map(function(t) { return t.type === 'expense' ? Number(t.amount) : 0; }) : [0];
+        } else if (state.periodMode === 'bulanan') {
+          sub.textContent = 'Arus kas harian — ' + MONTHS_ID[state.selectedMonth] + ' ' + state.selectedYear;
+          const days = new Date(state.selectedYear, state.selectedMonth + 1, 0).getDate();
+          labels = Array.from({ length: days }, function(_, i) { return String(i + 1); });
+          incData = Array(days).fill(0);
+          expData = Array(days).fill(0);
+          pTx.forEach(function(t) {
+            const day = Number(String(t.date).split('-')[2]) - 1;
+            if (day >= 0 && day < days) {
+              if (t.type === 'income') incData[day] += Number(t.amount);
+              else expData[day] += Number(t.amount);
+            }
+          });
+        } else if (state.periodMode === 'tahunan') {
+          sub.textContent = 'Arus kas bulanan — Tahun ' + state.selectedYear;
+          labels = MONTHS_ID.map(function(m) { return m.slice(0, 3); });
+          incData = Array(12).fill(0);
+          expData = Array(12).fill(0);
+          pTx.forEach(function(t) {
+            const m = Number(String(t.date).split('-')[1]) - 1;
+            if (m >= 0 && m < 12) {
+              if (t.type === 'income') incData[m] += Number(t.amount);
+              else expData[m] += Number(t.amount);
+            }
+          });
+        } else {
+          sub.textContent = state.periodMode === 'semua'
+            ? 'Ringkasan bulanan seluruh waktu'
+            : 'Rentang ' + formatDateShort(state.customStart) + ' s/d ' + formatDateShort(state.customEnd);
+          const map = {};
+          pTx.forEach(function(t) {
+            const key = state.periodMode === 'semua' ? String(t.date).slice(0, 7) : t.date;
+            if (!map[key]) map[key] = { in: 0, out: 0 };
+            if (t.type === 'income') map[key].in += Number(t.amount);
+            else map[key].out += Number(t.amount);
+          });
+          const keys = Object.keys(map).sort();
+          labels = keys.length ? keys : ['Kosong'];
+          incData = keys.length ? keys.map(function(k) { return map[k].in; }) : [0];
+          expData = keys.length ? keys.map(function(k) { return map[k].out; }) : [0];
+        }
+
+        const cfCtx = document.getElementById('cashflowChart').getContext('2d');
+        if (cashflowChartInst) cashflowChartInst.destroy();
+        cashflowChartInst = new Chart(cfCtx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: 'Pemasukan', data: incData, backgroundColor: '#10B981', borderRadius: 6, maxBarThickness: 22 },
+              { label: 'Pengeluaran', data: expData, backgroundColor: '#F43F5E', borderRadius: 6, maxBarThickness: 22 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A', padding: 10, cornerRadius: 10,
+                callbacks: { label: function(ctx) { return ctx.dataset.label + ': ' + formatRp(ctx.raw); } }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, color: tickColor } },
+              y: {
+                grid: { color: gridColor },
+                ticks: {
+                  font: { size: 10, weight: '600' }, color: tickColor,
+                  callback: function(v) { return v >= 1000000 ? (v / 1000000).toFixed(1) + 'jt' : v >= 1000 ? (v / 1000) + 'rb' : v; }
+                }
+              }
+            }
+          }
+        });
+
+        const expByCat = {};
+        pTx.filter(function(t) { return t.type === 'expense'; }).forEach(function(t) {
+          expByCat[t.category] = (expByCat[t.category] || 0) + Number(t.amount);
+        });
+        const entries = Object.entries(expByCat).sort(function(a, b) { return b[1] - a[1]; });
+        const totalExp = entries.reduce(function(s, e) { return s + e[1]; }, 0);
+
+        const catCanvas = document.getElementById('categoryChart');
+        const centerLabel = document.getElementById('category-center-label');
+        const emptyEl = document.getElementById('category-empty');
+        const legendEl = document.getElementById('category-legend');
+
+        if (categoryChartInst) categoryChartInst.destroy();
+        if (!entries.length) {
+          catCanvas.classList.add('hidden');
+          centerLabel.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          legendEl.innerHTML = '';
+          return;
+        }
+        catCanvas.classList.remove('hidden');
+        centerLabel.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        document.getElementById('category-center-total').textContent = formatRp(totalExp);
+
+        categoryChartInst = new Chart(catCanvas.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: entries.map(function(e) { return e[0]; }),
+            datasets: [{
+              data: entries.map(function(e) { return e[1]; }),
+              backgroundColor: entries.map(function(e) { return getCatMeta(e[0]).color; }),
+              borderWidth: 2,
+              borderColor: surfaceHex
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A', padding: 10, cornerRadius: 10,
+                callbacks: { label: function(ctx) { return ctx.label + ': ' + formatRp(ctx.raw); } }
+              }
+            }
+          }
+        });
+
+        legendEl.innerHTML = entries.map(function(pair) {
+          const cat = pair[0], val = pair[1];
+          const pct = Math.round((val / totalExp) * 100);
+          const meta = getCatMeta(cat);
+          return '<div class="space-y-1">' +
+            '<div class="flex items-center justify-between text-xs">' +
+              '<span class="flex items-center gap-2 font-bold theme-text truncate">' +
+                '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + meta.color + '"></span>' +
+                escHtml(cat) +
+              '</span>' +
+              '<span class="font-num font-bold theme-text ml-2 shrink-0">' + formatRp(val) + ' <span class="theme-text-muted font-semibold">(' + pct + '%)</span></span>' +
+            '</div>' +
+            '<div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--border-color);">' +
+              '<div class="h-full rounded-full" style="width:' + pct + '%; background:' + meta.color + '"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderRecentList() {
+        const list = getFilteredByPeriod(state.transactions).slice(0, 6);
+        const box = document.getElementById('recent-tx-list');
+        if (!list.length) {
+          box.innerHTML = '<div class="py-10 text-center text-xs theme-text-muted">Belum ada transaksi pada periode ini.</div>';
+          return;
+        }
+        box.innerHTML = list.map(function(tx) {
+          const isIn = tx.type === 'income';
+          const cat = getCatMeta(tx.category);
+          const src = getSourceMeta(tx.source);
+          return '<button type="button" onclick="openTxDetailModal(\'' + tx.id + '\')" class="w-full px-5 sm:px-6 py-3.5 theme-hover transition-colors flex items-center justify-between gap-3 text-left">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background:' + cat.bg + '; color:' + cat.color + '">' +
+                '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + cat.svg + '</svg>' +
+              '</div>' +
+              '<div class="min-w-0">' +
+                '<p class="text-xs sm:text-sm font-bold theme-text truncate">' + escHtml(tx.title || 'Transaksi') + '</p>' +
+                '<div class="flex items-center gap-2 mt-0.5 flex-wrap">' +
+                  '<span class="text-[11px] font-medium theme-text-muted">' + formatDateShort(tx.date) + '</span>' +
+                  '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-bold ' + src.cls + '">' + src.icon + src.label + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-right shrink-0">' +
+              '<p class="font-num text-xs sm:text-sm font-bold ' + (isIn ? 'text-emerald-500' : 'text-rose-500') + '">' + (isIn ? '+' : '-') + formatRp(tx.amount) + '</p>' +
+              '<p class="text-[10px] font-semibold theme-text-muted mt-0.5">' + escHtml(tx.category) + '</p>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderDashboardSafeDana() {
+        const box = document.getElementById('dashboard-safedana-list');
+        if (!state.goals.length) {
+          box.innerHTML = '<div class="py-8 text-center text-xs theme-text-muted">Belum ada target Safe Dana.</div>';
+          return;
+        }
+        box.innerHTML = state.goals.slice(0, 3).map(function(g) {
+          const saved = Number(g.saved_amount || 0);
+          const target = Math.max(1, Number(g.target_amount || 1));
+          const rem = Math.max(0, target - saved);
+          const pct = Math.min(100, Math.round((saved / target) * 100));
+          const monthly = Math.max(1, Number(g.monthly_saving || 1));
+          const estMonths = rem > 0 ? Math.ceil(rem / monthly) : 0;
+          return '<div class="p-3.5 rounded-2xl theme-input border space-y-2">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<p class="text-xs font-extrabold theme-text truncate">' + escHtml(g.name) + '</p>' +
+                '<p class="font-num text-[11px] font-semibold theme-text-sec mt-0.5">' + formatRp(saved) + ' / ' + formatRp(target) + '</p>' +
+              '</div>' +
+              '<button type="button" onclick="openDepositModal(\'' + g.id + '\')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-bold transition-colors">+ Setor</button>' +
+            '</div>' +
+            '<div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--border-color);">' +
+              '<div class="h-full rounded-full bg-gradient-to-r from-violet-500 to-teal-500 transition-all duration-500" style="width:' + pct + '%"></div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between text-[10px] font-bold">' +
+              '<span class="text-violet-500">' + pct + '% terkumpul</span>' +
+              '<span class="theme-text-muted">' + (rem === 0 ? 'Tercapai' : estMonths + ' bln lagi') + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderTransactionTable() {
+        const search = (document.getElementById('tx-search').value || '').toLowerCase().trim();
+        const fType = document.getElementById('tx-filter-type').value;
+        const fCat = document.getElementById('tx-filter-category').value;
+        const fSrc = document.getElementById('tx-filter-source').value;
+
+        const list = getFilteredByPeriod(state.transactions).filter(function(tx) {
+          if (fType !== 'all' && tx.type !== fType) return false;
+          if (fCat !== 'all' && tx.category !== fCat) return false;
+          if (fSrc === 'telegram' && tx.source !== 'telegram_photo' && tx.source !== 'telegram_text') return false;
+          if (fSrc === 'web' && (tx.source === 'telegram_photo' || tx.source === 'telegram_text')) return false;
+          if (search && ((tx.title || '') + ' ' + (tx.notes || '') + ' ' + (tx.category || '')).toLowerCase().indexOf(search) === -1) return false;
+          return true;
+        });
+
+        const sumIn = list.filter(function(t) { return t.type === 'income'; }).reduce(function(s, t) { return s + Number(t.amount || 0); }, 0);
+        const sumOut = list.filter(function(t) { return t.type === 'expense'; }).reduce(function(s, t) { return s + Number(t.amount || 0); }, 0);
+        document.getElementById('tx-table-count').textContent = list.length;
+        document.getElementById('tx-sum-in').textContent = formatRp(sumIn);
+        document.getElementById('tx-sum-out').textContent = formatRp(sumOut);
+
+        const tbody = document.getElementById('tx-table-body');
+        const empty = document.getElementById('tx-table-empty');
+        if (!list.length) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        tbody.innerHTML = list.map(function(tx) {
+          const isIn = tx.type === 'income';
+          const cat = getCatMeta(tx.category);
+          const src = getSourceMeta(tx.source);
+          return '<tr class="theme-hover transition-colors">' +
+            '<td class="py-3.5 px-4 theme-text-sec font-medium whitespace-nowrap">' + formatDateShort(tx.date) + '</td>' +
+            '<td class="py-3.5 px-4">' +
+              '<button type="button" onclick="openTxDetailModal(\'' + tx.id + '\')" class="text-left group">' +
+                '<p class="font-bold theme-text group-hover:underline">' + escHtml(tx.title) + '</p>' +
+                (tx.notes ? '<p class="text-[11px] theme-text-muted truncate max-w-xs">' + escHtml(tx.notes) + '</p>' : '') +
+              '</button>' +
+            '</td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:' + cat.bg + '; color:' + cat.color + '">' + escHtml(tx.category) + '</span></td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-bold ' + src.cls + '">' + src.icon + src.label + '</span></td>' +
+            '<td class="py-3.5 px-4 text-right font-num font-bold whitespace-nowrap ' + (isIn ? 'text-emerald-500' : 'text-rose-500') + '">' + (isIn ? '+' : '-') + formatRp(tx.amount) + '</td>' +
+            '<td class="py-3.5 px-4 text-center whitespace-nowrap">' +
+              '<div class="inline-flex items-center gap-1">' +
+                '<button type="button" onclick="openEditTxModal(\'' + tx.id + '\')" title="Edit" class="p-1.5 rounded-lg theme-hover theme-text"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>' +
+                '<button type="button" onclick="deleteTransaction(\'' + tx.id + '\')" title="Hapus" class="p-1.5 rounded-lg hover:bg-rose-500/15 text-rose-500"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderSafeDana() {
+        const grid = document.getElementById('goals-grid');
+        if (!state.goals.length) {
+          grid.innerHTML = '<div class="md:col-span-2 xl:col-span-3 theme-surface rounded-[24px] border p-12 text-center text-xs theme-text-sec">Belum ada target Safe Dana. Klik tombol "Target Baru" untuk memulai rencana tabungan Anda.</div>';
+          return;
+        }
+        grid.innerHTML = state.goals.map(function(g) {
+          const saved = Number(g.saved_amount || 0);
+          const target = Math.max(1, Number(g.target_amount || 1));
+          const monthly = Math.max(1, Number(g.monthly_saving || 1));
+          const rem = Math.max(0, target - saved);
+          const pct = Math.min(100, Math.round((saved / target) * 100));
+          const monthsLeft = rem > 0 ? Math.ceil(rem / monthly) : 0;
+          const estDate = new Date(today.getFullYear(), today.getMonth() + monthsLeft, 1);
+          const estLabel = rem === 0 ? 'Tercapai' : monthsLeft + ' bln (' + MONTHS_ID[estDate.getMonth()].slice(0, 3) + ' ' + estDate.getFullYear() + ')';
+
+          return '<div class="theme-surface rounded-[24px] border p-5 flex flex-col justify-between space-y-4">' +
+            '<div class="space-y-3.5">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<h4 class="font-display text-sm font-extrabold theme-text truncate">' + escHtml(g.name) + '</h4>' +
+                  '<p class="font-num text-[11px] font-semibold theme-text-sec mt-0.5">Setoran: ' + formatRp(monthly) + '/bln</p>' +
+                '</div>' +
+                '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ' + (rem === 0 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-violet-500/15 text-violet-500') + '">' + estLabel + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="flex items-center justify-between text-xs mb-1.5">' +
+                  '<span class="font-num font-bold text-violet-500">' + formatRp(saved) + '</span>' +
+                  '<span class="font-num font-semibold theme-text-sec">' + formatRp(target) + ' (' + pct + '%)</span>' +
+                '</div>' +
+                '<div class="w-full h-2.5 rounded-full overflow-hidden" style="background: var(--border-color);">' +
+                  '<div class="h-full rounded-full ' + (rem === 0 ? 'bg-emerald-500' : 'bg-gradient-to-r from-violet-500 to-teal-500') + ' transition-all duration-500" style="width:' + pct + '%"></div>' +
+                '</div>' +
+                '<p class="font-num text-[11px] theme-text-muted mt-1.5">Sisa kebutuhan: ' + formatRp(rem) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2 pt-3 border-t theme-border">' +
+              '<button type="button" onclick="openDepositModal(\'' + g.id + '\')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors">' +
+                '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M12 5v14"/></svg>' +
+                'Setor Cepat' +
+              '</button>' +
+              '<div class="flex items-center gap-1">' +
+                '<button type="button" onclick="openEditGoalModal(\'' + g.id + '\')" class="px-3 py-1.5 rounded-xl theme-hover text-xs font-bold theme-text-sec">Edit</button>' +
+                '<button type="button" onclick="deleteGoal(\'' + g.id + '\')" class="px-3 py-1.5 rounded-xl hover:bg-rose-500/15 text-xs font-bold text-rose-500">Hapus</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderSettingsTab() {
+        const email = state.user ? state.user.email : '-';
+        const uid = state.user ? state.user.uid : '-';
+        const botUser = getBotUsername();
+        const botUrl = 'https://t.me/' + encodeURIComponent(botUser);
+
+        document.getElementById('cfg-account-email').textContent = email;
+        document.getElementById('cfg-account-uid').textContent = 'UID: ' + uid;
+        document.getElementById('cfg-display-name').value = getDisplayName();
+        document.getElementById('cfg-bot-username').value = botUser;
+        document.getElementById('scan-open-tg-link').href = botUrl;
+        document.getElementById('tg-open-bot-btn').href = botUrl;
+
+        const savedGeminiKey = safeStorage.get(LS_GEMINI_KEY) || '';
+        document.getElementById('cfg-gemini-key').value = savedGeminiKey;
+        const quickKeyBox = document.getElementById('scan-quick-key-box');
+        if (quickKeyBox) quickKeyBox.classList.toggle('hidden', !!savedGeminiKey);
+
+        const tgId = state.userProfile ? state.userProfile.telegram_id : null;
+        const badge = document.getElementById('tg-status-badge');
+        const unlinked = document.getElementById('tg-unlinked-panel');
+        const linked = document.getElementById('tg-linked-panel');
+        const hDot = document.getElementById('header-tg-dot');
+        const hText = document.getElementById('header-tg-text');
+        const mDot = document.getElementById('mob-tg-dot');
+        const mLbl = document.getElementById('mob-tg-label');
+
+        if (tgId) {
+          badge.textContent = 'Terhubung';
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500 shrink-0';
+          unlinked.classList.add('hidden');
+          linked.classList.remove('hidden');
+          document.getElementById('tg-linked-id').textContent = tgId;
+          hDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          hText.textContent = 'Telegram Terhubung';
+          mDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+          mLbl.textContent = 'Telegram Terhubung';
+        } else {
+          badge.textContent = 'Belum Terhubung';
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500 shrink-0';
+          unlinked.classList.remove('hidden');
+          linked.classList.add('hidden');
+          hDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          hText.textContent = 'Hubungkan Telegram';
+          mDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+          mLbl.textContent = 'Hubungkan Telegram';
+        }
+      }
+
+      // =========================================================================
+      // 10. NAVIGASI TAB
+      // =========================================================================
+      window.switchTab = function(tab) {
+        state.activeTab = tab;
+        const name = getDisplayName();
+        const meta = {
+          ringkasan: [getGreeting() + ', ' + name, 'Pantau arus kas & target tabungan Anda secara real-time.'],
+          transaksi: ['Buku Transaksi', 'Cari, filter, edit, atau ekspor seluruh riwayat transaksi Anda.'],
+          scan: ['Scan Struk AI', 'Kirim foto lewat Bot Telegram atau pindai langsung di sini.'],
+          safedana: ['Program Safe Dana', 'Rencanakan dan pantau progres target pembelian Anda.'],
+          pengaturan: ['Pengaturan', 'Kelola profil, warna tema pribadi, dan koneksi Telegram 1-klik.']
+        };
+        document.getElementById('page-title').textContent = meta[tab][0];
+        document.getElementById('page-subtitle').textContent = meta[tab][1];
+        document.getElementById('global-filter-bar').classList.toggle('hidden', tab !== 'ringkasan' && tab !== 'transaksi');
+
+        ['ringkasan', 'transaksi', 'scan', 'safedana', 'pengaturan'].forEach(function(id) {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(function(b) {
+          const active = b.dataset.tab === tab;
+          b.className = 'nav-btn rail-item relative w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-2xl text-sm font-bold transition-all ' + (
+            active ? 'accent-soft-bg' : 'theme-text-sec theme-hover'
+          );
+        });
+        document.querySelectorAll('.mob-nav-btn').forEach(function(b) {
+          const active = b.dataset.tab === tab;
+          b.className = 'mob-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5 ' + (
+            active ? 'accent-text' : 'theme-text-muted'
+          );
+        });
+        if (tab === 'ringkasan') renderCharts();
+      };
+
+      // =========================================================================
+      // 11. CRUD TRANSAKSI, SCAN AI & SAFE DANA
+      // =========================================================================
+      window.openTxDetailModal = function(id) {
+        const tx = state.transactions.find(function(t) { return t.id === id; });
+        if (!tx) return;
+        const isIn = tx.type === 'income';
+        const src = getSourceMeta(tx.source);
+        document.getElementById('tx-detail-body').innerHTML =
+          '<div class="p-4 rounded-2xl ' + (isIn ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500') + ' text-center">' +
+            '<p class="text-[11px] font-bold uppercase tracking-wider">' + (isIn ? 'Pemasukan' : 'Pengeluaran') + '</p>' +
+            '<p class="font-num text-2xl font-bold mt-1">' + (isIn ? '+' : '-') + formatRp(tx.amount) + '</p>' +
+          '</div>' +
+          '<div class="space-y-2.5 pt-1">' +
+            '<div class="flex justify-between"><span class="theme-text-muted font-semibold">Judul</span><span class="font-bold theme-text">' + escHtml(tx.title) + '</span></div>' +
+            '<div class="flex justify-between"><span class="theme-text-muted font-semibold">Kategori</span><span class="font-bold theme-text">' + escHtml(tx.category) + '</span></div>' +
+            '<div class="flex justify-between"><span class="theme-text-muted font-semibold">Tanggal</span><span class="font-bold theme-text">' + formatDateShort(tx.date) + '</span></div>' +
+            '<div class="flex justify-between"><span class="theme-text-muted font-semibold">Sumber</span><span class="font-bold theme-text">' + src.label + '</span></div>' +
+            '<div class="pt-2 border-t theme-border"><span class="theme-text-muted font-semibold block mb-1">Catatan</span><p class="theme-text-sec font-medium">' + escHtml(tx.notes || '-') + '</p></div>' +
+          '</div>';
+        document.getElementById('detail-btn-edit').onclick = function() { closeModal('modal-tx-detail'); openEditTxModal(id); };
+        document.getElementById('detail-btn-delete').onclick = function() { closeModal('modal-tx-detail'); deleteTransaction(id); };
+        document.getElementById('modal-tx-detail').classList.remove('hidden');
+      };
+
+      window.openAddTxModal = function() {
+        document.getElementById('modal-tx-title').textContent = 'Tambah Transaksi';
+        document.getElementById('tx-form-id').value = '';
+        document.getElementById('tx-form-type').value = 'expense';
+        document.getElementById('tx-form-date').value = toISODate(new Date());
+        document.getElementById('tx-form-title').value = '';
+        document.getElementById('tx-form-category').value = 'Makanan & Minuman';
+        document.getElementById('tx-form-amount').value = '';
+        document.getElementById('tx-form-notes').value = '';
+        document.getElementById('modal-tx').classList.remove('hidden');
+      };
+
+      window.openEditTxModal = function(id) {
+        const tx = state.transactions.find(function(t) { return t.id === id; });
+        if (!tx) return;
+        document.getElementById('modal-tx-title').textContent = 'Edit Transaksi';
+        document.getElementById('tx-form-id').value = tx.id;
+        document.getElementById('tx-form-type').value = tx.type;
+        document.getElementById('tx-form-date').value = tx.date;
+        document.getElementById('tx-form-title').value = tx.title;
+        document.getElementById('tx-form-category').value = tx.category;
+        document.getElementById('tx-form-amount').value = tx.amount;
+        document.getElementById('tx-form-notes').value = tx.notes || '';
+        document.getElementById('modal-tx').classList.remove('hidden');
+      };
+
+      window.submitTxForm = function(e) {
+        e.preventDefault();
+        const id = document.getElementById('tx-form-id').value;
+        const payload = {
+          type: document.getElementById('tx-form-type').value,
+          date: document.getElementById('tx-form-date').value,
+          title: document.getElementById('tx-form-title').value.trim(),
+          category: document.getElementById('tx-form-category').value,
+          amount: Math.round(Number(document.getElementById('tx-form-amount').value) || 0),
+          notes: document.getElementById('tx-form-notes').value.trim()
+        };
+        if (payload.amount <= 0) return showToast('Nominal harus lebih dari 0.', 'error');
+
+        const col = fbDb.collection('users').doc(state.user.uid).collection('transactions');
+        const promise = id
+          ? col.doc(id).update(payload)
+          : col.add(Object.assign({}, payload, { source: 'web_manual', created_at: firebase.firestore.FieldValue.serverTimestamp() }));
+
+        promise.then(function() {
+          closeModal('modal-tx');
+          showToast(id ? 'Transaksi diperbarui.' : 'Transaksi ditambahkan.');
+        }).catch(function(err) {
+          showToast('Gagal menyimpan: ' + err.message, 'error');
+        });
+      };
+
+      window.deleteTransaction = function(id) {
+        openConfirm('Hapus Transaksi', 'Yakin ingin menghapus transaksi ini secara permanen?', function() {
+          fbDb.collection('users').doc(state.user.uid).collection('transactions').doc(id).delete().then(function() {
+            showToast('Transaksi dihapus.', 'info');
+          }).catch(function(err) {
+            showToast('Gagal menghapus: ' + err.message, 'error');
+          });
+        });
+      };
+
+      window.exportTransactionsCSV = function() {
+        const list = getFilteredByPeriod(state.transactions);
+        if (!list.length) return showToast('Tidak ada data untuk diekspor.', 'error');
+        const headers = ['Tanggal', 'Tipe', 'Judul', 'Kategori', 'Nominal', 'Sumber', 'Catatan'];
+        const rows = list.map(function(t) {
+          return [t.date, t.type === 'income' ? 'Pemasukan' : 'Pengeluaran', t.title, t.category, t.amount, t.source || 'web_manual', t.notes || '']
+            .map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+        });
+        const csv = '\uFEFF' + [headers.join(',')].concat(rows).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dompetin_transaksi_' + toISODate(new Date()) + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('File CSV berhasil diunduh.');
+      };
+
+      // Scan Struk AI
+      window.saveQuickGeminiKey = function() {
+        const key = document.getElementById('scan-quick-key-input').value.trim();
+        if (!key) return showToast('Masukkan Gemini API Key terlebih dahulu.', 'error');
+        safeStorage.set(LS_GEMINI_KEY, key);
+        renderSettingsTab();
+        showToast('Gemini API Key disimpan.');
+      };
+
+      window.saveGeminiKey = function() {
+        const key = document.getElementById('cfg-gemini-key').value.trim();
+        safeStorage.set(LS_GEMINI_KEY, key);
+        renderSettingsTab();
+        showToast('Gemini API Key disimpan.');
+      };
+
+      window.clearGeminiKey = function() {
+        safeStorage.remove(LS_GEMINI_KEY);
+        document.getElementById('cfg-gemini-key').value = '';
+        renderSettingsTab();
+        showToast('Gemini API Key dihapus.', 'info');
+      };
+
+      window.handleScanFileSelected = function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        state.scannedMime = file.type || 'image/jpeg';
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const dataUrl = ev.target.result;
+          state.scannedBase64 = dataUrl.split(',')[1];
+          const img = document.getElementById('scan-preview-img');
+          img.src = dataUrl;
+          img.classList.remove('hidden');
+          document.getElementById('scan-placeholder').classList.add('hidden');
+          document.getElementById('btn-run-ocr').disabled = false;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.resetScanner = function() {
+        state.scannedBase64 = null;
+        document.getElementById('scan-file-gallery').value = '';
+        document.getElementById('scan-file-camera').value = '';
+        document.getElementById('scan-preview-img').classList.add('hidden');
+        document.getElementById('scan-placeholder').classList.remove('hidden');
+        document.getElementById('btn-run-ocr').disabled = true;
+        document.getElementById('scan-status-box').classList.add('hidden');
+      };
+
+      window.analyzeReceiptImage = function() {
+        if (!state.scannedBase64) return;
+        const apiKey = safeStorage.get(LS_GEMINI_KEY);
+        const statusBox = document.getElementById('scan-status-box');
+        if (!apiKey) {
+          statusBox.className = 'rounded-2xl p-3.5 text-xs font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-600';
+          statusBox.textContent = 'Gemini API Key belum diisi. Masukkan di kolom atas atau menu Pengaturan.';
+          statusBox.classList.remove('hidden');
+          return;
+        }
+
+        const btn = document.getElementById('btn-run-ocr');
+        btn.disabled = true;
+        document.getElementById('btn-run-ocr-text').textContent = 'Menganalisis struk...';
+        statusBox.className = 'rounded-2xl p-3.5 text-xs font-semibold accent-soft-bg';
+        statusBox.textContent = 'AI sedang membaca foto struk Anda...';
+        statusBox.classList.remove('hidden');
+
+        const prompt = 'Ekstrak data transaksi dari foto struk/kwitansi ini. Kembalikan HANYA JSON valid: {"type":"expense" atau "income","amount":angka bulat Rupiah,"category":pilih satu dari ' + JSON.stringify(CATEGORIES) + ',"title":"Nama toko/transaksi","date":"YYYY-MM-DD","notes":"Ringkasan item"}. Jika tanggal tidak terlihat gunakan ' + toISODate(new Date()) + '.';
+
+        fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: state.scannedMime, data: state.scannedBase64 } }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        }).then(function(res) {
+          return res.json().then(function(json) {
+            if (!res.ok) throw new Error((json.error && json.error.message) || 'Gagal memanggil Gemini API');
+            return json;
+          });
+        }).then(function(json) {
+          const parsed = JSON.parse(json.candidates[0].content.parts[0].text);
+          document.getElementById('scan-type').value = parsed.type === 'income' ? 'income' : 'expense';
+          document.getElementById('scan-date').value = parsed.date || toISODate(new Date());
+          document.getElementById('scan-title').value = parsed.title || 'Transaksi Struk';
+          document.getElementById('scan-category').value = CATEGORIES.indexOf(parsed.category) !== -1 ? parsed.category : 'Lainnya';
+          document.getElementById('scan-amount').value = Math.round(Number(parsed.amount) || 0);
+          document.getElementById('scan-notes').value = parsed.notes || '';
+          statusBox.className = 'rounded-2xl p-3.5 text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-600';
+          statusBox.textContent = 'Struk berhasil dibaca. Periksa data lalu simpan.';
+        }).catch(function(err) {
+          statusBox.className = 'rounded-2xl p-3.5 text-xs font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-500';
+          statusBox.textContent = 'Gagal membaca struk: ' + err.message;
+        }).finally(function() {
+          btn.disabled = false;
+          document.getElementById('btn-run-ocr-text').textContent = 'Analisis Struk dengan AI';
+        });
+      };
+
+      window.saveScannedTransaction = function(e) {
+        e.preventDefault();
+        const payload = {
+          type: document.getElementById('scan-type').value,
+          date: document.getElementById('scan-date').value,
+          title: document.getElementById('scan-title').value.trim(),
+          category: document.getElementById('scan-category').value,
+          amount: Math.round(Number(document.getElementById('scan-amount').value) || 0),
+          notes: document.getElementById('scan-notes').value.trim(),
+          source: 'web_scan',
+          created_at: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        if (payload.amount <= 0) return showToast('Nominal tidak valid.', 'error');
+        fbDb.collection('users').doc(state.user.uid).collection('transactions').add(payload).then(function() {
+          resetScanner();
+          document.getElementById('scan-verify-form').reset();
+          document.getElementById('scan-date').value = toISODate(new Date());
+          showToast('Transaksi hasil scan berhasil disimpan.');
+        }).catch(function(err) {
+          showToast('Gagal menyimpan: ' + err.message, 'error');
+        });
+      };
+
+      // Safe Dana
+      window.setGoalCalcMode = function(mode) {
+        state.goalCalcMode = mode;
+        document.querySelectorAll('.goal-mode-btn').forEach(function(b) {
+          const active = b.dataset.mode === mode;
+          b.className = 'goal-mode-btn py-2 rounded-xl text-xs font-bold transition-all ' + (active ? 'accent-btn' : 'theme-text-sec');
+        });
+        document.getElementById('goal-mode-time-field').classList.toggle('hidden', mode !== 'time');
+        document.getElementById('goal-mode-monthly-field').classList.toggle('hidden', mode !== 'monthly');
+        updateGoalCalcPreview();
+      };
+
+      window.updateGoalCalcPreview = function() {
+        const target = Math.max(0, Number(document.getElementById('goal-target').value) || 0);
+        const saved = Math.max(0, Number(document.getElementById('goal-saved').value) || 0);
+        const rem = Math.max(0, target - saved);
+        const box = document.getElementById('goal-calc-preview');
+
+        if (target <= 0) {
+          box.innerHTML = '<p class="text-violet-500 font-semibold">Masukkan Target Harga untuk melihat kalkulasi otomatis.</p>';
+          return;
+        }
+        if (rem === 0) {
+          box.innerHTML = '<p class="text-emerald-500 font-bold">Dana awal sudah memenuhi target.</p>';
+          return;
+        }
+        if (state.goalCalcMode === 'time') {
+          const monthly = Math.max(1000, Number(document.getElementById('goal-monthly').value) || 1000);
+          const months = Math.ceil(rem / monthly);
+          const est = new Date(today.getFullYear(), today.getMonth() + months, 1);
+          box.innerHTML =
+            '<div class="flex justify-between"><span class="theme-text-sec">Sisa Kebutuhan:</span><strong class="font-num theme-text">' + formatRp(rem) + '</strong></div>' +
+            '<div class="flex justify-between"><span class="theme-text-sec">Estimasi Waktu:</span><strong class="theme-text">' + months + ' bulan</strong></div>' +
+            '<div class="flex justify-between"><span class="theme-text-sec">Proyeksi Tercapai:</span><strong class="theme-text">' + MONTHS_ID[est.getMonth()] + ' ' + est.getFullYear() + '</strong></div>';
+        } else {
+          const targetDateVal = document.getElementById('goal-target-date').value;
+          const tDate = targetDateVal ? new Date(targetDateVal + 'T00:00:00') : new Date(today.getFullYear(), today.getMonth() + 6, today.getDate());
+          const diffDays = Math.max(1, Math.ceil((tDate - today) / 86400000));
+          const reqMonthly = Math.ceil(rem / Math.max(1, Math.ceil(diffDays / 30)));
+          const reqWeekly = Math.ceil(rem / Math.max(1, Math.ceil(diffDays / 7)));
+          const reqDaily = Math.ceil(rem / diffDays);
+          box.innerHTML =
+            '<div class="flex justify-between"><span class="theme-text-sec">Setoran Wajib / Bulan:</span><strong class="font-num theme-text">' + formatRp(reqMonthly) + '</strong></div>' +
+            '<div class="flex justify-between"><span class="theme-text-sec">Setoran Wajib / Minggu:</span><strong class="font-num theme-text">' + formatRp(reqWeekly) + '</strong></div>' +
+            '<div class="flex justify-between"><span class="theme-text-sec">Setoran Wajib / Hari:</span><strong class="font-num theme-text">' + formatRp(reqDaily) + '</strong></div>';
+        }
+      };
+
+      window.openGoalModal = function() {
+        document.getElementById('modal-goal-title').textContent = 'Buat Target Safe Dana';
+        document.getElementById('goal-form-id').value = '';
+        document.getElementById('goal-name').value = '';
+        document.getElementById('goal-target').value = '';
+        document.getElementById('goal-saved').value = '0';
+        document.getElementById('goal-monthly').value = '1000000';
+        document.getElementById('goal-target-date').value = toISODate(new Date(today.getFullYear(), today.getMonth() + 6, today.getDate()));
+        setGoalCalcMode('time');
+        document.getElementById('modal-goal').classList.remove('hidden');
+      };
+
+      window.openEditGoalModal = function(id) {
+        const g = state.goals.find(function(x) { return x.id === id; });
+        if (!g) return;
+        document.getElementById('modal-goal-title').textContent = 'Edit Target Safe Dana';
+        document.getElementById('goal-form-id').value = g.id;
+        document.getElementById('goal-name').value = g.name;
+        document.getElementById('goal-target').value = g.target_amount;
+        document.getElementById('goal-saved').value = g.saved_amount;
+        document.getElementById('goal-monthly').value = g.monthly_saving || 500000;
+        document.getElementById('goal-target-date').value = g.target_date || toISODate(new Date(today.getFullYear(), today.getMonth() + 6, today.getDate()));
+        setGoalCalcMode('time');
+        document.getElementById('modal-goal').classList.remove('hidden');
+      };
+
+      window.submitGoalForm = function(e) {
+        e.preventDefault();
+        const id = document.getElementById('goal-form-id').value;
+        const target = Math.round(Number(document.getElementById('goal-target').value) || 0);
+        const saved = Math.round(Number(document.getElementById('goal-saved').value) || 0);
+        const rem = Math.max(0, target - saved);
+        let monthly = Math.round(Number(document.getElementById('goal-monthly').value) || 500000);
+        const targetDate = document.getElementById('goal-target-date').value || '';
+
+        if (state.goalCalcMode === 'monthly') {
+          const tDate = targetDate ? new Date(targetDate + 'T00:00:00') : new Date(today.getFullYear(), today.getMonth() + 6, today.getDate());
+          const diffDays = Math.max(1, Math.ceil((tDate - today) / 86400000));
+          monthly = Math.ceil(rem / Math.max(1, Math.ceil(diffDays / 30)));
+        }
+
+        const payload = {
+          name: document.getElementById('goal-name').value.trim(),
+          target_amount: target,
+          saved_amount: saved,
+          monthly_saving: Math.max(1000, monthly),
+          target_date: targetDate
+        };
+
+        const col = fbDb.collection('users').doc(state.user.uid).collection('safe_dana');
+        const promise = id
+          ? col.doc(id).update(payload)
+          : col.add(Object.assign({}, payload, { created_at: firebase.firestore.FieldValue.serverTimestamp() }));
+
+        promise.then(function() {
+          closeModal('modal-goal');
+          showToast(id ? 'Target Safe Dana diperbarui.' : 'Target Safe Dana dibuat.');
+        }).catch(function(err) {
+          showToast('Gagal menyimpan target: ' + err.message, 'error');
+        });
+      };
+
+      window.openDepositModal = function(id) {
+        const g = state.goals.find(function(x) { return x.id === id; });
+        if (!g) return;
+        document.getElementById('deposit-goal-id').value = g.id;
+        document.getElementById('deposit-goal-name').textContent = g.name + ' (Terkumpul ' + formatRp(g.saved_amount) + ')';
+        document.getElementById('deposit-amount').value = g.monthly_saving || 500000;
+        document.getElementById('modal-deposit').classList.remove('hidden');
+      };
+
+      window.submitDepositForm = function(e) {
+        e.preventDefault();
+        const id = document.getElementById('deposit-goal-id').value;
+        const amt = Math.round(Number(document.getElementById('deposit-amount').value) || 0);
+        const recordTx = document.getElementById('deposit-record-tx').checked;
+        const g = state.goals.find(function(x) { return x.id === id; });
+        if (!g || amt <= 0) return;
+
+        const newSaved = Number(g.saved_amount || 0) + amt;
+        const userDoc = fbDb.collection('users').doc(state.user.uid);
+        userDoc.collection('safe_dana').doc(id).update({ saved_amount: newSaved }).then(function() {
+          if (recordTx) {
+            return userDoc.collection('transactions').add({
+              type: 'expense',
+              amount: amt,
+              category: 'Lainnya',
+              title: 'Setor Safe Dana: ' + g.name,
+              date: toISODate(new Date()),
+              notes: 'Setoran tabungan target Safe Dana',
+              source: 'web_manual',
+              created_at: firebase.firestore.FieldValue.serverTimestamp()
+            });
+          }
+        }).then(function() {
+          closeModal('modal-deposit');
+          showToast('Setoran ' + formatRp(amt) + ' berhasil dicatat.');
+        }).catch(function(err) {
+          showToast('Gagal menyetor: ' + err.message, 'error');
+        });
+      };
+
+      window.deleteGoal = function(id) {
+        openConfirm('Hapus Target Safe Dana', 'Target ini akan dihapus permanen. Lanjutkan?', function() {
+          fbDb.collection('users').doc(state.user.uid).collection('safe_dana').doc(id).delete().then(function() {
+            showToast('Target Safe Dana dihapus.', 'info');
+          }).catch(function(err) {
+            showToast('Gagal menghapus: ' + err.message, 'error');
+          });
+        });
+      };
+
+      window.closeModal = function(id) {
+        document.getElementById(id).classList.add('hidden');
+      };
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        document.getElementById('confirm-ok-btn').onclick = function() {
+          closeModal('modal-confirm');
+          onConfirm();
+        };
+        document.getElementById('modal-confirm').classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // 12. BOOTSTRAP & COLOR PICKER LIVE LISTENERS
+      // =========================================================================
+      function populateDropdowns() {
+        const selM = document.getElementById('select-month');
+        selM.innerHTML = MONTHS_ID.map(function(m, i) { return '<option value="' + i + '">' + m + '</option>'; }).join('');
+        selM.value = state.selectedMonth;
+
+        const yrs = [];
+        for (let y = today.getFullYear() - 3; y <= today.getFullYear() + 1; y++) yrs.push(y);
+        const yrHtml = yrs.map(function(y) { return '<option value="' + y + '">' + y + '</option>'; }).join('');
+        document.getElementById('select-year-monthly').innerHTML = yrHtml;
+        document.getElementById('select-year-monthly').value = state.selectedYear;
+        document.getElementById('select-year-only').innerHTML = yrHtml;
+        document.getElementById('select-year-only').value = state.selectedYear;
+
+        document.getElementById('date-daily').value = state.selectedDate;
+        document.getElementById('date-custom-start').value = state.customStart;
+        document.getElementById('date-custom-end').value = state.customEnd;
+        document.getElementById('scan-date').value = toISODate(today);
+
+        const catHtml = CATEGORIES.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join('');
+        document.getElementById('tx-form-category').innerHTML = catHtml;
+        document.getElementById('scan-category').innerHTML = catHtml;
+        document.getElementById('tx-filter-category').innerHTML = '<option value="all">Semua Kategori</option>' + catHtml;
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn, .mob-nav-btn').forEach(function(b) {
+          b.addEventListener('click', function() { switchTab(b.dataset.tab); });
+        });
+        document.querySelectorAll('.period-btn').forEach(function(b) {
+          b.addEventListener('click', function() { setPeriodMode(b.dataset.period); });
+        });
+        document.getElementById('date-daily').addEventListener('change', function(e) { state.selectedDate = e.target.value; renderAll(); });
+        document.getElementById('select-month').addEventListener('change', function(e) { state.selectedMonth = Number(e.target.value); renderAll(); });
+        document.getElementById('select-year-monthly').addEventListener('change', function(e) { state.selectedYear = Number(e.target.value); renderAll(); });
+        document.getElementById('select-year-only').addEventListener('change', function(e) { state.selectedYear = Number(e.target.value); renderAll(); });
+        document.getElementById('date-custom-start').addEventListener('change', function(e) { state.customStart = e.target.value; renderAll(); });
+        document.getElementById('date-custom-end').addEventListener('change', function(e) { state.customEnd = e.target.value; renderAll(); });
+
+        ['tx-search', 'tx-filter-type', 'tx-filter-category', 'tx-filter-source'].forEach(function(id) {
+          document.getElementById(id).addEventListener('input', renderTransactionTable);
+          document.getElementById(id).addEventListener('change', renderTransactionTable);
+        });
+
+        // Live color picker: update visuals on 'input', persist to Firestore on 'change'
+        ['cfg-bg-picker', 'drawer-bg-picker'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', function(e) {
+            window.selectThemePartial({ bgColor: e.target.value }, false);
+          });
+          el.addEventListener('change', function(e) {
+            window.selectThemePartial({ bgColor: e.target.value }, true);
+          });
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', function() {
+        const cached = safeStorage.get(LS_SETTINGS);
+        if (cached) {
+          try { applyThemeVisuals(JSON.parse(cached), false); } catch (_) { applyThemeVisuals(DEFAULT_SETTINGS, false); }
+        } else {
+          applyThemeVisuals(DEFAULT_SETTINGS, false);
+        }
+        populateDropdowns();
+        bindEvents();
+        setPeriodMode('bulanan');
+        initFirebase();
+      });
+    })();
+  </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
