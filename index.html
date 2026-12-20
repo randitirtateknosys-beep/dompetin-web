@@ -16,7 +16,7 @@
   <!-- Fonts: Non-template typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Firebase Compat SDK v10.14.1 (Non-Module, stabil di semua browser & Android WebView/TWA) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -2301,6 +2301,175 @@
       flex-shrink: 0;
     }
 
+
+    /* ==================== MULTI-LANGUAGE & ARABIC RTL SUPPORT ==================== */
+    .lang-select {
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lang-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .lang-select.compact {
+      height: 38px;
+      padding: 0 7px;
+      font-size: 0.74rem;
+      max-width: 82px;
+    }
+
+    .auth-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .auth-top-row .auth-brand {
+      margin-bottom: 0;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .lang-card-btn {
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 11px 10px;
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: border-color 0.16s, background 0.16s, transform 0.14s;
+    }
+
+    .lang-card-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .lang-card-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .lang-code-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+    }
+
+    .lang-card-btn strong {
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    .lang-card-btn span {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    /* Arabic RTL Mirroring */
+    html[dir="rtl"] body {
+      font-family: 'Noto Sans Arabic', var(--font-body);
+    }
+
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] .font-display {
+      font-family: 'Noto Sans Arabic', var(--font-display);
+      letter-spacing: 0;
+    }
+
+    html[lang="zh"] body {
+      font-family: 'Noto Sans SC', var(--font-body);
+    }
+
+    html[dir="rtl"] .sidebar {
+      border-right: none;
+      border-left: 1px solid var(--border-color);
+    }
+
+    html[dir="rtl"] .nav-item {
+      text-align: right;
+    }
+
+    html[dir="rtl"] .nav-badge {
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    html[dir="rtl"] .welcome-banner,
+    html[dir="rtl"] .quick-reply-box,
+    html[dir="rtl"] .tour-tip {
+      border-left: none;
+      border-right: 4px solid var(--accent);
+    }
+
+    html[dir="rtl"] .tour-tip {
+      border-right-width: 3px;
+    }
+
+    html[dir="rtl"] .drawer-panel {
+      border-left: none;
+      border-right: 1px solid var(--border-color);
+    }
+
+    html[dir="rtl"] .assistant-fab {
+      right: auto;
+      left: 22px;
+      padding: 0 12px 0 16px;
+    }
+
+    html[dir="rtl"] .support-popup {
+      right: auto;
+      left: 20px;
+    }
+
+    html[dir="rtl"] #toast-wrap {
+      right: auto;
+      left: 16px;
+    }
+
+    html[dir="rtl"] .msg-row.user .bubble {
+      border-bottom-right-radius: 18px;
+      border-bottom-left-radius: 5px;
+    }
+
+    html[dir="rtl"] .msg-row.bot .bubble {
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 5px;
+    }
+
+    html[dir="rtl"] .tx-amount {
+      text-align: left;
+    }
+
     /* Responsive: Tablet Rail */
     @media (max-width: 1080px) and (min-width: 769px) {
       .sidebar { width: 82px; padding: 18px 10px; align-items: center; }
@@ -2360,6 +2529,9 @@
       }
       .assistant-mode-grid { grid-template-columns: 1fr; }
       .assistant-panel { max-height: 90dvh; border-radius: 20px; }
+      .lang-grid { grid-template-columns: repeat(2, 1fr); }
+      html[dir="rtl"] .assistant-fab { left: 14px; right: auto; }
+      html[dir="rtl"] .support-popup { left: 12px; right: 12px; }
     }
   </style>
 </head>
@@ -2369,45 +2541,53 @@
   <!-- ==================== LOGIN / REGISTER ==================== -->
   <section id="auth-view">
     <div class="auth-card">
-      <div class="auth-brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-            <path d="M21 12a2 2 0 0 0-2-2h-4a2 2 0 0 0 0 4h4a2 2 0 0 0 2-2z"/>
-          </svg>
+      <div class="auth-top-row">
+        <div class="auth-brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              <path d="M21 12a2 2 0 0 0-2-2h-4a2 2 0 0 0 0 4h4a2 2 0 0 0 2-2z"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Dompetin</h1>
+            <p data-i18n="app_tagline">Aplikasi Pintar Pengelola Keuangan</p>
+          </div>
         </div>
-        <div>
-          <h1>Dompetin</h1>
-          <p>Aplikasi Pintar Pengelola Keuangan</p>
-        </div>
+        <select id="lang-select-auth" class="lang-select compact" aria-label="Pilih Bahasa" onchange="setLanguage(this.value, true)">
+          <option value="id">ID</option>
+          <option value="en">EN</option>
+          <option value="zh">中文</option>
+          <option value="ar">عربي</option>
+        </select>
       </div>
 
-      <div class="auth-welcome-box">
+      <div class="auth-welcome-box" data-i18n-html="auth_welcome_html">
         <strong>Selamat Datang di Dompetin!</strong> Aplikasi ini dibuat oleh <strong>Randi</strong> untuk membantu mencatat keuangan Anda. Jika ada keluhan atau saran, silakan isi di <strong>Kolom Feed (Catatan &amp; Saran)</strong>.
       </div>
 
       <div class="auth-tabs" role="tablist">
-        <button type="button" class="auth-tab active" id="tab-login" onclick="setAuthMode('login')">Masuk</button>
-        <button type="button" class="auth-tab" id="tab-register" onclick="setAuthMode('register')">Daftar Akun</button>
+        <button type="button" class="auth-tab active" id="tab-login" data-i18n="auth_login_tab" onclick="setAuthMode('login')">Masuk</button>
+        <button type="button" class="auth-tab" id="tab-register" data-i18n="auth_register_tab" onclick="setAuthMode('register')">Daftar Akun</button>
       </div>
 
       <div id="auth-alert" class="alert-box alert-error hidden"></div>
 
       <form id="auth-form" autocomplete="on">
         <div class="field hidden" id="field-name">
-          <label for="auth-name">Nama Panggilan</label>
-          <input type="text" id="auth-name" name="name" autocomplete="name" class="input-base" placeholder="Contoh: Randi" />
+          <label for="auth-name" data-i18n="label_nickname">Nama Panggilan</label>
+          <input type="text" id="auth-name" name="name" autocomplete="name" class="input-base" data-i18n-placeholder="ph_nickname" placeholder="Contoh: Randi" />
         </div>
 
         <div class="field">
-          <label for="auth-email">Alamat Email</label>
+          <label for="auth-email" data-i18n="label_email">Alamat Email</label>
           <input type="email" id="auth-email" name="email" autocomplete="username email" required class="input-base" placeholder="nama@email.com" />
         </div>
 
         <div class="field">
-          <label for="auth-password">Kata Sandi</label>
+          <label for="auth-password" data-i18n="label_password">Kata Sandi</label>
           <div class="pw-row">
-            <input type="password" id="auth-password" name="password" autocomplete="current-password" required minlength="6" class="input-base" placeholder="Minimal 6 karakter" />
+            <input type="password" id="auth-password" name="password" autocomplete="current-password" required minlength="6" class="input-base" data-i18n-placeholder="ph_password" placeholder="Minimal 6 karakter" />
             <button type="button" class="pw-toggle" id="btn-toggle-pw" aria-label="Tampilkan sandi" onclick="togglePasswordVisibility()">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -2432,7 +2612,13 @@
         </div>
         <strong>Dompetin</strong>
       </div>
-      <div style="display:flex;gap:7px;align-items:center;">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <select id="lang-select-mobile" class="lang-select compact" data-help="bahasa" aria-label="Language" onchange="setLanguage(this.value, true)">
+          <option value="id">ID</option>
+          <option value="en">EN</option>
+          <option value="zh">中文</option>
+          <option value="ar">عربي</option>
+        </select>
         <button type="button" class="mobile-feed-btn" data-help="menu_feed" title="Catatan & Saran (Feed)" onclick="switchView('feed')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span>Feed</span>
@@ -2460,41 +2646,41 @@
         </div>
         <div class="side-brand-text">
           <strong>Dompetin</strong>
-          <span>Pengelola Keuangan</span>
+          <span data-i18n="side_subtitle">Pengelola Keuangan</span>
         </div>
       </div>
 
       <nav class="nav-list">
         <button type="button" class="nav-item active" data-view="dashboard" data-help="menu_dashboard" onclick="switchView('dashboard')" title="Ringkasan">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
-          <span>Ringkasan</span>
+          <span data-i18n="nav_dashboard">Ringkasan</span>
         </button>
 
         <button type="button" class="nav-item" data-view="chat" data-help="menu_chat" onclick="switchView('chat')" title="Chat Cepat & Scan">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <span>Chat Cepat</span>
-          <span class="nav-badge">BARU</span>
+          <span data-i18n="nav_chat">Chat Cepat</span>
+          <span class="nav-badge" data-i18n="badge_new">BARU</span>
         </button>
 
         <button type="button" class="nav-item" data-view="transactions" data-help="menu_transactions" onclick="switchView('transactions')" title="Transaksi">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
-          <span>Transaksi</span>
+          <span data-i18n="nav_transactions">Transaksi</span>
         </button>
 
         <button type="button" class="nav-item" data-view="safedana" data-help="menu_safedana" onclick="switchView('safedana')" title="Safe Dana">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></span>
-          <span>Safe Dana</span>
+          <span data-i18n="nav_safedana">Safe Dana</span>
         </button>
 
         <button type="button" class="nav-item" data-view="feed" data-help="menu_feed" onclick="switchView('feed')" title="Catatan & Saran (Feed)">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-          <span>Catatan &amp; Saran</span>
+          <span data-i18n="nav_feed">Catatan &amp; Saran</span>
           <span class="nav-badge">FEED</span>
         </button>
 
         <button type="button" class="nav-item" data-view="settings" data-help="menu_settings" onclick="switchView('settings')" title="Pengaturan">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-          <span>Pengaturan</span>
+          <span data-i18n="nav_settings">Pengaturan</span>
         </button>
       </nav>
 
@@ -2508,7 +2694,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </button>
       </div>
-      <div class="side-credit">Dompetin &bull; Dibuat oleh <strong>Randi</strong></div>
+      <div class="side-credit" data-i18n-html="side_credit_html">Dompetin &bull; Dibuat oleh <strong>Randi</strong></div>
     </aside>
 
     <!-- Main Area -->
@@ -2519,22 +2705,28 @@
           <div>
             <div class="greeting-row">
               <h2 id="greeting-text">Halo, Pengguna</h2>
-              <span class="sync-pill"><span class="sync-dot"></span>Tersinkronisasi</span>
+              <span class="sync-pill"><span class="sync-dot"></span><span data-i18n="status_synced">Tersinkronisasi</span></span>
             </div>
-            <p class="header-sub">Pantau arus kas, catat secepat chat, dan kelola target tabungan Anda.</p>
+            <p class="header-sub" data-i18n="dash_sub">Pantau arus kas, catat secepat chat, dan kelola target tabungan Anda.</p>
           </div>
           <div class="header-controls">
+            <select id="lang-select-header" class="lang-select" data-help="bahasa" aria-label="Language" onchange="setLanguage(this.value, true)">
+              <option value="id">Indonesia (ID)</option>
+              <option value="en">English (EN)</option>
+              <option value="zh">中文 (ZH)</option>
+              <option value="ar">العربية (AR)</option>
+            </select>
             <button type="button" class="btn-install-pwa" id="btn-install-header" data-help="instal_pwa" onclick="triggerPwaInstall()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Instal ke HP</span>
+              <span data-i18n="btn_install_hp">Instal ke HP</span>
             </button>
             <button type="button" class="btn-secondary" data-help="asisten" onclick="openAssistantModal()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span>Panduan Pemula</span>
+              <span data-i18n="btn_beginner_guide">Panduan Pemula</span>
             </button>
             <button type="button" class="btn-secondary" id="btn-theme-desktop" data-help="tema" onclick="openThemeDrawer()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-              <span>Ubah Warna &amp; Tema</span>
+              <span data-i18n="btn_theme">Ubah Warna &amp; Tema</span>
             </button>
           </div>
         </div>
@@ -2547,24 +2739,24 @@
             </div>
             <div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                <h3 style="margin:0;">Selamat Datang di Dompetin!</h3>
-                <span class="maker-chip">Dibuat oleh Randi</span>
+                <h3 style="margin:0;" data-i18n="welcome_title">Selamat Datang di Dompetin!</h3>
+                <span class="maker-chip" data-i18n="made_by_randi">Dibuat oleh Randi</span>
               </div>
               <p>
-                Terima kasih telah menggunakan <strong>Dompetin</strong>. Aplikasi pengelola keuangan pintar ini dibuat oleh <strong>Randi</strong> untuk memudahkan pencatatan harian Anda. Jika ada keluhan, masukan, atau saran pengembangan, silakan tulis langsung di <strong>Kolom Feed (Catatan &amp; Saran)</strong>.
+                <span data-i18n-html="welcome_desc_html">Terima kasih telah menggunakan <strong>Dompetin</strong>. Aplikasi pengelola keuangan pintar ini dibuat oleh <strong>Randi</strong> untuk memudahkan pencatatan harian Anda. Jika ada keluhan, masukan, atau saran pengembangan, silakan tulis langsung di <strong>Kolom Feed (Catatan &amp; Saran)</strong>.</span>
               </p>
               <div class="welcome-actions">
                 <button type="button" class="btn-primary" style="width:auto;padding:7px 13px;font-size:0.78rem;" data-help="asisten" onclick="startGuidedTour()">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                  Mulai Panduan Pemula
+                  <span data-i18n="btn_start_tour">Mulai Panduan Pemula</span>
                 </button>
                 <button type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.78rem;" data-help="mode_tunjuk" onclick="startInspectMode()">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
-                  Tunjuk Tombol
+                  <span data-i18n="btn_inspect_mode">Tunjuk Tombol</span>
                 </button>
                 <button type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.78rem;" data-help="menu_feed" onclick="switchView('feed')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                  Isi Kolom Feed / Saran
+                  <span data-i18n="btn_open_feed">Isi Kolom Feed / Saran</span>
                 </button>
               </div>
             </div>
@@ -2577,11 +2769,11 @@
         <!-- Period Filter Bar -->
         <div class="period-bar" id="tour-period-bar" data-help="filter_periode">
           <div class="period-pills">
-            <button type="button" class="period-btn" data-period="today" onclick="setPeriod('today')">Hari Ini</button>
-            <button type="button" class="period-btn active" data-period="month" onclick="setPeriod('month')">Bulan Ini</button>
-            <button type="button" class="period-btn" data-period="year" onclick="setPeriod('year')">Tahun Ini</button>
-            <button type="button" class="period-btn" data-period="custom" onclick="setPeriod('custom')">Custom</button>
-            <button type="button" class="period-btn" data-period="all" onclick="setPeriod('all')">Semua</button>
+            <button type="button" class="period-btn" data-period="today" data-i18n="period_today" onclick="setPeriod('today')">Hari Ini</button>
+            <button type="button" class="period-btn active" data-period="month" data-i18n="period_month" onclick="setPeriod('month')">Bulan Ini</button>
+            <button type="button" class="period-btn" data-period="year" data-i18n="period_year" onclick="setPeriod('year')">Tahun Ini</button>
+            <button type="button" class="period-btn" data-period="custom" data-i18n="period_custom" onclick="setPeriod('custom')">Custom</button>
+            <button type="button" class="period-btn" data-period="all" data-i18n="period_all" onclick="setPeriod('all')">Semua</button>
           </div>
           <select id="filter-month" class="select-compact" onchange="renderAll()"></select>
           <select id="filter-year" class="select-compact" onchange="renderAll()"></select>
@@ -2598,7 +2790,7 @@
             <div class="hero-top-row">
               <span class="hero-label">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                Total Saldo Keseluruhan
+                <span data-i18n="hero_total_balance">Total Saldo Keseluruhan</span>
               </span>
               <span class="hero-pill mono" id="hero-net-period">Arus Kas: +Rp 0</span>
             </div>
@@ -2606,15 +2798,15 @@
             <div class="hero-actions">
               <button type="button" class="hero-btn primary" data-help="menu_chat" onclick="switchView('chat', true)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                Catat Chat
+                <span data-i18n="btn_quick_chat">Catat Chat</span>
               </button>
               <button type="button" class="hero-btn" data-help="scan_struk" onclick="triggerChatPhotoScan()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                Scan Struk
+                <span data-i18n="btn_scan_receipt">Scan Struk</span>
               </button>
               <button type="button" class="hero-btn" data-help="form_manual" onclick="openTxModal()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                Form Manual
+                <span data-i18n="btn_manual_form">Form Manual</span>
               </button>
             </div>
           </div>
@@ -2622,7 +2814,7 @@
           <div class="kpi-grid" id="tour-kpi-grid">
             <div class="kpi-card kpi-in" data-help="kpi_pemasukan">
               <div class="kpi-head">
-                <span class="kpi-title">Pemasukan</span>
+                <span class="kpi-title" data-i18n="kpi_income_title">Pemasukan</span>
                 <div class="kpi-icon" style="background:linear-gradient(135deg,#10b981,#059669);">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="17" y1="7" x2="7" y2="17"/><polyline points="17 17 7 17 7 7"/></svg>
                 </div>
@@ -2636,7 +2828,7 @@
 
             <div class="kpi-card kpi-out" data-help="kpi_pengeluaran">
               <div class="kpi-head">
-                <span class="kpi-title">Pengeluaran</span>
+                <span class="kpi-title" data-i18n="kpi_expense_title">Pengeluaran</span>
                 <div class="kpi-icon" style="background:linear-gradient(135deg,#f43f5e,#e11d48);">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </div>
@@ -2650,7 +2842,7 @@
 
             <div class="kpi-card kpi-ratio" data-help="kpi_rasio">
               <div class="kpi-head">
-                <span class="kpi-title">Rasio Tabungan</span>
+                <span class="kpi-title" data-i18n="kpi_ratio_title">Rasio Tabungan</span>
                 <div class="kpi-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 </div>
@@ -2664,7 +2856,7 @@
 
             <div class="kpi-card kpi-safe" data-help="kpi_safedana">
               <div class="kpi-head">
-                <span class="kpi-title">Total Safe Dana</span>
+                <span class="kpi-title" data-i18n="kpi_safedana_title">Total Safe Dana</span>
                 <div class="kpi-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </div>
@@ -2683,18 +2875,18 @@
           <div class="quick-chat-top">
             <div class="quick-chat-label">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <span>Catat Cepat</span>
+              <span data-i18n="dash_quick_title">Catat Cepat Seperti Telegram</span>
             </div>
-            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.75rem;" onclick="switchView('chat', true)">Buka Mode Chat Penuh</button>
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.75rem;" data-i18n="btn_full_chat" onclick="switchView('chat', true)">Buka Mode Chat Penuh</button>
           </div>
           <form class="quick-chat-form" id="dash-quick-form" onsubmit="handleDashboardQuickChat(event)">
             <button type="button" class="quick-cam-btn" title="Foto Struk" onclick="triggerChatPhotoScan()">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
-            <input type="text" id="dash-quick-input" class="quick-chat-input" placeholder='Ketik langsung: "beli gorengan 5rb", "gajian 6jt", atau "saldo"...' autocomplete="off" />
+            <input type="text" id="dash-quick-input" class="quick-chat-input" data-i18n-placeholder="ph_quick_chat" placeholder='Ketik langsung: "beli gorengan 5rb", "gajian 6jt", atau "saldo"...' autocomplete="off" />
             <button type="submit" class="quick-send-btn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              <span>Catat</span>
+              <span data-i18n="btn_log">Catat</span>
             </button>
           </form>
           <div id="dash-quick-reply" class="hidden"></div>
@@ -2705,8 +2897,8 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Arus Kas</h3>
-                <p id="cashflow-subtitle">Perbandingan pemasukan &amp; pengeluaran</p>
+                <h3 data-i18n="chart_cashflow_title">Arus Kas</h3>
+                <p id="cashflow-subtitle" data-i18n="chart_cashflow_sub">Perbandingan pemasukan &amp; pengeluaran</p>
               </div>
             </div>
             <div class="chart-wrap">
@@ -2717,8 +2909,8 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Proporsi Pengeluaran</h3>
-                <p>Distribusi berdasarkan kategori</p>
+                <h3 data-i18n="chart_expense_title">Proporsi Pengeluaran</h3>
+                <p data-i18n="chart_expense_sub">Distribusi berdasarkan kategori</p>
               </div>
             </div>
             <div class="chart-wrap">
@@ -2732,10 +2924,10 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Transaksi Terbaru</h3>
-                <p>Sinkron otomatis dari Chat, Web &amp; Bot Telegram</p>
+                <h3 data-i18n="recent_tx_title">Transaksi Terbaru</h3>
+                <p data-i18n="recent_tx_sub">Sinkron otomatis dari Chat, Web &amp; Bot Telegram</p>
               </div>
-              <button type="button" class="btn-secondary" style="padding:6px 11px;font-size:0.77rem;" onclick="switchView('transactions')">Lihat Semua</button>
+              <button type="button" class="btn-secondary" style="padding:6px 11px;font-size:0.77rem;" data-i18n="btn_view_all" onclick="switchView('transactions')">Lihat Semua</button>
             </div>
             <div id="dash-recent-tx" class="tx-list"></div>
           </div>
@@ -2743,10 +2935,10 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Progres Safe Dana</h3>
-                <p>Target tabungan prioritas Anda</p>
+                <h3 data-i18n="dash_safedana_title">Progres Safe Dana</h3>
+                <p data-i18n="dash_safedana_sub">Target tabungan prioritas Anda</p>
               </div>
-              <button type="button" class="btn-secondary" style="padding:6px 11px;font-size:0.77rem;" onclick="switchView('safedana')">Kelola</button>
+              <button type="button" class="btn-secondary" style="padding:6px 11px;font-size:0.77rem;" data-i18n="btn_manage" onclick="switchView('safedana')">Kelola</button>
             </div>
             <div id="dash-safedana-list"></div>
           </div>
@@ -2762,12 +2954,12 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </div>
               <div class="chat-header-info">
-                <strong>Asisten Dompetin</strong>
+                <strong data-i18n="chat_bot_name">Asisten Dompetin</strong>
                 <span><span class="sync-dot"></span><span id="chat-engine-label">Mode Instan Aktif • Balas Otomatis</span></span>
               </div>
             </div>
             <div style="display:flex;gap:7px;align-items:center;">
-              <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:0.75rem;" onclick="clearChatDisplay()" title="Bersihkan layar chat (data transaksi tetap aman)">
+              <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:0.75rem;" data-i18n="btn_clear_chat" onclick="clearChatDisplay()" title="Bersihkan layar chat (data transaksi tetap aman)">
                 Bersihkan
               </button>
             </div>
@@ -2775,7 +2967,7 @@
 
           <div id="chat-messages" class="chat-messages"></div>
 
-          <div class="chat-suggestions">
+          <div class="chat-suggestions" id="chat-suggestions-bar">
             <button type="button" class="suggest-pill" onclick="sendQuickPrompt('beli gorengan 5rb')">beli gorengan 5rb</button>
             <button type="button" class="suggest-pill" onclick="sendQuickPrompt('makan siang 35rb')">makan siang 35rb</button>
             <button type="button" class="suggest-pill" onclick="sendQuickPrompt('isi bensin 50rb')">isi bensin 50rb</button>
@@ -2789,7 +2981,7 @@
             <button type="button" class="chat-round-btn" data-help="scan_struk" title="Kirim / Foto Struk" onclick="document.getElementById('chat-photo-input').click()">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
-            <textarea id="chat-input" class="chat-textarea" rows="1" placeholder='Ketik misal: "beli gorengan 5rb" atau "saldo"...'></textarea>
+            <textarea id="chat-input" class="chat-textarea" rows="1" data-i18n-placeholder="ph_chat_input" placeholder='Ketik misal: "beli gorengan 5rb" atau "saldo"...'></textarea>
             <button type="submit" class="chat-round-btn send" aria-label="Kirim pesan">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
@@ -2801,35 +2993,35 @@
       <section id="view-transactions" class="app-view hidden">
         <div class="page-header">
           <div>
-            <h2 style="margin:0;">Buku Transaksi</h2>
-            <p class="header-sub">Cari, filter, ubah, atau ekspor catatan keuangan Anda.</p>
+            <h2 style="margin:0;" data-i18n="tx_page_title">Buku Transaksi</h2>
+            <p class="header-sub" data-i18n="tx_page_sub">Cari, filter, ubah, atau ekspor catatan keuangan Anda.</p>
           </div>
           <div class="header-controls">
             <button type="button" class="btn-secondary" data-help="ekspor_csv" onclick="exportTransactionsCSV()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Ekspor CSV
+              <span data-i18n="btn_export_csv">Ekspor CSV</span>
             </button>
             <button type="button" class="btn-primary" style="width:auto;padding:10px 15px;font-size:0.85rem;" onclick="openTxModal()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Tambah Transaksi
+              <span data-i18n="btn_add_tx">Tambah Transaksi</span>
             </button>
           </div>
         </div>
 
         <div class="card" style="margin-bottom:14px;">
           <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;" class="tx-filter-grid" id="tour-tx-filter" data-help="filter_transaksi">
-            <input type="search" id="tx-search" class="input-base" placeholder="Cari judul atau catatan..." oninput="renderTransactions()" />
+            <input type="search" id="tx-search" class="input-base" data-i18n-placeholder="ph_tx_search" placeholder="Cari judul atau catatan..." oninput="renderTransactions()" />
             <select id="tx-filter-type" class="input-base" onchange="renderTransactions()">
-              <option value="all">Semua Tipe</option>
-              <option value="expense">Pengeluaran</option>
-              <option value="income">Pemasukan</option>
+              <option value="all" data-i18n="opt_all_types">Semua Tipe</option>
+              <option value="expense" data-i18n="type_expense">Pengeluaran</option>
+              <option value="income" data-i18n="type_income">Pemasukan</option>
             </select>
             <select id="tx-filter-cat" class="input-base" onchange="renderTransactions()"></select>
             <select id="tx-filter-period" class="input-base" onchange="syncPeriodFromTxSelect()">
-              <option value="month">Bulan Dipilih</option>
-              <option value="today">Hari Ini</option>
-              <option value="year">Tahun Dipilih</option>
-              <option value="all">Semua Periode</option>
+              <option value="month" data-i18n="opt_sel_month">Bulan Dipilih</option>
+              <option value="today" data-i18n="period_today">Hari Ini</option>
+              <option value="year" data-i18n="opt_sel_year">Tahun Dipilih</option>
+              <option value="all" data-i18n="opt_all_periods">Semua Periode</option>
             </select>
           </div>
         </div>
@@ -2837,7 +3029,7 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h3>Daftar Transaksi</h3>
+              <h3 data-i18n="tx_list_title">Daftar Transaksi</h3>
               <p id="tx-summary-line">0 transaksi ditemukan</p>
             </div>
           </div>
@@ -2849,8 +3041,8 @@
       <section id="view-safedana" class="app-view hidden">
         <div class="page-header">
           <div>
-            <h2 style="margin:0;">Safe Dana &amp; Kalkulator Target</h2>
-            <p class="header-sub">Rencanakan dana darurat, pembelian besar, atau tabungan liburan.</p>
+            <h2 style="margin:0;" data-i18n="sd_page_title">Safe Dana &amp; Kalkulator Target</h2>
+            <p class="header-sub" data-i18n="sd_page_sub">Rencanakan dana darurat, pembelian besar, atau tabungan liburan.</p>
           </div>
         </div>
 
@@ -2859,30 +3051,30 @@
           <div class="card" id="tour-safedana-calc" data-help="kalkulator_safedana">
             <div class="card-head">
               <div>
-                <h3>Kalkulator Target Menabung</h3>
-                <p>Hitung durasi atau nominal tabungan ideal Anda</p>
+                <h3 data-i18n="sd_calc_title">Kalkulator Target Menabung</h3>
+                <p data-i18n="sd_calc_sub">Hitung durasi atau nominal tabungan ideal Anda</p>
               </div>
             </div>
 
             <div class="auth-tabs" style="margin-bottom:14px;">
-              <button type="button" class="auth-tab active" id="calc-mode-1" onclick="setSafeCalcMode(1)">Hitung Waktu</button>
-              <button type="button" class="auth-tab" id="calc-mode-2" onclick="setSafeCalcMode(2)">Hitung Setoran</button>
+              <button type="button" class="auth-tab active" id="calc-mode-1" data-i18n="sd_mode_time" onclick="setSafeCalcMode(1)">Hitung Waktu</button>
+              <button type="button" class="auth-tab" id="calc-mode-2" data-i18n="sd_mode_deposit" onclick="setSafeCalcMode(2)">Hitung Setoran</button>
             </div>
 
             <div class="field">
-              <label for="calc-target">Target Nominal (Rp)</label>
+              <label for="calc-target" data-i18n="sd_lbl_target">Target Nominal (Rp)</label>
               <input type="number" id="calc-target" class="input-base mono" value="10000000" min="0" oninput="runSafeCalc()" />
             </div>
             <div class="field">
-              <label for="calc-current">Dana Terkumpul Saat Ini (Rp)</label>
+              <label for="calc-current" data-i18n="sd_lbl_current">Dana Terkumpul Saat Ini (Rp)</label>
               <input type="number" id="calc-current" class="input-base mono" value="1500000" min="0" oninput="runSafeCalc()" />
             </div>
             <div class="field" id="calc-wrap-monthly">
-              <label for="calc-monthly">Kemampuan Nabung per Bulan (Rp)</label>
+              <label for="calc-monthly" data-i18n="sd_lbl_monthly">Kemampuan Nabung per Bulan (Rp)</label>
               <input type="number" id="calc-monthly" class="input-base mono" value="1000000" min="1" oninput="runSafeCalc()" />
             </div>
             <div class="field hidden" id="calc-wrap-date">
-              <label for="calc-date">Target Tanggal Tercapai</label>
+              <label for="calc-date" data-i18n="sd_lbl_date">Target Tanggal Tercapai</label>
               <input type="date" id="calc-date" class="input-base" oninput="runSafeCalc()" />
             </div>
 
@@ -2893,28 +3085,28 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Buat Target Safe Dana Baru</h3>
-                <p>Tersimpan aman di akun Cloud Firestore Anda</p>
+                <h3 data-i18n="sd_new_title">Buat Target Safe Dana Baru</h3>
+                <p data-i18n="sd_new_sub">Tersimpan aman di akun Cloud Firestore Anda</p>
               </div>
             </div>
             <form id="safedana-form" onsubmit="handleCreateSafeDana(event)">
               <div class="field">
-                <label for="sd-name">Nama Target</label>
-                <input type="text" id="sd-name" class="input-base" required placeholder="Contoh: Dana Darurat, Beli Laptop" />
+                <label for="sd-name" data-i18n="sd_lbl_name">Nama Target</label>
+                <input type="text" id="sd-name" class="input-base" required data-i18n-placeholder="ph_sd_name" placeholder="Contoh: Dana Darurat, Beli Laptop" />
               </div>
               <div class="field">
-                <label for="sd-target">Target Nominal (Rp)</label>
+                <label for="sd-target" data-i18n="sd_lbl_target">Target Nominal (Rp)</label>
                 <input type="number" id="sd-target" class="input-base mono" required min="1000" placeholder="5000000" />
               </div>
               <div class="field">
-                <label for="sd-current">Saldo Awal Tersimpan (Rp)</label>
+                <label for="sd-current" data-i18n="sd_lbl_initial">Saldo Awal Tersimpan (Rp)</label>
                 <input type="number" id="sd-current" class="input-base mono" min="0" value="0" />
               </div>
               <div class="field">
-                <label for="sd-date">Target Tanggal (Opsional)</label>
+                <label for="sd-date" data-i18n="sd_lbl_date_opt">Target Tanggal (Opsional)</label>
                 <input type="date" id="sd-date" class="input-base" />
               </div>
-              <button type="submit" class="btn-primary">Simpan Target Safe Dana</button>
+              <button type="submit" class="btn-primary" data-i18n="btn_save_sd">Simpan Target Safe Dana</button>
             </form>
           </div>
         </div>
@@ -2922,8 +3114,8 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h3>Daftar Target Safe Dana Anda</h3>
-              <p>Tambah setoran kapan saja untuk memperbarui progres</p>
+              <h3 data-i18n="sd_list_title">Daftar Target Safe Dana Anda</h3>
+              <p data-i18n="sd_list_sub">Tambah setoran kapan saja untuk memperbarui progres</p>
             </div>
           </div>
           <div id="safedana-full-list"></div>
@@ -2935,10 +3127,10 @@
         <div class="page-header">
           <div>
             <div class="greeting-row">
-              <h2 style="margin:0;">Catatan &amp; Saran (Kolom Feed)</h2>
+              <h2 style="margin:0;" data-i18n="feed_page_title">Catatan &amp; Saran (Kolom Feed)</h2>
               <span class="maker-chip">Dibuat oleh Randi</span>
             </div>
-            <p class="header-sub">Sampaikan keluhan, saran fitur baru, rating bintang, atau simpan catatan keuangan pribadi Anda.</p>
+            <p class="header-sub" data-i18n="feed_page_sub">Sampaikan keluhan, saran fitur baru, rating bintang, atau simpan catatan keuangan pribadi Anda.</p>
           </div>
         </div>
 
@@ -2947,24 +3139,24 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Tulis ke Kolom Feed</h3>
-                <p>Masukan Anda sangat berarti untuk pengembangan Dompetin</p>
+                <h3 data-i18n="feed_form_title">Tulis ke Kolom Feed</h3>
+                <p data-i18n="feed_form_sub">Masukan Anda sangat berarti untuk pengembangan Dompetin</p>
               </div>
             </div>
 
             <form id="feed-form" data-help="form_feed" onsubmit="handleSubmitFeed(event)">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div class="field">
-                  <label for="feed-type">Kategori Kiriman</label>
+                  <label for="feed-type" data-i18n="feed_lbl_type">Kategori Kiriman</label>
                   <select id="feed-type" class="input-base" onchange="onFeedTypeChange()">
-                    <option value="saran">Saran Fitur</option>
-                    <option value="keluhan">Keluhan / Bug</option>
-                    <option value="apresiasi">Apresiasi / Ulasan</option>
-                    <option value="catatan">Catatan Pribadi</option>
+                    <option value="saran" data-i18n="feed_opt_saran">Saran Fitur</option>
+                    <option value="keluhan" data-i18n="feed_opt_keluhan">Keluhan / Bug</option>
+                    <option value="apresiasi" data-i18n="feed_opt_apresiasi">Apresiasi / Ulasan</option>
+                    <option value="catatan" data-i18n="feed_opt_catatan">Catatan Pribadi</option>
                   </select>
                 </div>
                 <div class="field" id="feed-rating-field">
-                  <label>Rating Aplikasi</label>
+                  <label data-i18n="feed_lbl_rating">Rating Aplikasi</label>
                   <div style="display:flex;align-items:center;gap:8px;height:44px;">
                     <div class="star-picker" id="feed-star-picker" role="radiogroup" aria-label="Rating bintang"></div>
                     <span class="mono" id="feed-rating-text" style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">5/5</span>
@@ -2973,18 +3165,18 @@
               </div>
 
               <div class="field">
-                <label for="feed-title">Judul Singkat (Opsional)</label>
-                <input type="text" id="feed-title" class="input-base" placeholder="Contoh: Tambah fitur pengingat tagihan" />
+                <label for="feed-title" data-i18n="feed_lbl_title">Judul Singkat (Opsional)</label>
+                <input type="text" id="feed-title" class="input-base" data-i18n-placeholder="ph_feed_title" placeholder="Contoh: Tambah fitur pengingat tagihan" />
               </div>
 
               <div class="field">
-                <label for="feed-message">Isi Catatan / Keluhan / Saran</label>
-                <textarea id="feed-message" class="input-base" rows="4" required placeholder="Tulis keluhan, saran perbaikan, atau catatan Anda di sini..."></textarea>
+                <label for="feed-message" data-i18n="feed_lbl_msg">Isi Catatan / Keluhan / Saran</label>
+                <textarea id="feed-message" class="input-base" rows="4" required data-i18n-placeholder="ph_feed_msg" placeholder="Tulis keluhan, saran perbaikan, atau catatan Anda di sini..."></textarea>
               </div>
 
               <button type="submit" class="btn-primary" id="btn-feed-submit">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                Kirim ke Kolom Feed
+                <span data-i18n="btn_send_feed">Kirim ke Kolom Feed</span>
               </button>
             </form>
           </div>
@@ -2994,7 +3186,7 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h3>Tentang Pembuat Aplikasi</h3>
+                  <h3 data-i18n="about_maker_title">Tentang Pembuat Aplikasi</h3>
                   <p>Dompetin &mdash; Aplikasi Pintar Pengelola Keuangan</p>
                 </div>
               </div>
@@ -3009,8 +3201,8 @@
             <div class="card">
               <div class="card-head" style="margin-bottom:10px;">
                 <div>
-                  <h3>Dukung Pengembangan Dompetin</h3>
-                  <p>Jika aplikasi ini bermanfaat untuk Anda</p>
+                  <h3 data-i18n="support_dev_title">Dukung Pengembangan Dompetin</h3>
+                  <p data-i18n="support_dev_sub">Jika aplikasi ini bermanfaat untuk Anda</p>
                 </div>
               </div>
               <p style="font-size:0.83rem;line-height:1.55;color:var(--text-muted);margin:0 0 12px;">
@@ -3026,7 +3218,7 @@
                 </div>
                 <button type="button" class="btn-secondary" style="padding:8px 12px;font-size:0.78rem;" onclick="copyDanaNumber()">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  Salin Nomor
+                  <span data-i18n="btn_copy_num">Salin Nomor</span>
                 </button>
               </div>
             </div>
@@ -3037,13 +3229,13 @@
         <div class="card">
           <div class="card-head" style="flex-wrap:wrap;">
             <div>
-              <h3>Kolom Feed (Riwayat Catatan &amp; Saran)</h3>
+              <h3 data-i18n="feed_history_title">Kolom Feed (Riwayat Catatan &amp; Saran)</h3>
               <p id="feed-count-text">0 kiriman tampil</p>
             </div>
             <div class="period-pills">
-              <button type="button" class="period-btn active" data-feed-filter="all" onclick="setFeedFilter('all')">Semua</button>
-              <button type="button" class="period-btn" data-feed-filter="public" onclick="setFeedFilter('public')">Keluhan &amp; Saran</button>
-              <button type="button" class="period-btn" data-feed-filter="catatan" onclick="setFeedFilter('catatan')">Catatan Pribadi</button>
+              <button type="button" class="period-btn active" data-feed-filter="all" data-i18n="period_all" onclick="setFeedFilter('all')">Semua</button>
+              <button type="button" class="period-btn" data-feed-filter="public" data-i18n="feed_filter_public" onclick="setFeedFilter('public')">Keluhan &amp; Saran</button>
+              <button type="button" class="period-btn" data-feed-filter="catatan" data-i18n="feed_opt_catatan" onclick="setFeedFilter('catatan')">Catatan Pribadi</button>
             </div>
           </div>
           <div id="feed-list-container" class="feed-list"></div>
@@ -3054,8 +3246,40 @@
       <section id="view-settings" class="app-view hidden">
         <div class="page-header">
           <div>
-            <h2 style="margin:0;">Pengaturan &amp; Integrasi</h2>
-            <p class="header-sub">Atur profil, warna latar, AI pemindai struk, dan koneksi Bot Telegram.</p>
+            <h2 style="margin:0;" data-i18n="set_page_title">Pengaturan &amp; Integrasi</h2>
+            <p class="header-sub" data-i18n="set_page_sub">Atur profil, warna latar, AI pemindai struk, dan koneksi Bot Telegram.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;" id="lang-settings-card" data-help="bahasa">
+          <div class="card-head">
+            <div>
+              <h3 data-i18n="lang_card_title">Bahasa Aplikasi / Language</h3>
+              <p data-i18n="lang_card_sub">Pilih bahasa tampilan &amp; asisten (tersimpan otomatis di akun Anda)</p>
+            </div>
+            <span class="sync-pill" id="lang-active-badge">Indonesia</span>
+          </div>
+          <div class="lang-grid" id="lang-card-grid">
+            <button type="button" class="lang-card-btn active" data-lang-btn="id" onclick="setLanguage('id', true)">
+              <span class="lang-code-pill">ID</span>
+              <strong>Indonesia</strong>
+              <span>Bahasa Indonesia</span>
+            </button>
+            <button type="button" class="lang-card-btn" data-lang-btn="en" onclick="setLanguage('en', true)">
+              <span class="lang-code-pill">EN</span>
+              <strong>English</strong>
+              <span>English (US)</span>
+            </button>
+            <button type="button" class="lang-card-btn" data-lang-btn="zh" onclick="setLanguage('zh', true)">
+              <span class="lang-code-pill">ZH</span>
+              <strong>中文</strong>
+              <span>简体中文</span>
+            </button>
+            <button type="button" class="lang-card-btn" data-lang-btn="ar" onclick="setLanguage('ar', true)">
+              <span class="lang-code-pill">AR</span>
+              <strong>العربية</strong>
+              <span>Arabic (RTL)</span>
+            </button>
           </div>
         </div>
 
@@ -3064,8 +3288,8 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Integrasi Bot Telegram (1-Klik)</h3>
-                <p>Hubungkan akun ini dengan Bot Telegram Dompetin</p>
+                <h3 data-i18n="set_tg_title">Integrasi Bot Telegram (1-Klik)</h3>
+                <p data-i18n="set_tg_sub">Hubungkan akun ini dengan Bot Telegram Dompetin</p>
               </div>
               <span id="tg-status-pill" class="sync-pill" style="background:var(--amber-soft);color:var(--amber);">Belum Terhubung</span>
             </div>
@@ -3073,14 +3297,14 @@
             <div id="tg-connected-info" class="alert-box alert-ok hidden"></div>
 
             <div class="field">
-              <label for="set-bot-username">Username Bot Telegram (tanpa @)</label>
+              <label for="set-bot-username" data-i18n="set_tg_lbl">Username Bot Telegram (tanpa @)</label>
               <input type="text" id="set-bot-username" class="input-base" placeholder="Contoh: DompetinKeuanganBot" />
             </div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" style="flex:1;" id="btn-link-tg" data-help="telegram_1klik" onclick="connectTelegramOneClick()">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                Hubungkan ke Bot Telegram (1 Klik)
+                <span data-i18n="btn_connect_tg">Hubungkan ke Bot Telegram (1 Klik)</span>
               </button>
             </div>
             <p style="font-size:0.75rem;color:var(--text-muted);margin:10px 0 0;line-height:1.45;">
@@ -3092,17 +3316,17 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Assisten AI (Scan Foto Struk)</h3>
-                <p>Model: <span class="mono">Ai Assisten</span></p>
+                <h3 data-i18n="set_gemini_title">Gemini AI (Scan Foto Struk)</h3>
+                <p>Model: <span class="mono">gemini-3.5-flash-lite</span></p>
               </div>
             </div>
             <div class="field">
-              <label for="set-gemini-key">Foto Struk</label>
+              <label for="set-gemini-key" data-i18n="set_gemini_lbl">Gemini API Key (Opsional untuk foto struk di web)</label>
               <input type="password" id="set-gemini-key" data-help="gemini_key" class="input-base mono" placeholder="AIzaSy..." autocomplete="off" />
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <button type="button" class="btn-primary" style="flex:1;" onclick="saveGeminiKey()">Simpan API Key</button>
-              <button type="button" class="btn-secondary" onclick="clearGeminiKey()">Hapus</button>
+              <button type="button" class="btn-primary" style="flex:1;" data-i18n="btn_save_key" onclick="saveGeminiKey()">Simpan API Key</button>
+              <button type="button" class="btn-secondary" data-i18n="btn_delete" onclick="clearGeminiKey()">Hapus</button>
             </div>
             <p style="font-size:0.75rem;color:var(--text-muted);margin:0;line-height:1.45;">
               Catatan: Input chat teks seperti <strong>"beli gorengan 5rb"</strong> tetap berjalan otomatis <strong>tanpa API Key</strong>. API Key hanya diperlukan jika ingin scan <strong>foto struk</strong> langsung dari browser/APK ini.
@@ -3115,17 +3339,17 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Profil &amp; Akun</h3>
+                <h3 data-i18n="set_profile_title">Profil &amp; Akun</h3>
                 <p>UID: <span class="mono" id="set-uid">-</span></p>
               </div>
             </div>
             <div class="field">
-              <label for="set-display-name">Nama Panggilan</label>
+              <label for="set-display-name" data-i18n="label_nickname">Nama Panggilan</label>
               <input type="text" id="set-display-name" class="input-base" placeholder="Nama Anda" />
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-primary" style="flex:1;" onclick="saveProfileName()">Simpan Profil</button>
-              <button type="button" class="btn-danger" data-help="logout" onclick="logoutAccount()">Keluar Akun</button>
+              <button type="button" class="btn-primary" style="flex:1;" data-i18n="btn_save_profile" onclick="saveProfileName()">Simpan Profil</button>
+              <button type="button" class="btn-danger" data-help="logout" data-i18n="btn_logout" onclick="logoutAccount()">Keluar Akun</button>
             </div>
           </div>
 
@@ -3133,21 +3357,21 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Tampilan, Warna &amp; Tipografi</h3>
-                <p>Tersimpan otomatis per akun di Cloud Firestore</p>
+                <h3 data-i18n="set_theme_title">Tampilan, Warna &amp; Tipografi</h3>
+                <p data-i18n="set_theme_sub">Tersimpan otomatis per akun di Cloud Firestore</p>
               </div>
             </div>
             <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 14px;">
               Ubah warna latar belakang secara live (terang berwarna, mode gelap, atau pilih warna Hex bebas) beserta gaya tulisan aplikasi.
             </p>
-            <button type="button" class="btn-primary" onclick="openThemeDrawer()">Buka Panel Warna &amp; Tipografi</button>
+            <button type="button" class="btn-primary" data-i18n="btn_open_theme" onclick="openThemeDrawer()">Buka Panel Warna &amp; Tipografi</button>
           </div>
         </div>
 
         <div class="card" style="margin-bottom:16px;" id="pwa-settings-card" data-help="instal_pwa">
           <div class="card-head">
             <div>
-              <h3>Pasang Dompetin ke Layar Utama HP (Bebas Peringatan)</h3>
+              <h3 data-i18n="set_pwa_title">Pasang Dompetin ke Layar Utama HP (Bebas Peringatan)</h3>
               <p id="pwa-install-status">Instal langsung lewat browser tanpa peringatan sumber tidak dikenal / Play Protect</p>
             </div>
             <span id="pwa-status-pill" class="sync-pill">Siap Diinstal</span>
@@ -3155,21 +3379,21 @@
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn-primary" style="flex:1;min-width:200px;" id="btn-install-settings" onclick="triggerPwaInstall()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Instal Aplikasi ke HP (1 Klik)
+              <span data-i18n="btn_install_1click">Instal Aplikasi ke HP (1 Klik)</span>
             </button>
-            <button type="button" class="btn-secondary" onclick="openPwaGuideModal()">Lihat Panduan Instal</button>
+            <button type="button" class="btn-secondary" data-i18n="btn_install_guide" onclick="openPwaGuideModal()">Lihat Panduan Instal</button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-head">
             <div>
-              <h3>Catatan, Saran &amp; Dukungan Aplikasi</h3>
+              <h3 data-i18n="set_support_title">Catatan, Saran &amp; Dukungan Aplikasi</h3>
               <p>Dompetin dibuat oleh Randi &bull; Support DANA: <span class="mono">085178520505</span></p>
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn-primary" style="flex:1;min-width:180px;" onclick="switchView('feed')">Buka Kolom Feed (Catatan &amp; Saran)</button>
+            <button type="button" class="btn-primary" style="flex:1;min-width:180px;" data-i18n="btn_open_feed_full" onclick="switchView('feed')">Buka Kolom Feed (Catatan &amp; Saran)</button>
             <button type="button" class="btn-secondary" onclick="copyDanaNumber()">Salin DANA 085178520505</button>
           </div>
         </div>
@@ -3180,29 +3404,29 @@
     <nav class="bottom-nav" aria-label="Navigasi Utama">
       <button type="button" class="bnav-btn active" data-view="dashboard" data-help="menu_dashboard" onclick="switchView('dashboard')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span>Ringkasan</span>
+        <span data-i18n="nav_dashboard">Ringkasan</span>
       </button>
 
       <button type="button" class="bnav-btn" data-view="transactions" data-help="menu_transactions" onclick="switchView('transactions')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span>Transaksi</span>
+        <span data-i18n="nav_transactions">Transaksi</span>
       </button>
 
       <div class="bnav-fab-wrap">
         <button type="button" class="bnav-fab" data-view="chat" data-help="menu_chat" onclick="switchView('chat', true)" aria-label="Chat Cepat">
           <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </button>
-        <span style="font-size:0.65rem;font-weight:800;color:var(--accent);margin-top:2px;">Chat</span>
+        <span style="font-size:0.65rem;font-weight:800;color:var(--accent);margin-top:2px;" data-i18n="bnav_chat">Chat</span>
       </div>
 
       <button type="button" class="bnav-btn" data-view="safedana" data-help="menu_safedana" onclick="switchView('safedana')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>Safe Dana</span>
+        <span data-i18n="nav_safedana">Safe Dana</span>
       </button>
 
       <button type="button" class="bnav-btn" data-view="settings" data-help="menu_settings" onclick="switchView('settings')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>Atur</span>
+        <span data-i18n="bnav_settings">Atur</span>
       </button>
     </nav>
   </div>
@@ -3219,32 +3443,32 @@
       <form id="tx-form" onsubmit="handleSaveTxForm(event)">
         <input type="hidden" id="tx-edit-id" value="" />
         <div class="auth-tabs" style="margin-bottom:14px;">
-          <button type="button" class="auth-tab active" id="tx-type-expense" onclick="setTxFormType('expense')">Pengeluaran</button>
-          <button type="button" class="auth-tab" id="tx-type-income" onclick="setTxFormType('income')">Pemasukan</button>
+          <button type="button" class="auth-tab active" id="tx-type-expense" data-i18n="type_expense" onclick="setTxFormType('expense')">Pengeluaran</button>
+          <button type="button" class="auth-tab" id="tx-type-income" data-i18n="type_income" onclick="setTxFormType('income')">Pemasukan</button>
         </div>
         <div class="field">
-          <label for="tx-title">Judul / Nama Toko</label>
+          <label for="tx-title" data-i18n="tx_lbl_title">Judul / Nama Toko</label>
           <input type="text" id="tx-title" class="input-base" required placeholder="Contoh: Gorengan, Gaji Bulanan" />
         </div>
         <div class="field">
-          <label for="tx-amount">Nominal (Rp)</label>
+          <label for="tx-amount" data-i18n="tx_lbl_amount">Nominal (Rp)</label>
           <input type="number" id="tx-amount" class="input-base mono" required min="1" placeholder="5000" />
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div class="field">
-            <label for="tx-category">Kategori</label>
+            <label for="tx-category" data-i18n="tx_lbl_cat">Kategori</label>
             <select id="tx-category" class="input-base"></select>
           </div>
           <div class="field">
-            <label for="tx-date">Tanggal</label>
+            <label for="tx-date" data-i18n="tx_lbl_date">Tanggal</label>
             <input type="date" id="tx-date" class="input-base" required />
           </div>
         </div>
         <div class="field">
-          <label for="tx-notes">Catatan (Opsional)</label>
+          <label for="tx-notes" data-i18n="tx_lbl_notes">Catatan (Opsional)</label>
           <input type="text" id="tx-notes" class="input-base" placeholder="Rincian singkat..." />
         </div>
-        <button type="submit" class="btn-primary">Simpan Transaksi</button>
+        <button type="submit" class="btn-primary" data-i18n="btn_save_tx">Simpan Transaksi</button>
       </form>
     </div>
   </div>
@@ -3254,7 +3478,7 @@
     <div class="modal-box" style="max-width:410px;" role="dialog" aria-label="Konfirmasi Keluar Akun">
       <div class="card-head">
         <div>
-          <h3>Keluar dari Akun?</h3>
+          <h3 data-i18n="logout_modal_title">Keluar dari Akun?</h3>
           <p id="logout-email-preview">email@dompetin.app</p>
         </div>
         <button type="button" class="mini-action" onclick="closeLogoutModal()" aria-label="Tutup">
@@ -3265,10 +3489,10 @@
         Semua data transaksi, Safe Dana, dan pengaturan warna Anda tetap tersimpan aman di cloud. Demi keamanan perangkat bersama, <strong>Gemini API Key lokal</strong> di browser ini akan ikut dibersihkan saat keluar.
       </p>
       <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button type="button" class="btn-secondary" style="flex:1;" onclick="closeLogoutModal()">Batal</button>
+        <button type="button" class="btn-secondary" style="flex:1;" data-i18n="btn_cancel" onclick="closeLogoutModal()">Batal</button>
         <button type="button" class="btn-danger" style="flex:1;" id="btn-confirm-logout" onclick="performLogout()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Ya, Keluar
+          <span data-i18n="btn_confirm_logout">Ya, Keluar</span>
         </button>
       </div>
     </div>
@@ -3279,15 +3503,15 @@
     <div class="modal-box" style="max-width:440px;" role="dialog" aria-label="Cara Instal Aplikasi Dompetin">
       <div class="card-head">
         <div>
-          <h3>Cara Instal Dompetin ke HP</h3>
-          <p>Layar penuh tanpa peringatan virus / Play Protect</p>
+          <h3 data-i18n="pwa_modal_title">Cara Instal Dompetin ke HP</h3>
+          <p data-i18n="pwa_modal_sub">Layar penuh tanpa peringatan virus / Play Protect</p>
         </div>
         <button type="button" class="mini-action" onclick="closePwaGuideModal()" aria-label="Tutup">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div id="pwa-guide-content"></div>
-      <button type="button" class="btn-primary" onclick="closePwaGuideModal()">Mengerti</button>
+      <button type="button" class="btn-primary" data-i18n="btn_got_it" onclick="closePwaGuideModal()">Mengerti</button>
     </div>
   </div>
 
@@ -3296,8 +3520,8 @@
     <div class="drawer-panel">
       <div class="card-head">
         <div>
-          <h3>Warna Latar &amp; Tema</h3>
-          <p>Perubahan langsung tampil &amp; tersimpan</p>
+          <h3 data-i18n="drawer_theme_title">Warna Latar &amp; Tema</h3>
+          <p data-i18n="drawer_theme_sub">Perubahan langsung tampil &amp; tersimpan</p>
         </div>
         <button type="button" class="mini-action" onclick="closeThemeDrawer()" aria-label="Tutup">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -3305,12 +3529,12 @@
       </div>
 
       <div class="field">
-        <label>Preset Warna Latar (Terang &amp; Gelap)</label>
+        <label data-i18n="drawer_bg_presets">Preset Warna Latar (Terang &amp; Gelap)</label>
         <div id="bg-preset-grid" class="swatch-grid"></div>
       </div>
 
       <div class="field" style="margin-top:16px;">
-        <label for="custom-bg-picker">Pilih Warna Latar Bebas (Hex)</label>
+        <label for="custom-bg-picker" data-i18n="drawer_bg_custom">Pilih Warna Latar Bebas (Hex)</label>
         <div style="display:flex;gap:8px;align-items:center;">
           <input type="color" id="custom-bg-picker" value="#eef7f3" style="width:52px;height:44px;border:none;border-radius:10px;cursor:pointer;background:transparent;" oninput="applyCustomBgHex(this.value, false)" onchange="applyCustomBgHex(this.value, true)" />
           <input type="text" id="custom-bg-hex" class="input-base mono" value="#eef7f3" maxlength="7" onchange="applyCustomBgHex(this.value, true)" />
@@ -3318,12 +3542,12 @@
       </div>
 
       <div class="field" style="margin-top:16px;">
-        <label>Warna Aksen Utama</label>
+        <label data-i18n="drawer_accent">Warna Aksen Utama</label>
         <div id="accent-preset-grid" class="swatch-grid"></div>
       </div>
 
       <div class="field" style="margin-top:16px;">
-        <label>Gaya Tipografi</label>
+        <label data-i18n="drawer_font">Gaya Tipografi</label>
         <div style="display:flex;flex-direction:column;gap:8px;" id="font-preset-list"></div>
       </div>
     </div>
@@ -3334,7 +3558,7 @@
     <span class="assistant-fab-pulse" aria-hidden="true">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
     </span>
-    <span>Asisten</span>
+    <span data-i18n="fab_assistant">Asisten</span>
   </button>
 
   <!-- ==================== PANEL HUB ASISTEN DOMPETIN ==================== -->
@@ -3346,8 +3570,8 @@
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v1H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3V5a3 3 0 0 0-3-3z"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><path d="M9 16c1.5 1 4.5 1 6 0"/></svg>
           </div>
           <div>
-            <h3>Asisten Pintar Dompetin</h3>
-            <p>Panduan ramah pemula untuk semua menu &amp; tombol</p>
+            <h3 data-i18n="asst_title">Asisten Pintar Dompetin</h3>
+            <p data-i18n="asst_sub">Panduan ramah pemula untuk semua menu &amp; tombol</p>
           </div>
         </div>
         <button type="button" class="assistant-close" onclick="closeAssistantModal()" aria-label="Tutup Asisten">
@@ -3366,23 +3590,23 @@
             <div class="assistant-mode-icon" style="background:linear-gradient(135deg,#10b981,#059669);">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
             </div>
-            <strong>Tur Interaktif (10 Langkah)</strong>
-            <span>Asisten akan menyorot tiap menu &amp; tombol satu per satu secara otomatis.</span>
+            <strong data-i18n="asst_tour_title">Tur Interaktif (10 Langkah)</strong>
+            <span data-i18n="asst_tour_desc">Asisten akan menyorot tiap menu &amp; tombol satu per satu secara otomatis.</span>
           </button>
 
           <button type="button" class="assistant-mode-card" onclick="closeAssistantModal();startInspectMode()">
             <div class="assistant-mode-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
             </div>
-            <strong>Mode Tunjuk Tombol</strong>
-            <span>Ketuk tombol atau kartu mana saja di layar untuk langsung tahu fungsinya.</span>
+            <strong data-i18n="asst_inspect_title">Mode Tunjuk Tombol</strong>
+            <span data-i18n="asst_inspect_desc">Ketuk tombol atau kartu mana saja di layar untuk langsung tahu fungsinya.</span>
           </button>
         </div>
 
         <div class="assistant-voice-bar">
           <div>
-            <strong style="display:block;font-size:0.82rem;">Bacakan Penjelasan dengan Suara</strong>
-            <span style="font-size:0.73rem;color:var(--text-muted);">Asisten membacakan panduan dalam Bahasa Indonesia</span>
+            <strong style="display:block;font-size:0.82rem;" data-i18n="asst_voice_title">Bacakan Penjelasan dengan Suara</strong>
+            <span style="font-size:0.73rem;color:var(--text-muted);" data-i18n="asst_voice_sub">Asisten membacakan panduan dengan suara</span>
           </div>
           <button type="button" id="btn-voice-toggle" class="voice-switch" onclick="toggleAssistantVoice()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
@@ -3391,8 +3615,8 @@
         </div>
 
         <div class="field" style="margin-bottom:0;">
-          <label for="assistant-search">Cari Fungsi Menu atau Tombol</label>
-          <input type="search" id="assistant-search" class="input-base" placeholder='Ketik misal: "scan struk", "telegram", "safe dana", "minus"...' oninput="renderAssistantGuideList()" />
+          <label for="assistant-search" data-i18n="asst_search_lbl">Cari Fungsi Menu atau Tombol</label>
+          <input type="search" id="assistant-search" class="input-base" data-i18n-placeholder="ph_asst_search" placeholder='Ketik misal: "scan struk", "telegram", "safe dana", "minus"...' oninput="renderAssistantGuideList()" />
         </div>
 
         <div id="assistant-guide-list" class="guide-list"></div>
@@ -3407,11 +3631,11 @@
 
   <!-- Banner Mode Tunjuk Tombol -->
   <div id="inspect-banner" class="inspect-banner hidden">
-    <div class="inspect-banner-text">
+    <div class="inspect-banner-text" data-i18n-html="inspect_banner_html">
       <strong>Mode Tunjuk Tombol Aktif</strong><br />
       Ketuk menu, kartu, atau tombol bergaris putus-putus untuk melihat penjelasannya.
     </div>
-    <button type="button" class="btn-primary" style="width:auto;padding:7px 13px;font-size:0.78rem;flex-shrink:0;" onclick="stopInspectMode()">Selesai</button>
+    <button type="button" class="btn-primary" style="width:auto;padding:7px 13px;font-size:0.78rem;flex-shrink:0;" data-i18n="btn_done" onclick="stopInspectMode()">Selesai</button>
   </div>
 
   <!-- ==================== NOTIFIKASI 5 DETIK: RATING & SUPPORT DANA ==================== -->
@@ -3422,8 +3646,8 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
         <div>
-          <h4>Suka dengan Dompetin?</h4>
-          <div class="support-popup-sub">Dibuat oleh Randi &bull; Terima kasih sudah memakai</div>
+          <h4 data-i18n="popup_title">Suka dengan Dompetin?</h4>
+          <div class="support-popup-sub" data-i18n="popup_sub">Dibuat oleh Randi • Terima kasih sudah memakai</div>
         </div>
       </div>
       <button type="button" class="support-close-btn" onclick="dismissSupportPopup()" aria-label="Tutup notifikasi" title="Tutup">
@@ -3431,7 +3655,7 @@
       </button>
     </div>
 
-    <p class="support-popup-msg">
+    <p class="support-popup-msg" data-i18n-html="popup_msg_html">
       Jika Anda suka dengan aplikasi ini, yuk beri <strong>rating bintang 5</strong>! Jika Anda ingin support pengembangan Dompetin, silakan ke <strong>DANA 085178520505</strong>. Terima kasih!
     </p>
 
@@ -3445,12 +3669,12 @@
         <div class="dana-badge">DANA Support</div>
         <div class="dana-number mono" style="font-size:0.96rem;">085178520505</div>
       </div>
-      <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:0.75rem;" onclick="copyDanaNumber()">Salin</button>
+      <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:0.75rem;" data-i18n="btn_copy" onclick="copyDanaNumber()">Salin</button>
     </div>
 
     <div class="support-popup-foot">
-      <button type="button" class="btn-primary" style="padding:9px 12px;font-size:0.81rem;" onclick="openFeedFromSupportPopup()">Tulis Saran di Feed</button>
-      <button type="button" class="btn-secondary" style="padding:9px 12px;font-size:0.81rem;" onclick="dismissSupportPopup()">Nanti Saja</button>
+      <button type="button" class="btn-primary" style="padding:9px 12px;font-size:0.81rem;" data-i18n="btn_write_feed" onclick="openFeedFromSupportPopup()">Tulis Saran di Feed</button>
+      <button type="button" class="btn-secondary" style="padding:9px 12px;font-size:0.81rem;" data-i18n="btn_later" onclick="dismissSupportPopup()">Nanti Saja</button>
     </div>
   </aside>
 
@@ -3553,6 +3777,7 @@
       currentExplainInfo: null,
       deferredInstallPrompt: null,
       isAppInstalled: false,
+      lang: safeStorage.get("dompetin_lang", "id"),
       unsubs: [],
       charts: { cashflow: null, category: null }
     };
@@ -3624,10 +3849,10 @@
 
     function greetingByHour() {
       const h = new Date().getHours();
-      if (h < 11) return "Selamat Pagi";
-      if (h < 15) return "Selamat Siang";
-      if (h < 19) return "Selamat Sore";
-      return "Selamat Malam";
+      if (h < 11) return t("greet_morning");
+      if (h < 15) return t("greet_afternoon");
+      if (h < 19) return t("greet_evening");
+      return t("greet_night");
     }
 
     /* ==================== DYNAMIC THEME ENGINE ==================== */
@@ -3766,7 +3991,7 @@
       document.getElementById("tab-register").classList.toggle("active", mode === "register");
       document.getElementById("field-name").classList.toggle("hidden", mode !== "register");
       document.getElementById("auth-password").setAttribute("autocomplete", mode === "register" ? "new-password" : "current-password");
-      document.getElementById("btn-auth-submit").textContent = mode === "register" ? "Daftar & Mulai Pakai" : "Masuk ke Dompetin";
+      document.getElementById("btn-auth-submit").textContent = mode === "register" ? t("btn_register_submit") : t("btn_login_submit");
       document.getElementById("auth-alert").classList.add("hidden");
     }
 
@@ -3815,6 +4040,7 @@
             themeBg: state.theme.bg,
             themeAccent: state.theme.accent,
             fontStyle: state.theme.font,
+            lang: state.lang,
             telegram_connected: false,
             created_at: firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true });
@@ -3826,7 +4052,7 @@
         alertBox.classList.remove("hidden");
       } finally {
         btn.disabled = false;
-        btn.textContent = state.authMode === "register" ? "Daftar & Mulai Pakai" : "Masuk ke Dompetin";
+        btn.textContent = state.authMode === "register" ? t("btn_register_submit") : t("btn_login_submit");
       }
     });
 
@@ -3918,6 +4144,7 @@
             themeBg: state.theme.bg,
             themeAccent: state.theme.accent,
             fontStyle: state.theme.font,
+            lang: state.lang,
             telegram_connected: false,
             created_at: firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true });
@@ -3932,6 +4159,9 @@
         if (d.themeAccent && d.themeAccent !== state.theme.accent) { state.theme.accent = d.themeAccent; themeChanged = true; }
         if (d.fontStyle && d.fontStyle !== state.theme.font) { state.theme.font = d.fontStyle; themeChanged = true; }
         if (themeChanged) applyTheme(false);
+        if (d.lang && I18N[d.lang] && d.lang !== state.lang) {
+          setLanguage(d.lang, false);
+        }
 
         const botInput = document.getElementById("set-bot-username");
         if (d.telegram_bot_username && !botInput.value) {
@@ -4164,32 +4394,32 @@
       const outPct = pIn > 0 ? Math.round((pOut / pIn) * 100) : 0;
 
       document.getElementById("hero-total-balance").textContent = formatRp(totalBalance);
-      document.getElementById("hero-net-period").textContent = `Arus Kas: ${pNet >= 0 ? "+" : ""}${formatRp(pNet)}`;
+      document.getElementById("hero-net-period").textContent = `${t("lbl_cashflow")}: ${pNet >= 0 ? "+" : ""}${formatRp(pNet)}`;
 
       document.getElementById("kpi-income").textContent = formatRp(pIn);
-      document.getElementById("kpi-income-count").textContent = `${inCount} transaksi`;
-      document.getElementById("kpi-income-avg").textContent = `Rata ${formatRp(inCount ? pIn / inCount : 0)}`;
+      document.getElementById("kpi-income-count").textContent = `${inCount} ${t("lbl_tx_unit")}`;
+      document.getElementById("kpi-income-avg").textContent = `${t("lbl_avg")} ${formatRp(inCount ? pIn / inCount : 0)}`;
 
       document.getElementById("kpi-expense").textContent = formatRp(pOut);
-      document.getElementById("kpi-expense-count").textContent = `${outCount} transaksi`;
-      document.getElementById("kpi-expense-pct").textContent = `${outPct}% dari masuk`;
+      document.getElementById("kpi-expense-count").textContent = `${outCount} ${t("lbl_tx_unit")}`;
+      document.getElementById("kpi-expense-pct").textContent = `${outPct}% ${t("lbl_of_income")}`;
 
       document.getElementById("kpi-ratio").textContent = `${ratio}%`;
-      document.getElementById("kpi-ratio-status").textContent = ratio >= 20 ? "Sehat" : (ratio > 0 ? "Cukup" : (pOut > 0 ? "Defisit" : "Netral"));
+      document.getElementById("kpi-ratio-status").textContent = ratio >= 20 ? t("status_healthy") : (ratio > 0 ? t("status_fair") : (pOut > 0 ? t("status_deficit") : t("status_neutral")));
       document.getElementById("kpi-net-small").textContent = `${pNet >= 0 ? "+" : ""}${formatRp(pNet)}`;
 
       const sdCurrent = state.safeDana.reduce((s, x) => s + x.current, 0);
       const sdTarget = state.safeDana.reduce((s, x) => s + x.target, 0);
       const sdPct = sdTarget > 0 ? Math.min(100, Math.round((sdCurrent / sdTarget) * 100)) : 0;
       document.getElementById("kpi-safedana").textContent = formatRp(sdCurrent);
-      document.getElementById("kpi-safedana-target").textContent = `Target ${formatRp(sdTarget)}`;
+      document.getElementById("kpi-safedana-target").textContent = `${t("lbl_target")} ${formatRp(sdTarget)}`;
       document.getElementById("kpi-safedana-pct").textContent = `${sdPct}%`;
 
       // Recent transactions
       const recentEl = document.getElementById("dash-recent-tx");
       const recent = filtered.slice(0, 6);
       if (!recent.length) {
-        recentEl.innerHTML = `<div class="empty-box">Belum ada transaksi di periode ini. Coba ketik <strong>"beli gorengan 5rb"</strong> di kotak Catat Cepat di atas.</div>`;
+        recentEl.innerHTML = `<div class="empty-box">${t("empty_dash_tx")}</div>`;
       } else {
         recentEl.innerHTML = recent.map(txRowHTML).join("");
       }
@@ -4198,22 +4428,22 @@
       const dashSd = document.getElementById("dash-safedana-list");
       const topSd = state.safeDana.slice(0, 3);
       if (!topSd.length) {
-        dashSd.innerHTML = `<div class="empty-box">Belum ada target Safe Dana. Buat target pertamamu di menu Safe Dana.</div>`;
+        dashSd.innerHTML = `<div class="empty-box">${t("empty_dash_sd")}</div>`;
       } else {
         dashSd.innerHTML = topSd.map(safeDanaMiniHTML).join("");
       }
     }
 
     function sourceLabel(src) {
-      const m = {
-        web_chat: "Chat Cepat",
-        web_chat_ai: "Chat AI",
-        web_photo_ai: "Scan Struk",
-        web_manual: "Manual",
-        telegram_photo: "Telegram Foto",
-        telegram_text: "Telegram"
+      const mapKey = {
+        web_chat: "src_chat",
+        web_chat_ai: "src_chat_ai",
+        web_photo_ai: "src_photo",
+        web_manual: "src_manual",
+        telegram_photo: "src_tg_photo",
+        telegram_text: "src_tg"
       };
-      return m[src] || "Dompetin";
+      return mapKey[src] ? t(mapKey[src]) : "Dompetin";
     }
 
     function txRowHTML(t) {
@@ -4230,7 +4460,7 @@
             <div class="tx-info">
               <div class="tx-title">${esc(t.title)}</div>
               <div class="tx-meta">
-                <span>${esc(t.category)}</span>
+                <span>${esc(tCategory(t.category))}</span>
                 <span>&bull;</span>
                 <span>${esc(t.date)}</span>
                 <span class="source-tag">${esc(sourceLabel(t.source))}</span>
@@ -4274,10 +4504,10 @@
         state.charts.cashflow = new Chart(ctx1, {
           type: "bar",
           data: {
-            labels: labels.length ? labels : ["Belum ada data"],
+            labels: labels.length ? labels : [t("chart_no_data")],
             datasets: [
-              { label: "Pemasukan", data: labels.length ? inVals : [0], backgroundColor: "#10b981", borderRadius: 6 },
-              { label: "Pengeluaran", data: labels.length ? outVals : [0], backgroundColor: "#f43f5e", borderRadius: 6 }
+              { label: t("type_income"), data: labels.length ? inVals : [0], backgroundColor: "#10b981", borderRadius: 6 },
+              { label: t("type_expense"), data: labels.length ? outVals : [0], backgroundColor: "#f43f5e", borderRadius: 6 }
             ]
           },
           options: {
@@ -4309,7 +4539,7 @@
         state.charts.category = new Chart(ctx2, {
           type: "doughnut",
           data: {
-            labels: catLabels.length ? catLabels : ["Belum ada pengeluaran"],
+            labels: catLabels.length ? catLabels.map(tCategory) : [t("chart_no_expense")],
             datasets: [{
               data: catLabels.length ? catVals : [1],
               backgroundColor: catLabels.length ? palette.slice(0, catLabels.length) : [gridColor],
@@ -4344,10 +4574,10 @@
         return true;
       });
 
-      document.getElementById("tx-summary-line").textContent = `${list.length} transaksi ditemukan`;
+      document.getElementById("tx-summary-line").textContent = `${list.length} ${t("tx_found_suffix")}`;
       const container = document.getElementById("tx-full-list");
       if (!list.length) {
-        container.innerHTML = `<div class="empty-box">Tidak ada transaksi yang cocok dengan filter ini.</div>`;
+        container.innerHTML = `<div class="empty-box">${t("empty_tx_filter")}</div>`;
         return;
       }
       container.innerHTML = list.map(txRowHTML).join("");
@@ -4364,7 +4594,7 @@
       if (editId) {
         const tx = state.transactions.find(x => x.id === editId);
         if (!tx) return;
-        document.getElementById("tx-modal-title").textContent = "Ubah Transaksi";
+        document.getElementById("tx-modal-title").textContent = t("modal_edit_tx");
         setTxFormType(tx.type);
         document.getElementById("tx-title").value = tx.title;
         document.getElementById("tx-amount").value = tx.amount;
@@ -4372,7 +4602,7 @@
         document.getElementById("tx-date").value = tx.date;
         document.getElementById("tx-notes").value = tx.notes || "";
       } else {
-        document.getElementById("tx-modal-title").textContent = "Catat Transaksi";
+        document.getElementById("tx-modal-title").textContent = t("modal_add_tx");
         setTxFormType("expense");
         document.getElementById("tx-title").value = "";
         document.getElementById("tx-amount").value = "";
@@ -4471,7 +4701,10 @@
       "gaji", "gajian", "pemasukan", "masuk", "terima", "diterima", "dapat", "dapet",
       "bonus", "thr", "komisi", "fee", "omset", "omzet", "profit", "untung",
       "jualan", "jual", "bayaran", "proyek", "project", "freelance", "dividen",
-      "cashback", "refund", "dikasih", "transfer masuk", "dp masuk", "pelunasan", "hadiah"
+      "cashback", "refund", "dikasih", "transfer masuk", "dp masuk", "pelunasan", "hadiah",
+      "salary", "income", "received", "earned", "paycheck", "wage", "dividend", "gift", "revenue",
+      "工资", "薪水", "收入", "奖金", "收到", "进账", "赚", "分红", "退款", "红包",
+      "راتب", "دخل", "مكافأة", "استلمت", "أرباح", "عمولة", "تحويل وارد", "هدية", "مبيعات"
     ];
 
     const CATEGORY_RULES = [
@@ -4498,8 +4731,9 @@
         }
         const base = parseFloat(s);
         if (isNaN(base)) return 0;
-        if (suf === "jt" || suf === "juta" || suf === "m") return Math.round(base * 1000000);
-        if (suf === "rb" || suf === "ribu" || suf === "rebu" || suf === "k") return Math.round(base * 1000);
+        if (suf === "jt" || suf === "juta" || suf === "m" || suf === "مليون") return Math.round(base * 1000000);
+        if (suf === "w" || suf === "万") return Math.round(base * 10000);
+        if (suf === "rb" || suf === "ribu" || suf === "rebu" || suf === "k" || suf === "千" || suf === "ألف" || suf === "الف") return Math.round(base * 1000);
         return Math.round(base);
       }
 
@@ -4510,12 +4744,17 @@
       return Math.round(parseFloat(s.replace(",", ".")) || 0);
     }
 
-    function extractAmountAndClean(text) {
+    function normalizeDigits(str) {
+      return String(str || "").replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660));
+    }
+
+    function extractAmountAndClean(rawText) {
+      const text = normalizeDigits(rawText);
       let amount = 0;
       let matchedSpan = "";
 
       // Priority 1: Number + multiplier suffix (5rb, 1.5jt, 35k, 2ribu, 27,5rb)
-      const reSuffix = /(?:rp\.?\s*)?(\d+(?:[.,]\d+)?)\s*(juta|jt|ribu|rebu|rb|k|m)\b/gi;
+      const reSuffix = /(?:rp\.?\s*)?(\d+(?:[.,]\d+)?)\s*(juta|jt|ribu|rebu|rb|k|m|w|万|千|مليون|ألف|الف)(?![a-zA-Z])/gi;
       const suffixMatches = [...text.matchAll(reSuffix)];
       if (suffixMatches.length) {
         const m = suffixMatches[suffixMatches.length - 1];
@@ -4593,9 +4832,9 @@
       // Detect date keywords
       let date = todayISO();
       let titleWork = cleaned;
-      if (/\bkemarin\b/i.test(lower)) {
+      if (/\bkemarin\b|\byesterday\b|昨天|أمس|امس/i.test(lower)) {
         date = offsetDaysISO(-1);
-        titleWork = titleWork.replace(/\bkemarin\b/gi, " ");
+        titleWork = titleWork.replace(/\bkemarin\b|\byesterday\b|昨天|أمس|امس/gi, " ");
       } else if (/\b2\s*hari\s*lalu\b/i.test(lower)) {
         date = offsetDaysISO(-2);
         titleWork = titleWork.replace(/\b2\s*hari\s*lalu\b/gi, " ");
@@ -4701,9 +4940,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       const hasKey = Boolean(safeStorage.get("dompetin_gemini_key", "").trim());
       const el = document.getElementById("chat-engine-label");
       if (el) {
-        el.textContent = hasKey
-          ? "Mode Instan + Gemini AI Aktif"
-          : "Mode Instan Aktif • Balas Otomatis";
+        el.textContent = hasKey ? t("chat_engine_ai") : t("chat_engine_instant");
       }
     }
 
@@ -4839,7 +5076,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
     function buildCommandReply(cmdText) {
       const low = cmdText.toLowerCase().trim();
 
-      if (low === "saldo" || low === "/saldo" || low === "cek saldo") {
+      if (["saldo", "/saldo", "cek saldo", "balance", "check balance", "余额", "查余额", "الرصيد", "رصيدي"].includes(low)) {
         let allIn = 0, allOut = 0;
         state.transactions.forEach(t => t.type === "income" ? allIn += t.amount : allOut += t.amount);
         const bal = allIn - allOut;
@@ -4855,7 +5092,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         `;
       }
 
-      if (low === "hari ini" || low === "/hariini" || low === "ringkasan" || low === "ringkasan hari ini") {
+      if (["hari ini", "/hariini", "ringkasan", "ringkasan hari ini", "today", "summary", "今天", "今日", "اليوم", "ملخص اليوم"].includes(low)) {
         const today = todayISO();
         const txs = state.transactions.filter(t => t.date === today);
         if (!txs.length) {
@@ -4876,7 +5113,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         `;
       }
 
-      if (low === "bantuan" || low === "/help" || low === "help" || low === "panduan" || low === "cara pakai" || low === "tur") {
+      if (["bantuan", "/help", "help", "panduan", "cara pakai", "tur", "guide", "tour", "帮助", "指南", "مساعدة", "دليل"].includes(low)) {
         return `<strong>Asisten Dompetin Siap Membantu!</strong><br>
           1. Catat pengeluaran: <code>beli gorengan 5rb</code>, <code>bensin 50rb kemarin</code><br>
           2. Catat pemasukan: <code>gajian 6jt</code>, <code>dapat bonus 500rb</code><br>
@@ -5308,13 +5545,13 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       const pill = document.getElementById("tg-status-pill");
       const info = document.getElementById("tg-connected-info");
       if (profile.telegram_connected) {
-        pill.textContent = "Terhubung";
+        pill.textContent = t("tg_connected");
         pill.style.background = "var(--accent-soft)";
         pill.style.color = "var(--accent)";
         info.innerHTML = `Terhubung ke akun Telegram <strong>${esc(profile.telegram_username || profile.telegram_id || "-")}</strong>. Kirim foto struk atau pesan ke bot kapan saja.`;
         info.classList.remove("hidden");
       } else {
-        pill.textContent = "Belum Terhubung";
+        pill.textContent = t("tg_not_connected");
         pill.style.background = "var(--amber-soft)";
         pill.style.color = "var(--amber)";
         info.classList.add("hidden");
@@ -5466,14 +5703,14 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       renderFeedList();
     }
 
-    function feedTypeMeta(t) {
+    function feedTypeMeta(kind) {
       const m = {
-        saran: { label: "Saran Fitur", cls: "saran" },
-        keluhan: { label: "Keluhan / Bug", cls: "keluhan" },
-        apresiasi: { label: "Apresiasi", cls: "apresiasi" },
-        catatan: { label: "Catatan Pribadi", cls: "catatan" }
+        saran: { label: t("feed_opt_saran"), cls: "saran" },
+        keluhan: { label: t("feed_opt_keluhan"), cls: "keluhan" },
+        apresiasi: { label: t("feed_opt_apresiasi"), cls: "apresiasi" },
+        catatan: { label: t("feed_opt_catatan"), cls: "catatan" }
       };
-      return m[t] || m.saran;
+      return m[kind] || m.saran;
     }
 
     function formatFeedTime(ms) {
@@ -5494,9 +5731,9 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         return true;
       });
 
-      if (countEl) countEl.textContent = `${filtered.length} kiriman tampil`;
+      if (countEl) countEl.textContent = `${filtered.length} ${t("feed_count_suffix")}`;
       if (!filtered.length) {
-        box.innerHTML = `<div class="empty-box">Belum ada kiriman di Kolom Feed ini. Jadilah yang pertama menulis catatan atau saran untuk Randi!</div>`;
+        box.innerHTML = `<div class="empty-box">${t("empty_feed")}</div>`;
         return;
       }
 
@@ -5795,6 +6032,12 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         view: "dashboard",
         desc: "Memasang Dompetin langsung ke layar utama HP seperti aplikasi Play Store—berjalan layar penuh, otomatis update, dan bebas peringatan sumber tidak dikenal / Play Protect.",
         example: "Buka link Dompetin di Chrome Android lalu tekan tombol Instal ke HP ini."
+      },
+      bahasa: {
+        title: "Pilihan Bahasa (ID / EN / 中文 / العربية)",
+        view: "settings",
+        desc: "Mengubah bahasa seluruh aplikasi Dompetin ke Bahasa Indonesia, Inggris, Mandarin (China), atau Arab (otomatis menyesuaikan tata letak kanan-ke-kiri / RTL dan suara Asisten).",
+        example: "Pilihan bahasa tersimpan otomatis ke akun Anda."
       }
     };
 
@@ -5909,11 +6152,14 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(String(text || "").replace(/<[^>]+>/g, " "));
-        utter.lang = "id-ID";
+        const ttsMap = { id: "id-ID", en: "en-US", zh: "zh-CN", ar: "ar-SA" };
+        const targetLang = ttsMap[state.lang] || "id-ID";
+        utter.lang = targetLang;
         utter.rate = 1.02;
         const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("id"));
-        if (idVoice) utter.voice = idVoice;
+        const prefix = targetLang.slice(0, 2).toLowerCase();
+        const matchedVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+        if (matchedVoice) utter.voice = matchedVoice;
         window.speechSynthesis.speak(utter);
       } catch {}
     }
@@ -5954,7 +6200,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       const btn = document.getElementById("btn-voice-toggle");
       const lbl = document.getElementById("voice-toggle-label");
       if (btn) btn.classList.toggle("on", state.assistantVoice);
-      if (lbl) lbl.textContent = state.assistantVoice ? "Aktif" : "Mati";
+      if (lbl) lbl.textContent = state.assistantVoice ? t("voice_on") : t("voice_off");
     }
 
     function toggleAssistantVoice() {
@@ -6457,9 +6703,1071 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       document.getElementById("pwa-guide-modal").classList.add("hidden");
     }
 
+    /* ==================== MULTI-LANGUAGE (i18n: ID, EN, ZH, AR + RTL) ==================== */
+    const MONTHS_BY_LANG = {
+      id: ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
+      en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      zh: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+      ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+    };
+
+    const CATEGORY_TRANSLATIONS = {
+      id: {
+        "Makanan & Minuman": "Makanan & Minuman",
+        "Transportasi": "Transportasi",
+        "Belanja": "Belanja",
+        "Tagihan & Utilitas": "Tagihan & Utilitas",
+        "Kesehatan": "Kesehatan",
+        "Hiburan": "Hiburan",
+        "Gaji": "Gaji",
+        "Bonus / Usaha": "Bonus / Usaha",
+        "Lainnya": "Lainnya"
+      },
+      en: {
+        "Makanan & Minuman": "Food & Beverage",
+        "Transportasi": "Transportation",
+        "Belanja": "Shopping",
+        "Tagihan & Utilitas": "Bills & Utilities",
+        "Kesehatan": "Healthcare",
+        "Hiburan": "Entertainment",
+        "Gaji": "Salary",
+        "Bonus / Usaha": "Bonus / Business",
+        "Lainnya": "Others"
+      },
+      zh: {
+        "Makanan & Minuman": "餐饮美食",
+        "Transportasi": "交通出行",
+        "Belanja": "日常购物",
+        "Tagihan & Utilitas": "账单水电",
+        "Kesehatan": "医疗健康",
+        "Hiburan": "休闲娱乐",
+        "Gaji": "工资薪水",
+        "Bonus / Usaha": "奖金 / 副业",
+        "Lainnya": "其他"
+      },
+      ar: {
+        "Makanan & Minuman": "الطعام والشراب",
+        "Transportasi": "المواصلات",
+        "Belanja": "التسوق",
+        "Tagihan & Utilitas": "الفواتير والخدمات",
+        "Kesehatan": "الصحة",
+        "Hiburan": "الترفيه",
+        "Gaji": "الراتب",
+        "Bonus / Usaha": "مكافأة / عمل",
+        "Lainnya": "أخرى"
+      }
+    };
+
+    const CHAT_SUGGESTIONS_BY_LANG = {
+      id: [
+        { label: "beli gorengan 5rb", prompt: "beli gorengan 5rb" },
+        { label: "makan siang 35rb", prompt: "makan siang 35rb" },
+        { label: "isi bensin 50rb", prompt: "isi bensin 50rb" },
+        { label: "terima bonus 500rb", prompt: "terima bonus 500rb" },
+        { label: "Cek Saldo", prompt: "saldo" },
+        { label: "Ringkasan Hari Ini", prompt: "hari ini" }
+      ],
+      en: [
+        { label: "coffee 25k", prompt: "bought coffee 25k" },
+        { label: "lunch 35k", prompt: "lunch 35k" },
+        { label: "fuel 50k", prompt: "fuel 50k" },
+        { label: "received bonus 500k", prompt: "received bonus 500k" },
+        { label: "Check Balance", prompt: "balance" },
+        { label: "Today Summary", prompt: "today" }
+      ],
+      zh: [
+        { label: "买咖啡 25k", prompt: "买咖啡 25000" },
+        { label: "午饭 35k", prompt: "午饭 35000" },
+        { label: "加油 50k", prompt: "加油 50000" },
+        { label: "收到奖金 500k", prompt: "收到奖金 500000" },
+        { label: "查余额", prompt: "余额" },
+        { label: "今日汇总", prompt: "今天" }
+      ],
+      ar: [
+        { label: "قهوة 25 ألف", prompt: "شراء قهوة 25000" },
+        { label: "غداء 35 ألف", prompt: "غداء 35000" },
+        { label: "وقود 50 ألف", prompt: "وقود 50000" },
+        { label: "مكافأة 500 ألف", prompt: "استلمت مكافأة 500000" },
+        { label: "الرصيد", prompt: "الرصيد" },
+        { label: "ملخص اليوم", prompt: "اليوم" }
+      ]
+    };
+
+    const I18N = {
+      id: {
+        lang_name: "Indonesia",
+        app_tagline: "Aplikasi Pintar Pengelola Keuangan",
+        auth_welcome_html: "<strong>Selamat Datang di Dompetin!</strong> Aplikasi ini dibuat oleh <strong>Randi</strong> untuk membantu mencatat keuangan Anda. Jika ada keluhan atau saran, silakan isi di <strong>Kolom Feed (Catatan &amp; Saran)</strong>.",
+        auth_login_tab: "Masuk",
+        auth_register_tab: "Daftar Akun",
+        label_nickname: "Nama Panggilan",
+        ph_nickname: "Contoh: Randi",
+        label_email: "Alamat Email",
+        label_password: "Kata Sandi",
+        ph_password: "Minimal 6 karakter",
+        btn_login_submit: "Masuk ke Dompetin",
+        btn_register_submit: "Daftar & Mulai Pakai",
+        side_subtitle: "Pengelola Keuangan",
+        nav_dashboard: "Ringkasan",
+        nav_chat: "Chat Cepat",
+        badge_new: "BARU",
+        nav_transactions: "Transaksi",
+        nav_safedana: "Safe Dana",
+        nav_feed: "Catatan & Saran",
+        nav_settings: "Pengaturan",
+        side_credit_html: "Dompetin &bull; Dibuat oleh <strong>Randi</strong>",
+        bnav_chat: "Chat",
+        bnav_settings: "Atur",
+        greet_morning: "Selamat Pagi",
+        greet_afternoon: "Selamat Siang",
+        greet_evening: "Selamat Sore",
+        greet_night: "Selamat Malam",
+        status_synced: "Tersinkronisasi",
+        dash_sub: "Pantau arus kas, catat secepat chat, dan kelola target tabungan Anda.",
+        btn_install_hp: "Instal ke HP",
+        btn_beginner_guide: "Panduan Pemula",
+        btn_theme: "Ubah Warna & Tema",
+        welcome_title: "Selamat Datang di Dompetin!",
+        made_by_randi: "Dibuat oleh Randi",
+        welcome_desc_html: "Terima kasih telah menggunakan <strong>Dompetin</strong>. Aplikasi pengelola keuangan pintar ini dibuat oleh <strong>Randi</strong> untuk memudahkan pencatatan harian Anda. Jika ada keluhan, masukan, atau saran pengembangan, silakan tulis langsung di <strong>Kolom Feed (Catatan &amp; Saran)</strong>.",
+        btn_start_tour: "Mulai Panduan Pemula",
+        btn_inspect_mode: "Tunjuk Tombol",
+        btn_open_feed: "Isi Kolom Feed / Saran",
+        period_today: "Hari Ini",
+        period_month: "Bulan Ini",
+        period_year: "Tahun Ini",
+        period_custom: "Custom",
+        period_all: "Semua",
+        hero_total_balance: "Total Saldo Keseluruhan",
+        lbl_cashflow: "Arus Kas",
+        btn_quick_chat: "Catat Chat",
+        btn_scan_receipt: "Scan Struk",
+        btn_manual_form: "Form Manual",
+        kpi_income_title: "Pemasukan",
+        kpi_expense_title: "Pengeluaran",
+        kpi_ratio_title: "Rasio Tabungan",
+        kpi_safedana_title: "Total Safe Dana",
+        lbl_tx_unit: "transaksi",
+        lbl_avg: "Rata",
+        lbl_of_income: "dari masuk",
+        lbl_target: "Target",
+        status_healthy: "Sehat",
+        status_fair: "Cukup",
+        status_deficit: "Defisit",
+        status_neutral: "Netral",
+        dash_quick_title: "Catat Cepat Seperti Telegram",
+        btn_full_chat: "Buka Mode Chat Penuh",
+        ph_quick_chat: 'Ketik langsung: "beli gorengan 5rb", "gajian 6jt", atau "saldo"...',
+        btn_log: "Catat",
+        chart_cashflow_title: "Arus Kas",
+        chart_cashflow_sub: "Perbandingan pemasukan & pengeluaran",
+        chart_expense_title: "Proporsi Pengeluaran",
+        chart_expense_sub: "Distribusi berdasarkan kategori",
+        chart_no_data: "Belum ada data",
+        chart_no_expense: "Belum ada pengeluaran",
+        recent_tx_title: "Transaksi Terbaru",
+        recent_tx_sub: "Sinkron otomatis dari Chat, Web & Bot Telegram",
+        btn_view_all: "Lihat Semua",
+        dash_safedana_title: "Progres Safe Dana",
+        dash_safedana_sub: "Target tabungan prioritas Anda",
+        btn_manage: "Kelola",
+        empty_dash_tx: 'Belum ada transaksi di periode ini. Coba ketik <strong>"beli gorengan 5rb"</strong> di kotak Catat Cepat di atas.',
+        empty_dash_sd: "Belum ada target Safe Dana. Buat target pertamamu di menu Safe Dana.",
+        chat_bot_name: "Asisten Dompetin",
+        chat_engine_instant: "Mode Instan Aktif • Balas Otomatis",
+        chat_engine_ai: "Mode Instan + Gemini AI Aktif",
+        btn_clear_chat: "Bersihkan",
+        ph_chat_input: 'Ketik misal: "beli gorengan 5rb" atau "saldo"...',
+        tx_page_title: "Buku Transaksi",
+        tx_page_sub: "Cari, filter, ubah, atau ekspor catatan keuangan Anda.",
+        btn_export_csv: "Ekspor CSV",
+        btn_add_tx: "Tambah Transaksi",
+        ph_tx_search: "Cari judul atau catatan...",
+        opt_all_types: "Semua Tipe",
+        opt_all_cats: "Semua Kategori",
+        type_expense: "Pengeluaran",
+        type_income: "Pemasukan",
+        opt_sel_month: "Bulan Dipilih",
+        opt_sel_year: "Tahun Dipilih",
+        opt_all_periods: "Semua Periode",
+        tx_list_title: "Daftar Transaksi",
+        tx_found_suffix: "transaksi ditemukan",
+        empty_tx_filter: "Tidak ada transaksi yang cocok dengan filter ini.",
+        modal_add_tx: "Catat Transaksi",
+        modal_edit_tx: "Ubah Transaksi",
+        tx_lbl_title: "Judul / Nama Toko",
+        tx_lbl_amount: "Nominal (Rp)",
+        tx_lbl_cat: "Kategori",
+        tx_lbl_date: "Tanggal",
+        tx_lbl_notes: "Catatan (Opsional)",
+        btn_save_tx: "Simpan Transaksi",
+        sd_page_title: "Safe Dana & Kalkulator Target",
+        sd_page_sub: "Rencanakan dana darurat, pembelian besar, atau tabungan liburan.",
+        sd_calc_title: "Kalkulator Target Menabung",
+        sd_calc_sub: "Hitung durasi atau nominal tabungan ideal Anda",
+        sd_mode_time: "Hitung Waktu",
+        sd_mode_deposit: "Hitung Setoran",
+        sd_lbl_target: "Target Nominal (Rp)",
+        sd_lbl_current: "Dana Terkumpul Saat Ini (Rp)",
+        sd_lbl_monthly: "Kemampuan Nabung per Bulan (Rp)",
+        sd_lbl_date: "Target Tanggal Tercapai",
+        sd_new_title: "Buat Target Safe Dana Baru",
+        sd_new_sub: "Tersimpan aman di akun Cloud Firestore Anda",
+        sd_lbl_name: "Nama Target",
+        ph_sd_name: "Contoh: Dana Darurat, Beli Laptop",
+        sd_lbl_initial: "Saldo Awal Tersimpan (Rp)",
+        sd_lbl_date_opt: "Target Tanggal (Opsional)",
+        btn_save_sd: "Simpan Target Safe Dana",
+        sd_list_title: "Daftar Target Safe Dana Anda",
+        sd_list_sub: "Tambah setoran kapan saja untuk memperbarui progres",
+        feed_page_title: "Catatan & Saran (Kolom Feed)",
+        feed_page_sub: "Sampaikan keluhan, saran fitur baru, rating bintang, atau simpan catatan keuangan pribadi Anda.",
+        feed_form_title: "Tulis ke Kolom Feed",
+        feed_form_sub: "Masukan Anda sangat berarti untuk pengembangan Dompetin",
+        feed_lbl_type: "Kategori Kiriman",
+        feed_opt_saran: "Saran Fitur",
+        feed_opt_keluhan: "Keluhan / Bug",
+        feed_opt_apresiasi: "Apresiasi / Ulasan",
+        feed_opt_catatan: "Catatan Pribadi",
+        feed_lbl_rating: "Rating Aplikasi",
+        feed_lbl_title: "Judul Singkat (Opsional)",
+        ph_feed_title: "Contoh: Tambah fitur pengingat tagihan",
+        feed_lbl_msg: "Isi Catatan / Keluhan / Saran",
+        ph_feed_msg: "Tulis keluhan, saran perbaikan, atau catatan Anda di sini...",
+        btn_send_feed: "Kirim ke Kolom Feed",
+        about_maker_title: "Tentang Pembuat Aplikasi",
+        support_dev_title: "Dukung Pengembangan Dompetin",
+        support_dev_sub: "Jika aplikasi ini bermanfaat untuk Anda",
+        btn_copy_num: "Salin Nomor",
+        feed_history_title: "Kolom Feed (Riwayat Catatan & Saran)",
+        feed_filter_public: "Keluhan & Saran",
+        feed_count_suffix: "kiriman tampil",
+        empty_feed: "Belum ada kiriman di Kolom Feed ini. Jadilah yang pertama menulis catatan atau saran untuk Randi!",
+        set_page_title: "Pengaturan & Integrasi",
+        set_page_sub: "Atur profil, bahasa, warna latar, AI pemindai struk, dan koneksi Bot Telegram.",
+        lang_card_title: "Bahasa Aplikasi / Language",
+        lang_card_sub: "Pilih bahasa tampilan & asisten (tersimpan otomatis di akun Anda)",
+        set_tg_title: "Integrasi Bot Telegram (1-Klik)",
+        set_tg_sub: "Hubungkan akun ini dengan Bot Telegram Dompetin",
+        set_tg_lbl: "Username Bot Telegram (tanpa @)",
+        btn_connect_tg: "Hubungkan ke Bot Telegram (1 Klik)",
+        tg_connected: "Terhubung",
+        tg_not_connected: "Belum Terhubung",
+        set_gemini_title: "Gemini AI (Scan Foto Struk)",
+        set_gemini_lbl: "Gemini API Key (Opsional untuk foto struk di web)",
+        btn_save_key: "Simpan API Key",
+        btn_delete: "Hapus",
+        set_profile_title: "Profil & Akun",
+        btn_save_profile: "Simpan Profil",
+        btn_logout: "Keluar Akun",
+        set_theme_title: "Tampilan, Warna & Tipografi",
+        set_theme_sub: "Tersimpan otomatis per akun di Cloud Firestore",
+        btn_open_theme: "Buka Panel Warna & Tipografi",
+        set_pwa_title: "Pasang Dompetin ke Layar Utama HP (Bebas Peringatan)",
+        btn_install_1click: "Instal Aplikasi ke HP (1 Klik)",
+        btn_install_guide: "Lihat Panduan Instal",
+        set_support_title: "Catatan, Saran & Dukungan Aplikasi",
+        btn_open_feed_full: "Buka Kolom Feed (Catatan & Saran)",
+        logout_modal_title: "Keluar dari Akun?",
+        btn_cancel: "Batal",
+        btn_confirm_logout: "Ya, Keluar",
+        pwa_modal_title: "Cara Instal Dompetin ke HP",
+        pwa_modal_sub: "Layar penuh tanpa peringatan virus / Play Protect",
+        btn_got_it: "Mengerti",
+        drawer_theme_title: "Warna Latar & Tema",
+        drawer_theme_sub: "Perubahan langsung tampil & tersimpan",
+        drawer_bg_presets: "Preset Warna Latar (Terang & Gelap)",
+        drawer_bg_custom: "Pilih Warna Latar Bebas (Hex)",
+        drawer_accent: "Warna Aksen Utama",
+        drawer_font: "Gaya Tipografi",
+        fab_assistant: "Asisten",
+        asst_title: "Asisten Pintar Dompetin",
+        asst_sub: "Panduan ramah pemula untuk semua menu & tombol",
+        asst_tour_title: "Tur Interaktif (10 Langkah)",
+        asst_tour_desc: "Asisten akan menyorot tiap menu & tombol satu per satu secara otomatis.",
+        asst_inspect_title: "Mode Tunjuk Tombol",
+        asst_inspect_desc: "Ketuk tombol atau kartu mana saja di layar untuk langsung tahu fungsinya.",
+        asst_voice_title: "Bacakan Penjelasan dengan Suara",
+        asst_voice_sub: "Asisten membacakan panduan sesuai bahasa yang dipilih",
+        asst_search_lbl: "Cari Fungsi Menu atau Tombol",
+        ph_asst_search: 'Ketik misal: "scan struk", "telegram", "safe dana", "minus"...',
+        inspect_banner_html: "<strong>Mode Tunjuk Tombol Aktif</strong><br />Ketuk menu, kartu, atau tombol bergaris putus-putus untuk melihat penjelasannya.",
+        btn_done: "Selesai",
+        voice_on: "Aktif",
+        voice_off: "Mati",
+        popup_title: "Suka dengan Dompetin?",
+        popup_sub: "Dibuat oleh Randi • Terima kasih sudah memakai",
+        popup_msg_html: "Jika Anda suka dengan aplikasi ini, yuk beri <strong>rating bintang 5</strong>! Jika Anda ingin support pengembangan Dompetin, silakan ke <strong>DANA 085178520505</strong>. Terima kasih!",
+        btn_copy: "Salin",
+        btn_write_feed: "Tulis Saran di Feed",
+        btn_later: "Nanti Saja",
+        src_chat: "Chat Cepat",
+        src_chat_ai: "Chat AI",
+        src_photo: "Scan Struk",
+        src_manual: "Manual",
+        src_tg_photo: "Telegram Foto",
+        src_tg: "Telegram",
+        toast_lang_changed: "Bahasa diubah ke Bahasa Indonesia"
+      },
+
+      en: {
+        lang_name: "English",
+        app_tagline: "Smart Personal Finance Manager",
+        auth_welcome_html: "<strong>Welcome to Dompetin!</strong> Built by <strong>Randi</strong> to simplify your daily personal finance tracking. Have feedback or suggestions? Share them anytime in the <strong>Feed (Notes &amp; Feedback)</strong>.",
+        auth_login_tab: "Sign In",
+        auth_register_tab: "Create Account",
+        label_nickname: "Display Name",
+        ph_nickname: "e.g., Randi",
+        label_email: "Email Address",
+        label_password: "Password",
+        ph_password: "Minimum 6 characters",
+        btn_login_submit: "Sign In to Dompetin",
+        btn_register_submit: "Register & Get Started",
+        side_subtitle: "Personal Finance",
+        nav_dashboard: "Dashboard",
+        nav_chat: "Quick Chat",
+        badge_new: "NEW",
+        nav_transactions: "Transactions",
+        nav_safedana: "Safe Dana",
+        nav_feed: "Notes & Feed",
+        nav_settings: "Settings",
+        side_credit_html: "Dompetin &bull; Built by <strong>Randi</strong>",
+        bnav_chat: "Chat",
+        bnav_settings: "Settings",
+        greet_morning: "Good Morning",
+        greet_afternoon: "Good Afternoon",
+        greet_evening: "Good Evening",
+        greet_night: "Good Night",
+        status_synced: "Cloud Synced",
+        dash_sub: "Track cash flow, log expenses like a chat, and plan your savings goals.",
+        btn_install_hp: "Install App",
+        btn_beginner_guide: "Beginner Guide",
+        btn_theme: "Theme & Colors",
+        welcome_title: "Welcome to Dompetin!",
+        made_by_randi: "Built by Randi",
+        welcome_desc_html: "Thank you for using <strong>Dompetin</strong>. This smart personal finance app was crafted by <strong>Randi</strong> to make everyday expense tracking effortless. Share any issues or feature ideas in the <strong>Feed (Notes &amp; Feedback)</strong>.",
+        btn_start_tour: "Start Beginner Tour",
+        btn_inspect_mode: "Point & Learn",
+        btn_open_feed: "Open Feedback Feed",
+        period_today: "Today",
+        period_month: "This Month",
+        period_year: "This Year",
+        period_custom: "Custom",
+        period_all: "All Time",
+        hero_total_balance: "Total Overall Balance",
+        lbl_cashflow: "Cash Flow",
+        btn_quick_chat: "Quick Chat",
+        btn_scan_receipt: "Scan Receipt",
+        btn_manual_form: "Manual Entry",
+        kpi_income_title: "Income",
+        kpi_expense_title: "Expenses",
+        kpi_ratio_title: "Savings Ratio",
+        kpi_safedana_title: "Total Safe Dana",
+        lbl_tx_unit: "transactions",
+        lbl_avg: "Avg",
+        lbl_of_income: "of income",
+        lbl_target: "Target",
+        status_healthy: "Healthy",
+        status_fair: "Fair",
+        status_deficit: "Deficit",
+        status_neutral: "Neutral",
+        dash_quick_title: "Quick Log Like Telegram",
+        btn_full_chat: "Open Full Chat",
+        ph_quick_chat: 'Type naturally: "coffee 25k", "salary 6m", or "balance"...',
+        btn_log: "Log",
+        chart_cashflow_title: "Cash Flow",
+        chart_cashflow_sub: "Income vs. expense comparison",
+        chart_expense_title: "Expense Breakdown",
+        chart_expense_sub: "Distribution by category",
+        chart_no_data: "No data yet",
+        chart_no_expense: "No expenses yet",
+        recent_tx_title: "Recent Transactions",
+        recent_tx_sub: "Auto-synced across Chat, Web & Telegram Bot",
+        btn_view_all: "View All",
+        dash_safedana_title: "Safe Dana Progress",
+        dash_safedana_sub: "Your priority savings targets",
+        btn_manage: "Manage",
+        empty_dash_tx: 'No transactions in this period yet. Try typing <strong>"coffee 25k"</strong> in the Quick Log box above.',
+        empty_dash_sd: "No Safe Dana targets yet. Create your first savings goal in Safe Dana.",
+        chat_bot_name: "Dompetin Assistant",
+        chat_engine_instant: "Instant Mode Active • Auto-Reply",
+        chat_engine_ai: "Instant Mode + Gemini AI Active",
+        btn_clear_chat: "Clear",
+        ph_chat_input: 'Type e.g. "lunch 35k" or "balance"...',
+        tx_page_title: "Transaction Ledger",
+        tx_page_sub: "Search, filter, edit, or export your financial records.",
+        btn_export_csv: "Export CSV",
+        btn_add_tx: "Add Transaction",
+        ph_tx_search: "Search title or notes...",
+        opt_all_types: "All Types",
+        opt_all_cats: "All Categories",
+        type_expense: "Expense",
+        type_income: "Income",
+        opt_sel_month: "Selected Month",
+        opt_sel_year: "Selected Year",
+        opt_all_periods: "All Periods",
+        tx_list_title: "Transaction List",
+        tx_found_suffix: "transactions found",
+        empty_tx_filter: "No transactions match the current filter.",
+        modal_add_tx: "Add Transaction",
+        modal_edit_tx: "Edit Transaction",
+        tx_lbl_title: "Title / Merchant",
+        tx_lbl_amount: "Amount (Rp)",
+        tx_lbl_cat: "Category",
+        tx_lbl_date: "Date",
+        tx_lbl_notes: "Notes (Optional)",
+        btn_save_tx: "Save Transaction",
+        sd_page_title: "Safe Dana & Goal Calculator",
+        sd_page_sub: "Plan your emergency fund, major purchases, or travel savings.",
+        sd_calc_title: "Savings Goal Calculator",
+        sd_calc_sub: "Estimate timeline or ideal periodic deposits",
+        sd_mode_time: "Calculate Time",
+        sd_mode_deposit: "Calculate Deposit",
+        sd_lbl_target: "Target Amount (Rp)",
+        sd_lbl_current: "Current Saved Amount (Rp)",
+        sd_lbl_monthly: "Monthly Savings Capacity (Rp)",
+        sd_lbl_date: "Target Achievement Date",
+        sd_new_title: "Create New Safe Dana Goal",
+        sd_new_sub: "Saved securely to your Cloud Firestore account",
+        sd_lbl_name: "Goal Name",
+        ph_sd_name: "e.g., Emergency Fund, New Laptop",
+        sd_lbl_initial: "Initial Saved Balance (Rp)",
+        sd_lbl_date_opt: "Target Date (Optional)",
+        btn_save_sd: "Save Safe Dana Goal",
+        sd_list_title: "Your Safe Dana Goals",
+        sd_list_sub: "Top up anytime to update your progress",
+        feed_page_title: "Notes & Feedback Feed",
+        feed_page_sub: "Send feature requests, report issues, leave a 5-star review, or save personal finance notes.",
+        feed_form_title: "Post to Feed",
+        feed_form_sub: "Your feedback helps improve Dompetin",
+        feed_lbl_type: "Post Category",
+        feed_opt_saran: "Feature Idea",
+        feed_opt_keluhan: "Issue / Bug",
+        feed_opt_apresiasi: "Review / Praise",
+        feed_opt_catatan: "Personal Note",
+        feed_lbl_rating: "App Rating",
+        feed_lbl_title: "Short Title (Optional)",
+        ph_feed_title: "e.g., Add monthly bill reminders",
+        feed_lbl_msg: "Your Note / Feedback / Suggestion",
+        ph_feed_msg: "Write your feedback, bug report, or personal note here...",
+        btn_send_feed: "Submit to Feed",
+        about_maker_title: "About the Creator",
+        support_dev_title: "Support Dompetin Development",
+        support_dev_sub: "If you find this app helpful",
+        btn_copy_num: "Copy Number",
+        feed_history_title: "Feed History (Notes & Feedback)",
+        feed_filter_public: "Feedback & Ideas",
+        feed_count_suffix: "posts shown",
+        empty_feed: "No posts in this feed yet. Be the first to share a note or suggestion for Randi!",
+        set_page_title: "Settings & Integrations",
+        set_page_sub: "Manage your profile, language, background colors, AI receipt scanner, and Telegram Bot.",
+        lang_card_title: "App Language",
+        lang_card_sub: "Choose your preferred interface & voice assistant language (auto-synced to cloud)",
+        set_tg_title: "Telegram Bot Integration (1-Click)",
+        set_tg_sub: "Connect this account to the Dompetin Telegram Bot",
+        set_tg_lbl: "Telegram Bot Username (without @)",
+        btn_connect_tg: "Connect to Telegram Bot (1-Click)",
+        tg_connected: "Connected",
+        tg_not_connected: "Not Connected",
+        set_gemini_title: "Gemini AI (Receipt Photo Scanner)",
+        set_gemini_lbl: "Gemini API Key (Optional for in-app receipt scanning)",
+        btn_save_key: "Save API Key",
+        btn_delete: "Clear",
+        set_profile_title: "Profile & Account",
+        btn_save_profile: "Save Profile",
+        btn_logout: "Log Out",
+        set_theme_title: "Appearance, Colors & Typography",
+        set_theme_sub: "Automatically saved per account in Cloud Firestore",
+        btn_open_theme: "Open Theme & Color Panel",
+        set_pwa_title: "Install Dompetin to Home Screen (No Security Warnings)",
+        btn_install_1click: "Install App to Phone (1-Click)",
+        btn_install_guide: "View Install Guide",
+        set_support_title: "Notes, Feedback & App Support",
+        btn_open_feed_full: "Open Feedback Feed",
+        logout_modal_title: "Log Out of Your Account?",
+        btn_cancel: "Cancel",
+        btn_confirm_logout: "Yes, Log Out",
+        pwa_modal_title: "How to Install Dompetin",
+        pwa_modal_sub: "Full-screen mobile app with zero Play Protect warnings",
+        btn_got_it: "Got It",
+        drawer_theme_title: "Theme & Background Colors",
+        drawer_theme_sub: "Live preview & automatic cloud save",
+        drawer_bg_presets: "Background Presets (Light & Dark)",
+        drawer_bg_custom: "Custom Background Color (Hex)",
+        drawer_accent: "Primary Accent Color",
+        drawer_font: "Typography Style",
+        fab_assistant: "Assistant",
+        asst_title: "Dompetin Smart Assistant",
+        asst_sub: "Beginner-friendly guide for every menu & button",
+        asst_tour_title: "Interactive Tour (10 Steps)",
+        asst_tour_desc: "Highlights each menu & button step by step automatically.",
+        asst_inspect_title: "Point & Learn Mode",
+        asst_inspect_desc: "Tap any button or card on screen to learn what it does.",
+        asst_voice_title: "Voice Narration",
+        asst_voice_sub: "Read explanations aloud in your selected language",
+        asst_search_lbl: "Search Any Menu or Button",
+        ph_asst_search: 'Try: "scan", "telegram", "safe dana", "theme"...',
+        inspect_banner_html: "<strong>Point &amp; Learn Mode Active</strong><br />Tap any highlighted menu, card, or button to see its explanation.",
+        btn_done: "Done",
+        voice_on: "On",
+        voice_off: "Off",
+        popup_title: "Enjoying Dompetin?",
+        popup_sub: "Built by Randi • Thank you for using Dompetin",
+        popup_msg_html: "If you love using Dompetin, please give us a <strong>5-star rating</strong>! Want to support development? Donate via <strong>DANA 085178520505</strong>. Thank you!",
+        btn_copy: "Copy",
+        btn_write_feed: "Write in Feed",
+        btn_later: "Maybe Later",
+        src_chat: "Quick Chat",
+        src_chat_ai: "Chat AI",
+        src_photo: "Receipt Scan",
+        src_manual: "Manual",
+        src_tg_photo: "Telegram Photo",
+        src_tg: "Telegram",
+        toast_lang_changed: "Language switched to English"
+      },
+
+      zh: {
+        lang_name: "中文",
+        app_tagline: "智能个人财务管理应用",
+        auth_welcome_html: "<strong>欢迎使用 Dompetin！</strong> 本应用由 <strong>Randi</strong> 开发，助您轻松记录日常收支。如有建议或问题，欢迎随时在 <strong>反馈动态（笔记与建议）</strong> 中留言。",
+        auth_login_tab: "登录",
+        auth_register_tab: "注册账号",
+        label_nickname: "昵称",
+        ph_nickname: "例如：Randi",
+        label_email: "电子邮箱",
+        label_password: "密码",
+        ph_password: "至少 6 位字符",
+        btn_login_submit: "登录 Dompetin",
+        btn_register_submit: "注册并开始使用",
+        side_subtitle: "个人财务管家",
+        nav_dashboard: "总览",
+        nav_chat: "快捷聊天",
+        badge_new: "新",
+        nav_transactions: "账单明细",
+        nav_safedana: "储蓄目标",
+        nav_feed: "笔记与建议",
+        nav_settings: "设置",
+        side_credit_html: "Dompetin &bull; 开发者：<strong>Randi</strong>",
+        bnav_chat: "记账",
+        bnav_settings: "设置",
+        greet_morning: "早上好",
+        greet_afternoon: "下午好",
+        greet_evening: "傍晚好",
+        greet_night: "晚上好",
+        status_synced: "云端已同步",
+        dash_sub: "实时掌握现金流、像聊天一样记账，并管理您的储蓄目标。",
+        btn_install_hp: "安装到手机",
+        btn_beginner_guide: "新手指南",
+        btn_theme: "主题与配色",
+        welcome_title: "欢迎使用 Dompetin！",
+        made_by_randi: "由 Randi 打造",
+        welcome_desc_html: "感谢使用 <strong>Dompetin</strong>。这款智能财务应用由 <strong>Randi</strong> 打造，让日常记账像发消息一样简单。欢迎在 <strong>反馈动态（笔记与建议）</strong> 中提交问题或功能建议。",
+        btn_start_tour: "开始新手引导",
+        btn_inspect_mode: "点选了解功能",
+        btn_open_feed: "填写建议反馈",
+        period_today: "今天",
+        period_month: "本月",
+        period_year: "今年",
+        period_custom: "自定义",
+        period_all: "全部",
+        hero_total_balance: "总资产余额",
+        lbl_cashflow: "净现金流",
+        btn_quick_chat: "聊天记账",
+        btn_scan_receipt: "AI 扫小票",
+        btn_manual_form: "手动记账",
+        kpi_income_title: "总收入",
+        kpi_expense_title: "总支出",
+        kpi_ratio_title: "储蓄率",
+        kpi_safedana_title: "储蓄目标总额",
+        lbl_tx_unit: "笔交易",
+        lbl_avg: "均值",
+        lbl_of_income: "占收入",
+        lbl_target: "目标",
+        status_healthy: "健康",
+        status_fair: "良好",
+        status_deficit: "超支",
+        status_neutral: "持平",
+        dash_quick_title: "像 Telegram 一样快捷记账",
+        btn_full_chat: "打开完整聊天",
+        ph_quick_chat: '直接输入：“买咖啡 25000”、“工资 600万” 或 “余额”...',
+        btn_log: "记录",
+        chart_cashflow_title: "收支趋势",
+        chart_cashflow_sub: "收入与支出对比图",
+        chart_expense_title: "支出分类占比",
+        chart_expense_sub: "按消费类别统计",
+        chart_no_data: "暂无数据",
+        chart_no_expense: "暂无支出",
+        recent_tx_title: "最近交易",
+        recent_tx_sub: "聊天、网页与 Telegram 机器人实时同步",
+        btn_view_all: "查看全部",
+        dash_safedana_title: "储蓄目标进度",
+        dash_safedana_sub: "您的核心存钱计划",
+        btn_manage: "管理",
+        empty_dash_tx: '当前时间段暂无记录，试试在上方快捷框输入 <strong>“买咖啡 25000”</strong>。',
+        empty_dash_sd: "暂无储蓄目标，前往“储蓄目标”菜单创建您的第一个计划。",
+        chat_bot_name: "Dompetin 助手",
+        chat_engine_instant: "极速识别已开启 • 自动回复",
+        chat_engine_ai: "极速模式 + Gemini AI 已开启",
+        btn_clear_chat: "清空屏幕",
+        ph_chat_input: '输入如 “午饭 35000” 或 “余额”...',
+        tx_page_title: "交易账本",
+        tx_page_sub: "搜索、筛选、编辑或导出您的财务记录。",
+        btn_export_csv: "导出 CSV",
+        btn_add_tx: "新增交易",
+        ph_tx_search: "搜索标题或备注...",
+        opt_all_types: "全部类型",
+        opt_all_cats: "全部分类",
+        type_expense: "支出",
+        type_income: "收入",
+        opt_sel_month: "所选月份",
+        opt_sel_year: "所选年份",
+        opt_all_periods: "全部时间",
+        tx_list_title: "交易列表",
+        tx_found_suffix: "条记录",
+        empty_tx_filter: "没有符合当前筛选条件的交易记录。",
+        modal_add_tx: "新增交易",
+        modal_edit_tx: "编辑交易",
+        tx_lbl_title: "标题 / 商户名称",
+        tx_lbl_amount: "金额 (Rp)",
+        tx_lbl_cat: "分类",
+        tx_lbl_date: "日期",
+        tx_lbl_notes: "备注（可选）",
+        btn_save_tx: "保存交易",
+        sd_page_title: "Safe Dana 储蓄目标与计算器",
+        sd_page_sub: "规划应急备用金、大额消费或旅行储蓄计划。",
+        sd_calc_title: "存钱目标计算器",
+        sd_calc_sub: "测算达成所需月数或理想存款金额",
+        sd_mode_time: "算时间",
+        sd_mode_deposit: "算存款",
+        sd_lbl_target: "目标金额 (Rp)",
+        sd_lbl_current: "当前已存金额 (Rp)",
+        sd_lbl_monthly: "每月可存金额 (Rp)",
+        sd_lbl_date: "目标达成日期",
+        sd_new_title: "新建储蓄目标",
+        sd_new_sub: "安全保存至您的 Cloud Firestore 云端账户",
+        sd_lbl_name: "目标名称",
+        ph_sd_name: "例如：应急资金、购买笔记本",
+        sd_lbl_initial: "初始已存金额 (Rp)",
+        sd_lbl_date_opt: "目标日期（可选）",
+        btn_save_sd: "保存储蓄目标",
+        sd_list_title: "我的储蓄目标列表",
+        sd_list_sub: "随时追加存款以更新进度条",
+        feed_page_title: "笔记与建议（反馈动态）",
+        feed_page_sub: "向开发者 Randi 提交问题反馈、功能建议、五星评分，或保存私人笔记。",
+        feed_form_title: "发布动态 / 笔记",
+        feed_form_sub: "您的建议将帮助 Dompetin 变得更好",
+        feed_lbl_type: "发布类别",
+        feed_opt_saran: "功能建议",
+        feed_opt_keluhan: "问题反馈 / Bug",
+        feed_opt_apresiasi: "好评 / 致谢",
+        feed_opt_catatan: "私人笔记",
+        feed_lbl_rating: "应用评分",
+        feed_lbl_title: "简短标题（可选）",
+        ph_feed_title: "例如：增加账单到期提醒功能",
+        feed_lbl_msg: "内容（笔记 / 反馈 / 建议）",
+        ph_feed_msg: "在此输入您的建议、问题或个人笔记...",
+        btn_send_feed: "提交到反馈动态",
+        about_maker_title: "关于开发者",
+        support_dev_title: "支持 Dompetin 持续开发",
+        support_dev_sub: "如果这款应用对您有帮助",
+        btn_copy_num: "复制号码",
+        feed_history_title: "动态记录（笔记与建议）",
+        feed_filter_public: "问题与建议",
+        feed_count_suffix: "条动态",
+        empty_feed: "暂无动态记录，快来成为第一位向 Randi 留言的用户吧！",
+        set_page_title: "设置与集成",
+        set_page_sub: "管理个人资料、语言、主题颜色、AI 扫小票与 Telegram 机器人绑定。",
+        lang_card_title: "应用语言 / Language",
+        lang_card_sub: "选择界面与语音助手语言（自动同步至云端）",
+        set_tg_title: "Telegram 机器人一键绑定",
+        set_tg_sub: "将当前账户与 Dompetin Telegram 机器人关联",
+        set_tg_lbl: "Telegram 机器人用户名（不含 @）",
+        btn_connect_tg: "一键绑定 Telegram 机器人",
+        tg_connected: "已绑定",
+        tg_not_connected: "未绑定",
+        set_gemini_title: "Gemini AI（小票拍照识别）",
+        set_gemini_lbl: "Gemini API 密钥（仅网页拍照识小票需要）",
+        btn_save_key: "保存密钥",
+        btn_delete: "清除",
+        set_profile_title: "个人资料与账号",
+        btn_save_profile: "保存资料",
+        btn_logout: "退出登录",
+        set_theme_title: "外观、配色与字体",
+        set_theme_sub: "每个账户独立保存至 Cloud Firestore",
+        btn_open_theme: "打开配色与字体面板",
+        set_pwa_title: "一键安装到手机桌面（无安全警告）",
+        btn_install_1click: "一键安装到手机桌面",
+        btn_install_guide: "查看安装教程",
+        set_support_title: "笔记、反馈与应用支持",
+        btn_open_feed_full: "打开反馈动态（笔记与建议）",
+        logout_modal_title: "确认退出登录？",
+        btn_cancel: "取消",
+        btn_confirm_logout: "确认退出",
+        pwa_modal_title: "如何安装 Dompetin 到手机",
+        pwa_modal_sub: "全屏运行，无未知来源或安全警告",
+        btn_got_it: "知道了",
+        drawer_theme_title: "背景配色与主题",
+        drawer_theme_sub: "实时生效并自动云端保存",
+        drawer_bg_presets: "预设背景（浅色与深色）",
+        drawer_bg_custom: "自定义背景色 (Hex)",
+        drawer_accent: "主强调色",
+        drawer_font: "字体风格",
+        fab_assistant: "助手",
+        asst_title: "Dompetin 智能助手",
+        asst_sub: "零基础友好的菜单与按钮功能指南",
+        asst_tour_title: "互动导览（10 步）",
+        asst_tour_desc: "高亮指引每个核心菜单和按钮，手把手带您上手。",
+        asst_inspect_title: "点选学功能模式",
+        asst_inspect_desc: "轻点屏幕上任意按钮或卡片，即可查看功能说明。",
+        asst_voice_title: "语音朗读说明",
+        asst_voice_sub: "使用所选语言为您朗读操作指导",
+        asst_search_lbl: "搜索菜单或按钮功能",
+        ph_asst_search: '试试搜索：“小票”、“telegram”、“储蓄”、“颜色”...',
+        inspect_banner_html: "<strong>点选学功能模式已开启</strong><br />轻点带有绿色虚线的菜单、卡片或按钮即可查看说明。",
+        btn_done: "完成",
+        voice_on: "开启",
+        voice_off: "关闭",
+        popup_title: "喜欢 Dompetin 吗？",
+        popup_sub: "由 Randi 开发 • 感谢您的使用",
+        popup_msg_html: "如果您喜欢这款应用，欢迎给予 <strong>五星好评</strong>！如需赞助支持开发，可转账至 <strong>DANA 085178520505</strong>，非常感谢！",
+        btn_copy: "复制",
+        btn_write_feed: "前往留言反馈",
+        btn_later: "稍后再说",
+        src_chat: "快捷聊天",
+        src_chat_ai: "AI 聊天",
+        src_photo: "扫小票",
+        src_manual: "手动输入",
+        src_tg_photo: "Telegram 识图",
+        src_tg: "Telegram",
+        toast_lang_changed: "已切换为简体中文"
+      },
+
+      ar: {
+        lang_name: "العربية",
+        app_tagline: "تطبيق ذكي لإدارة المال الشخصي",
+        auth_welcome_html: "<strong>مرحباً بك في Dompetin!</strong> تم تطوير هذا التطبيق بواسطة <strong>Randi</strong> لتسهيل متابعة مصروفاتك اليومية. إذا كانت لديك ملاحظات أو اقتراحات، يرجى كتابتها في <strong>قسم الملاحظات والاقتراحات (Feed)</strong>.",
+        auth_login_tab: "تسجيل الدخول",
+        auth_register_tab: "إنشاء حساب",
+        label_nickname: "الاسم المعروض",
+        ph_nickname: "مثال: Randi",
+        label_email: "البريد الإلكتروني",
+        label_password: "كلمة المرور",
+        ph_password: "6 أحرف على الأقل",
+        btn_login_submit: "الدخول إلى Dompetin",
+        btn_register_submit: "تسجيل والبدء الآن",
+        side_subtitle: "إدارة المال الشخصي",
+        nav_dashboard: "الملخص",
+        nav_chat: "الدردشة السريعة",
+        badge_new: "جديد",
+        nav_transactions: "المعاملات",
+        nav_safedana: "أهداف الادخار",
+        nav_feed: "الملاحظات والآراء",
+        nav_settings: "الإعدادات",
+        side_credit_html: "Dompetin &bull; تطوير <strong>Randi</strong>",
+        bnav_chat: "دردشة",
+        bnav_settings: "الإعدادات",
+        greet_morning: "صباح الخير",
+        greet_afternoon: "مساء الخير",
+        greet_evening: "مساء النور",
+        greet_night: "طاب مساؤك",
+        status_synced: "متزامن سحابياً",
+        dash_sub: "راقب تدفقك المالي، سجّل مصروفاتك بسرعة الدردشة، وخطط لأهداف الادخار.",
+        btn_install_hp: "تثبيت التطبيق",
+        btn_beginner_guide: "دليل المبتدئين",
+        btn_theme: "الألوان والمظهر",
+        welcome_title: "مرحباً بك في Dompetin!",
+        made_by_randi: "تطوير Randi",
+        welcome_desc_html: "شكراً لاستخدامك <strong>Dompetin</strong>. تم تصميم هذا التطبيق الذكي لإدارة المال بواسطة <strong>Randi</strong> لتسهيل تسجيل مصروفاتك اليومية. لأي شكاوى أو اقتراحات تطوير، شاركها في <strong>قسم الملاحظات والاقتراحات (Feed)</strong>.",
+        btn_start_tour: "ابدأ جولة المبتدئين",
+        btn_inspect_mode: "وضع استكشاف الأزرار",
+        btn_open_feed: "اكتب اقتراحك في Feed",
+        period_today: "اليوم",
+        period_month: "هذا الشهر",
+        period_year: "هذه السنة",
+        period_custom: "مخصص",
+        period_all: "الكل",
+        hero_total_balance: "إجمالي الرصيد الكلي",
+        lbl_cashflow: "التدفق النقدي",
+        btn_quick_chat: "دردشة سريعة",
+        btn_scan_receipt: "مسح الفاتورة",
+        btn_manual_form: "إدخال يدوي",
+        kpi_income_title: "الدخل",
+        kpi_expense_title: "المصروفات",
+        kpi_ratio_title: "نسبة الادخار",
+        kpi_safedana_title: "إجمالي Safe Dana",
+        lbl_tx_unit: "معاملة",
+        lbl_avg: "المتوسط",
+        lbl_of_income: "من الدخل",
+        lbl_target: "الهدف",
+        status_healthy: "ممتاز",
+        status_fair: "جيد",
+        status_deficit: "عجز",
+        status_neutral: "محايد",
+        dash_quick_title: "تسجيل سريع مثل تيليجرام",
+        btn_full_chat: "فتح الدردشة الكاملة",
+        ph_quick_chat: 'اكتب مباشرة: "قهوة 25000" أو "راتب 6000000" أو "الرصيد"...',
+        btn_log: "سجّل",
+        chart_cashflow_title: "التدفق النقدي",
+        chart_cashflow_sub: "مقارنة الدخل والمصروفات",
+        chart_expense_title: "توزيع المصروفات",
+        chart_expense_sub: "التوزيع حسب الفئة",
+        chart_no_data: "لا توجد بيانات بعد",
+        chart_no_expense: "لا توجد مصروفات بعد",
+        recent_tx_title: "أحدث المعاملات",
+        recent_tx_sub: "مزامنة فورية من الدردشة والويب وبوت تيليجرام",
+        btn_view_all: "عرض الكل",
+        dash_safedana_title: "تقدّم أهداف الادخار",
+        dash_safedana_sub: "أولويات الادخار الخاصة بك",
+        btn_manage: "إدارة",
+        empty_dash_tx: 'لا توجد معاملات في هذه الفترة. جرّب كتابة <strong>"شراء قهوة 25000"</strong> في خانة التسجيل السريع أعلاه.',
+        empty_dash_sd: "لا توجد أهداف ادخار بعد. أنشئ هدفك الأول في قسم Safe Dana.",
+        chat_bot_name: "مساعد Dompetin",
+        chat_engine_instant: "الوضع الفوري نشط • رد تلقائي",
+        chat_engine_ai: "الوضع الفوري + Gemini AI نشط",
+        btn_clear_chat: "مسح الشاشة",
+        ph_chat_input: 'اكتب مثال: "غداء 35000" أو "الرصيد"...',
+        tx_page_title: "سجل المعاملات",
+        tx_page_sub: "ابحث وصفّ وعدّل أو صدّر سجلاتك المالية.",
+        btn_export_csv: "تصدير CSV",
+        btn_add_tx: "إضافة معاملة",
+        ph_tx_search: "ابحث في العنوان أو الملاحظات...",
+        opt_all_types: "كل الأنواع",
+        opt_all_cats: "كل الفئات",
+        type_expense: "مصروف",
+        type_income: "دخل",
+        opt_sel_month: "الشهر المحدد",
+        opt_sel_year: "السنة المحددة",
+        opt_all_periods: "جميع الفترات",
+        tx_list_title: "قائمة المعاملات",
+        tx_found_suffix: "معاملة",
+        empty_tx_filter: "لا توجد معاملات مطابقة لهذا الفلتر.",
+        modal_add_tx: "تسجيل معاملة",
+        modal_edit_tx: "تعديل معاملة",
+        tx_lbl_title: "العنوان / المتجر",
+        tx_lbl_amount: "المبلغ (Rp)",
+        tx_lbl_cat: "الفئة",
+        tx_lbl_date: "التاريخ",
+        tx_lbl_notes: "ملاحظات (اختياري)",
+        btn_save_tx: "حفظ المعاملة",
+        sd_page_title: "Safe Dana وحاسبة أهداف الادخار",
+        sd_page_sub: "خطط لصندوق الطوارئ أو مشترياتك الكبيرة أو رحلاتك.",
+        sd_calc_title: "حاسبة هدف الادخار",
+        sd_calc_sub: "احسب المدة أو مبلغ الإيداع المثالي",
+        sd_mode_time: "حساب المدة",
+        sd_mode_deposit: "حساب الإيداع",
+        sd_lbl_target: "المبلغ المستهدف (Rp)",
+        sd_lbl_current: "المبلغ المدخر حالياً (Rp)",
+        sd_lbl_monthly: "القدرة على الادخار شهرياً (Rp)",
+        sd_lbl_date: "تاريخ تحقيق الهدف",
+        sd_new_title: "إنشاء هدف ادخار جديد",
+        sd_new_sub: "محفوظ بأمان في حساب Cloud Firestore الخاص بك",
+        sd_lbl_name: "اسم الهدف",
+        ph_sd_name: "مثال: صندوق الطوارئ، شراء لابتوب",
+        sd_lbl_initial: "الرصيد الابتدائي المدخر (Rp)",
+        sd_lbl_date_opt: "تاريخ الهدف (اختياري)",
+        btn_save_sd: "حفظ هدف الادخار",
+        sd_list_title: "قائمة أهداف الادخار الخاصة بك",
+        sd_list_sub: "أضف مدخراتك في أي وقت لتحديث نسبة التقدم",
+        feed_page_title: "الملاحظات والاقتراحات (Feed)",
+        feed_page_sub: "شارك شكاواك أو اقتراحات الميزات أو تقييمك بالنجوم، أو احفظ ملاحظاتك الشخصية.",
+        feed_form_title: "اكتب في قسم Feed",
+        feed_form_sub: "ملاحظاتك تساعد في تطوير Dompetin باستمرار",
+        feed_lbl_type: "فئة المشاركة",
+        feed_opt_saran: "اقتراح ميزة",
+        feed_opt_keluhan: "شكوى / خطأ",
+        feed_opt_apresiasi: "تقييم / شكر",
+        feed_opt_catatan: "ملاحظة خاصة",
+        feed_lbl_rating: "تقييم التطبيق",
+        feed_lbl_title: "عنوان مختصر (اختياري)",
+        ph_feed_title: "مثال: إضافة تذكير للفواتير الشهرية",
+        feed_lbl_msg: "نص الملاحظة أو الاقتراح",
+        ph_feed_msg: "اكتب شكواك أو اقتراحك أو ملاحظتك هنا...",
+        btn_send_feed: "إرسال إلى Feed",
+        about_maker_title: "عن مطور التطبيق",
+        support_dev_title: "ادعم تطوير Dompetin",
+        support_dev_sub: "إذا وجدت هذا التطبيق مفيداً لك",
+        btn_copy_num: "نسخ الرقم",
+        feed_history_title: "سجل الملاحظات والاقتراحات",
+        feed_filter_public: "الشكاوى والاقتراحات",
+        feed_count_suffix: "مشاركة معروضة",
+        empty_feed: "لا توجد مشاركات بعد. كن أول من يكتب ملاحظة أو اقتراحاً لـ Randi!",
+        set_page_title: "الإعدادات والتكامل",
+        set_page_sub: "أدر ملفك الشخصي واللغة والألوان وماسح الفواتير وبوت تيليجرام.",
+        lang_card_title: "لغة التطبيق / Language",
+        lang_card_sub: "اختر لغة الواجهة والمساعد الصوتي (تحفظ تلقائياً في حسابك)",
+        set_tg_title: "ربط بوت تيليجرام (بنقرة واحدة)",
+        set_tg_sub: "اربط هذا الحساب مع بوت Dompetin في تيليجرام",
+        set_tg_lbl: "معرّف بوت تيليجرام (بدون @)",
+        btn_connect_tg: "ربط ببوت تيليجرام (نقرة واحدة)",
+        tg_connected: "متصل",
+        tg_not_connected: "غير متصل",
+        set_gemini_title: "Gemini AI (ماسح صور الفواتير)",
+        set_gemini_lbl: "مفتاح Gemini API (اختياري لمسح الفواتير داخل التطبيق)",
+        btn_save_key: "حفظ المفتاح",
+        btn_delete: "مسح",
+        set_profile_title: "الملف الشخصي والحساب",
+        btn_save_profile: "حفظ الملف",
+        btn_logout: "تسجيل الخروج",
+        set_theme_title: "المظهر والألوان والخطوط",
+        set_theme_sub: "محفوظة تلقائياً لكل حساب في السحابة",
+        btn_open_theme: "فتح لوحة الألوان والخطوط",
+        set_pwa_title: "تثبيت Dompetin على الشاشة الرئيسية (بدون تحذيرات)",
+        btn_install_1click: "تثبيت التطبيق على الهاتف (نقرة واحدة)",
+        btn_install_guide: "عرض دليل التثبيت",
+        set_support_title: "الملاحظات والاقتراحات ودعم التطبيق",
+        btn_open_feed_full: "فتح قسم الملاحظات والاقتراحات",
+        logout_modal_title: "هل تريد تسجيل الخروج؟",
+        btn_cancel: "إلغاء",
+        btn_confirm_logout: "نعم، خروج",
+        pwa_modal_title: "كيفية تثبيت Dompetin على الهاتف",
+        pwa_modal_sub: "شاشة كاملة بدون تحذيرات أمان أو Play Protect",
+        btn_got_it: "حسناً، فهمت",
+        drawer_theme_title: "الألوان والمظهر",
+        drawer_theme_sub: "تحديث فوري وحفظ تلقائي",
+        drawer_bg_presets: "خلفيات جاهزة (فاتحة وداكنة)",
+        drawer_bg_custom: "لون خلفية مخصص (Hex)",
+        drawer_accent: "اللون الرئيسي",
+        drawer_font: "نمط الخط",
+        fab_assistant: "المساعد",
+        asst_title: "مساعد Dompetin الذكي",
+        asst_sub: "دليل سهل للمبتدئين يشرح كل قائمة وزر",
+        asst_tour_title: "جولة تفاعلية (10 خطوات)",
+        asst_tour_desc: "يسلّط المساعد الضوء على كل قائمة وزر خطوة بخطوة تلقائياً.",
+        asst_inspect_title: "وضع استكشاف الأزرار",
+        asst_inspect_desc: "اضغط على أي زر أو بطاقة على الشاشة لمعرفة وظيفتها فوراً.",
+        asst_voice_title: "قراءة الشرح بالصوت",
+        asst_voice_sub: "يقرأ المساعد الإرشادات بصوت واضح بلغتك المختارة",
+        asst_search_lbl: "ابحث عن وظيفة أي قائمة أو زر",
+        ph_asst_search: 'جرّب البحث عن: "فاتورة" أو "تيليجرام" أو "الادخار"...',
+        inspect_banner_html: "<strong>وضع استكشاف الأزرار نشط</strong><br />اضغط على أي قائمة أو بطاقة أو زر محاط بخط متقطع لمعرفة وظيفته.",
+        btn_done: "إنهاء",
+        voice_on: "مفعّل",
+        voice_off: "متوقف",
+        popup_title: "هل أعجبك Dompetin؟",
+        popup_sub: "تطوير Randi • شكراً لاستخدامك التطبيق",
+        popup_msg_html: "إذا أعجبك التطبيق، نرجو تقييمه بـ <strong>5 نجوم</strong>! وإذا أردت دعم تطوير Dompetin يمكنك المساهمة عبر <strong>DANA 085178520505</strong>. شكراً لك!",
+        btn_copy: "نسخ",
+        btn_write_feed: "اكتب رأيك في Feed",
+        btn_later: "لاحقاً",
+        src_chat: "دردشة سريعة",
+        src_chat_ai: "دردشة AI",
+        src_photo: "مسح فاتورة",
+        src_manual: "يدوي",
+        src_tg_photo: "صورة تيليجرام",
+        src_tg: "تيليجرام",
+        toast_lang_changed: "تم تغيير اللغة إلى العربية"
+      }
+    };
+
+    function t(key) {
+      const pack = I18N[state.lang] || I18N.id;
+      if (pack[key] !== undefined) return pack[key];
+      return I18N.id[key] !== undefined ? I18N.id[key] : key;
+    }
+
+    function tCategory(cat) {
+      const map = CATEGORY_TRANSLATIONS[state.lang] || CATEGORY_TRANSLATIONS.id;
+      return map[cat] || cat;
+    }
+
+    function renderChatSuggestions() {
+      const bar = document.getElementById("chat-suggestions-bar");
+      if (!bar) return;
+      const items = CHAT_SUGGESTIONS_BY_LANG[state.lang] || CHAT_SUGGESTIONS_BY_LANG.id;
+      bar.innerHTML = items.map(it =>
+        `<button type="button" class="suggest-pill" onclick="sendQuickPrompt('${esc(it.prompt)}')">${esc(it.label)}</button>`
+      ).join("");
+    }
+
+    function refreshLocalizedSelectors() {
+      const months = MONTHS_BY_LANG[state.lang] || MONTHS_BY_LANG.id;
+      const mSel = document.getElementById("filter-month");
+      if (mSel) {
+        const curIdx = mSel.value !== "" ? Number(mSel.value) : new Date().getMonth();
+        mSel.innerHTML = months.map((m, i) => `<option value="${i}" ${i === curIdx ? "selected" : ""}>${m}</option>`).join("");
+      }
+
+      const txCat = document.getElementById("tx-category");
+      if (txCat) {
+        const curCat = txCat.value || CATEGORIES[0];
+        txCat.innerHTML = CATEGORIES.map(c => `<option value="${c}" ${c === curCat ? "selected" : ""}>${esc(tCategory(c))}</option>`).join("");
+      }
+
+      const fCat = document.getElementById("tx-filter-cat");
+      if (fCat) {
+        const curFCat = fCat.value || "all";
+        fCat.innerHTML = `<option value="all">${esc(t("opt_all_cats"))}</option>` +
+          CATEGORIES.map(c => `<option value="${c}" ${c === curFCat ? "selected" : ""}>${esc(tCategory(c))}</option>`).join("");
+      }
+    }
+
+    function applyLanguageUI() {
+      const lang = I18N[state.lang] ? state.lang : "id";
+      state.lang = lang;
+      const isRtl = lang === "ar";
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("dir", isRtl ? "rtl" : "ltr");
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (k) el.textContent = t(k);
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.getAttribute("data-i18n-html");
+        if (k) el.innerHTML = t(k);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const k = el.getAttribute("data-i18n-placeholder");
+        if (k) el.setAttribute("placeholder", t(k));
+      });
+
+      ["lang-select-auth", "lang-select-mobile", "lang-select-header"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) sel.value = lang;
+      });
+      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === lang);
+      });
+      const badge = document.getElementById("lang-active-badge");
+      if (badge) badge.textContent = t("lang_name");
+
+      setAuthMode(state.authMode);
+      refreshLocalizedSelectors();
+      renderChatSuggestions();
+      updateChatEngineLabel();
+      updateVoiceButtonUI();
+      updatePwaInstallUI();
+
+      if (state.user) {
+        const cleanName = state.profile.displayName || state.user.displayName || (state.user.email || "").split("@")[0] || "User";
+        document.getElementById("greeting-text").textContent = `${greetingByHour()}, ${cleanName}`;
+        renderTelegramStatus(state.profile || {});
+        renderAll();
+        renderFeedList();
+        renderAssistantContext();
+        renderAssistantGuideList();
+      }
+    }
+
+    function setLanguage(lang, saveCloud = true) {
+      if (!I18N[lang]) return;
+      const changed = state.lang !== lang;
+      state.lang = lang;
+      safeStorage.set("dompetin_lang", lang);
+      applyLanguageUI();
+
+      if (changed) {
+        showToast(t("toast_lang_changed"));
+      }
+      if (saveCloud && state.user && fbDb) {
+        fbDb.collection("users").doc(state.user.uid).set({ lang }, { merge: true }).catch(() => {});
+      }
+    }
+
     /* ==================== BOOTSTRAP ==================== */
     initSelectors();
     applyTheme(false);
+    applyLanguageUI();
     renderStarPicker("feed-star-picker", state.feedRating, "setFeedRating");
     updatePwaInstallUI();
     initFirebase();
