@@ -5137,7 +5137,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         return `<strong>Cara Scan Foto Struk Otomatis:</strong><br>
           1. Tekan ikon <strong>kamera</strong> di sebelah kiri kotak ketik ini.<br>
           2. Foto struk belanja atau pilih dari galeri.<br>
-          3. Pastikan <strong>Gemini API Key</strong> sudah diisi di menu <em>Pengaturan</em> (atau kirim foto langsung ke Bot Telegram Dompetin).
+          3. Pastikan <strong>Assisten API Key</strong> sudah diisi di menu <em>Pengaturan</em> (atau kirim foto langsung ke Bot Telegram Dompetin).
           <div class="chat-receipt-actions">
             <button type="button" class="chat-chip-btn" onclick="document.getElementById('chat-photo-input').click()">Foto Struk Sekarang</button>
             <button type="button" class="chat-chip-btn" onclick="switchView('settings')">Buka Pengaturan</button>
@@ -5364,7 +5364,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
           pushChatMessage({
             id: "b_nokey_" + Date.now(),
             sender: "bot",
-            html: `Untuk membaca <strong>foto struk</strong> otomatis langsung di aplikasi, isi <strong>Gemini API Key</strong> di menu <a href="#" style="color:var(--accent);font-weight:700;" onclick="event.preventDefault();switchView('settings')">Pengaturan</a> (atau kirim foto struknya lewat Bot Telegram Anda).`,
+            html: `Untuk membaca <strong>foto struk</strong> otomatis langsung di aplikasi, isi <strong>Assisten API Key</strong> di menu <a href="#" style="color:var(--accent);font-weight:700;" onclick="event.preventDefault();switchView('settings')">Pengaturan</a> (atau kirim foto struknya lewat Bot Telegram Anda).`,
             time: nowTimeStr()
           });
           return;
@@ -5998,7 +5998,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         example: "Setelah terhubung, Anda bisa kirim foto struk di Telegram dan datanya langsung muncul real-time di aplikasi ini."
       },
       gemini_key: {
-        title: "Kolom Gemini API Key",
+        title: "Kolom Assisten API Key",
         view: "settings",
         desc: "Kunci opsional dari Google AI Studio agar fitur Scan Foto Struk AI bisa berjalan langsung dari kamera browser/APK. Untuk input chat teks biasa, API Key ini tidak wajib diisi.",
         example: "API Key disimpan aman di perangkat Anda sendiri dan bisa dihapus kapan saja."
@@ -7386,7 +7386,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         tg_connected: "已绑定",
         tg_not_connected: "未绑定",
         set_gemini_title: "Assisten AI（小票拍照识别）",
-        set_gemini_lbl: "Gemini API 密钥（仅网页拍照识小票需要）",
+        set_gemini_lbl: "Assisten API 密钥（仅网页拍照识小票需要）",
         btn_save_key: "保存密钥",
         btn_delete: "清除",
         set_profile_title: "个人资料与账号",
@@ -7602,7 +7602,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         tg_connected: "متصل",
         tg_not_connected: "غير متصل",
         set_gemini_title: "Assisten AI (ماسح صور الفواتير)",
-        set_gemini_lbl: "مفتاح Gemini API (اختياري لمسح الفواتير داخل التطبيق)",
+        set_gemini_lbl: "مفتاح Assisten API (اختياري لمسح الفواتير داخل التطبيق)",
         btn_save_key: "حفظ المفتاح",
         btn_delete: "مسح",
         set_profile_title: "الملف الشخصي والحساب",
