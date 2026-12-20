@@ -3312,7 +3312,7 @@
             </p>
           </div>
 
-          <!-- Gemini AI Key (Untuk Scan Foto Struk & Chat AI) -->
+          <!-- Assisten AI Key (Untuk Scan Foto Struk & Chat AI) -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -4696,7 +4696,7 @@
       showToast("File CSV diunduh");
     }
 
-    /* ==================== TELEGRAM-STYLE CHAT ENGINE (INDONESIAN NLP + GEMINI AI) ==================== */
+    /* ==================== TELEGRAM-STYLE CHAT ENGINE (INDONESIAN NLP + Assisten AI) ==================== */
     const INCOME_KEYWORDS = [
       "gaji", "gajian", "pemasukan", "masuk", "terima", "diterima", "dapat", "dapet",
       "bonus", "thr", "komisi", "fee", "omset", "omzet", "profit", "untung",
@@ -5196,11 +5196,11 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         if (p) parsedItems.push(p);
       }
 
-      // 3. Fallback to Gemini AI if local parser couldn't find amount & API key is set
+      // 3. Fallback to Assisten AI if local parser couldn't find amount & API key is set
       const geminiKey = safeStorage.get("dompetin_gemini_key", "").trim();
       if (!parsedItems.length && geminiKey) {
         const waitId = "wait_" + Date.now();
-        pushChatMessage({ id: waitId, sender: "bot", html: "Membaca pesan dengan Gemini AI...", time: nowTimeStr() });
+        pushChatMessage({ id: waitId, sender: "bot", html: "Membaca pesan dengan Assisten AI...", time: nowTimeStr() });
         try {
           const aiList = await callGeminiParseText(text, geminiKey);
           parsedItems = aiList.filter(x => Number(x.amount) > 0).map(x => ({
@@ -5211,7 +5211,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
             date: x.date || todayISO(),
             notes: x.notes || text
           }));
-          engineUsed = "Gemini AI";
+          engineUsed = "Assisten AI";
         } catch (err) {
           // remove wait bubble
           state.chatMessages = state.chatMessages.filter(m => m.id !== waitId);
@@ -5240,7 +5240,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
             title: item.title,
             date: item.date,
             notes: item.notes,
-            source: engineUsed === "Gemini AI" ? "web_chat_ai" : "web_chat",
+            source: engineUsed === "Assisten AI" ? "web_chat_ai" : "web_chat",
             created_at: firebase.firestore.FieldValue.serverTimestamp()
           });
           const savedTx = { ...item, id: docRef.id };
@@ -5371,7 +5371,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         }
 
         const waitId = "wait_img_" + Date.now();
-        pushChatMessage({ id: waitId, sender: "bot", html: "Membaca foto struk dengan Gemini AI...", time: nowTimeStr() });
+        pushChatMessage({ id: waitId, sender: "bot", html: "Membaca foto struk dengan Assisten AI...", time: nowTimeStr() });
 
         try {
           const base64 = dataUrl.split(",")[1];
@@ -5398,7 +5398,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
             id: "b_img_" + Date.now(),
             sender: "bot",
             tx: { ...item, id: docRef.id },
-            engine: "Gemini AI",
+            engine: "Assisten AI",
             time: nowTimeStr()
           });
         } catch (err) {
@@ -5914,7 +5914,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         example: "Klik menu Safe Dana untuk menambah tabungan atau menghitung target baru."
       },
       catat_cepat: {
-        title: "Kotak Catat Cepat Seperti Telegram",
+        title: "Kotak Catat Cepat",
         view: "dashboard",
         desc: "Cara paling cepat mencatat keuangan tanpa mengisi formulir panjang. Cukup ketik kalimat biasa lalu tekan Catat — asisten langsung membaca nominal, kategori, dan menyimpannya.",
         example: "Contoh ketikan: beli gorengan 5rb, isi bensin 50rb kemarin, gajian 6jt, atau ketik saldo."
@@ -6044,7 +6044,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
     const VIEW_CONTEXT_INFO = {
       dashboard: {
         name: "Ringkasan (Dashboard)",
-        summary: "Di sini Anda melihat Total Saldo Keseluruhan, 4 kartu statistik keuangan, kotak Catat Cepat seperti Telegram, dan grafik arus kas.",
+        summary: "Di sini Anda melihat Total Saldo Keseluruhan, 4 kartu statistik keuangan, kotak Catat Cepat, dan grafik arus kas.",
         keys: ["hero_saldo", "catat_cepat", "filter_periode", "kpi_pemasukan", "kpi_pengeluaran", "kpi_rasio", "tema"]
       },
       chat: {
@@ -6099,7 +6099,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       {
         view: "dashboard",
         selector: "#tour-quick-chat",
-        title: "4. Catat Cepat Seperti Telegram",
+        title: "4. Catat Cepat",
         desc: "Tidak perlu repot isi formulir! Ketik langsung kalimat biasa seperti beli gorengan 5rb atau gajian 6jt, lalu tekan Catat — asisten langsung mencatat dan membalas otomatis.",
         tip: "Bisa juga ketik kata saldo untuk langsung mengecek ringkasan uang Anda."
       },
@@ -6855,7 +6855,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         status_fair: "Cukup",
         status_deficit: "Defisit",
         status_neutral: "Netral",
-        dash_quick_title: "Catat Cepat Seperti Telegram",
+        dash_quick_title: "Catat Cepat",
         btn_full_chat: "Buka Mode Chat Penuh",
         ph_quick_chat: 'Ketik langsung: "beli gorengan 5rb", "gajian 6jt", atau "saldo"...',
         btn_log: "Catat",
@@ -6875,7 +6875,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         empty_dash_sd: "Belum ada target Safe Dana. Buat target pertamamu di menu Safe Dana.",
         chat_bot_name: "Asisten Dompetin",
         chat_engine_instant: "Mode Instan Aktif • Balas Otomatis",
-        chat_engine_ai: "Mode Instan + Gemini AI Aktif",
+        chat_engine_ai: "Mode Instan + Assisten AI Aktif",
         btn_clear_chat: "Bersihkan",
         ph_chat_input: 'Ketik misal: "beli gorengan 5rb" atau "saldo"...',
         tx_page_title: "Buku Transaksi",
@@ -7091,7 +7091,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         empty_dash_sd: "No Safe Dana targets yet. Create your first savings goal in Safe Dana.",
         chat_bot_name: "Dompetin Assistant",
         chat_engine_instant: "Instant Mode Active • Auto-Reply",
-        chat_engine_ai: "Instant Mode + Gemini AI Active",
+        chat_engine_ai: "Instant Mode + Assisten AI Active",
         btn_clear_chat: "Clear",
         ph_chat_input: 'Type e.g. "lunch 35k" or "balance"...',
         tx_page_title: "Transaction Ledger",
@@ -7169,7 +7169,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         btn_connect_tg: "Connect to Telegram Bot (1-Click)",
         tg_connected: "Connected",
         tg_not_connected: "Not Connected",
-        set_gemini_title: "Gemini AI (Receipt Photo Scanner)",
+        set_gemini_title: "Assisten AI (Receipt Photo Scanner)",
         set_gemini_lbl: "Gemini API Key (Optional for in-app receipt scanning)",
         btn_save_key: "Save API Key",
         btn_delete: "Clear",
@@ -7307,7 +7307,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         empty_dash_sd: "暂无储蓄目标，前往“储蓄目标”菜单创建您的第一个计划。",
         chat_bot_name: "Dompetin 助手",
         chat_engine_instant: "极速识别已开启 • 自动回复",
-        chat_engine_ai: "极速模式 + Gemini AI 已开启",
+        chat_engine_ai: "极速模式 + Assisten AI 已开启",
         btn_clear_chat: "清空屏幕",
         ph_chat_input: '输入如 “午饭 35000” 或 “余额”...',
         tx_page_title: "交易账本",
@@ -7385,7 +7385,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         btn_connect_tg: "一键绑定 Telegram 机器人",
         tg_connected: "已绑定",
         tg_not_connected: "未绑定",
-        set_gemini_title: "Gemini AI（小票拍照识别）",
+        set_gemini_title: "Assisten AI（小票拍照识别）",
         set_gemini_lbl: "Gemini API 密钥（仅网页拍照识小票需要）",
         btn_save_key: "保存密钥",
         btn_delete: "清除",
@@ -7523,7 +7523,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         empty_dash_sd: "لا توجد أهداف ادخار بعد. أنشئ هدفك الأول في قسم Safe Dana.",
         chat_bot_name: "مساعد Dompetin",
         chat_engine_instant: "الوضع الفوري نشط • رد تلقائي",
-        chat_engine_ai: "الوضع الفوري + Gemini AI نشط",
+        chat_engine_ai: "الوضع الفوري + Assisten AI نشط",
         btn_clear_chat: "مسح الشاشة",
         ph_chat_input: 'اكتب مثال: "غداء 35000" أو "الرصيد"...',
         tx_page_title: "سجل المعاملات",
@@ -7601,7 +7601,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         btn_connect_tg: "ربط ببوت تيليجرام (نقرة واحدة)",
         tg_connected: "متصل",
         tg_not_connected: "غير متصل",
-        set_gemini_title: "Gemini AI (ماسح صور الفواتير)",
+        set_gemini_title: "Assisten AI (ماسح صور الفواتير)",
         set_gemini_lbl: "مفتاح Gemini API (اختياري لمسح الفواتير داخل التطبيق)",
         btn_save_key: "حفظ المفتاح",
         btn_delete: "مسح",
