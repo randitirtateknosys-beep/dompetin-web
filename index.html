@@ -3321,7 +3321,7 @@
               </div>
             </div>
             <div class="field">
-              <label for="set-gemini-key" data-i18n="set_gemini_lbl">Gemini API Key (Opsional untuk foto struk di web)</label>
+              <label for="set-gemini-key" data-i18n="set_gemini_lbl">(Opsional untuk foto struk di web)</label>
               <input type="password" id="set-gemini-key" data-help="gemini_key" class="input-base mono" placeholder="AIzaSy..." autocomplete="off" />
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -3486,7 +3486,7 @@
         </button>
       </div>
       <p style="font-size:0.85rem;line-height:1.55;color:var(--text-muted);margin:0 0 16px;">
-        Semua data transaksi, Safe Dana, dan pengaturan warna Anda tetap tersimpan aman di cloud. Demi keamanan perangkat bersama, <strong>Gemini API Key lokal</strong> di browser ini akan ikut dibersihkan saat keluar.
+        Semua data transaksi, Safe Dana, dan pengaturan warna Anda tetap tersimpan aman di cloud. Demi keamanan perangkat bersama, <strong>Assisten API Key lokal</strong> di browser ini akan ikut dibersihkan saat keluar.
       </p>
       <div style="display:flex;gap:10px;justify-content:flex-end;">
         <button type="button" class="btn-secondary" style="flex:1;" data-i18n="btn_cancel" onclick="closeLogoutModal()">Batal</button>
@@ -5601,14 +5601,14 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       const val = document.getElementById("set-gemini-key").value.trim();
       safeStorage.set("dompetin_gemini_key", val);
       updateChatEngineLabel();
-      showToast(val ? "Gemini API Key disimpan" : "Gemini API Key dikosongkan");
+      showToast(val ? "Assisten API Key disimpan" : "Assisten API Key dikosongkan");
     }
 
     function clearGeminiKey() {
       safeStorage.remove("dompetin_gemini_key");
       document.getElementById("set-gemini-key").value = "";
       updateChatEngineLabel();
-      showToast("Gemini API Key dihapus");
+      showToast("Assisten API Key dihapus");
     }
 
     async function saveProfileName() {
@@ -5935,7 +5935,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         title: "Tombol Scan Foto Struk AI",
         view: "chat",
         desc: "Membuka kamera HP atau galeri untuk memotret struk minimarket, restoran, atau kwitansi. AI Gemini akan membaca nama toko, total belanja, tanggal, dan kategorinya secara otomatis.",
-        example: "Pastikan Gemini API Key sudah diisi di Pengaturan, atau kirim foto struk lewat Bot Telegram yang terhubung."
+        example: "Pastikan Assisten API Key sudah diisi di Pengaturan, atau kirim foto struk lewat Bot Telegram yang terhubung."
       },
       form_manual: {
         title: "Tombol Form Manual (+ Catat)",
@@ -5988,7 +5988,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       menu_settings: {
         title: "Menu Pengaturan & Integrasi",
         view: "settings",
-        desc: "Pusat pengaturan akun Anda: menghubungkan Bot Telegram 1-Klik, mengisi Gemini API Key untuk scan foto struk, mengganti nama panggilan, warna tema, dan keluar akun.",
+        desc: "Pusat pengaturan akun Anda: menghubungkan Bot Telegram 1-Klik, mengisi Assisten API Key untuk scan foto struk, mengganti nama panggilan, warna tema, dan keluar akun.",
         example: "Setiap pengguna baru otomatis mendapatkan ruang data dan pengaturan yang terpisah aman."
       },
       telegram_1klik: {
@@ -6024,7 +6024,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       logout: {
         title: "Tombol Keluar Akun (Logout)",
         view: "dashboard",
-        desc: "Keluar dari akun Dompetin dengan aman. Data transaksi dan Safe Dana Anda tetap tersimpan di cloud, sedangkan Gemini API Key lokal di perangkat ini ikut dibersihkan agar aman jika HP dipakai bergantian.",
+        desc: "Keluar dari akun Dompetin dengan aman. Data transaksi dan Safe Dana Anda tetap tersimpan di cloud, sedangkan Assisten API Key lokal di perangkat ini ikut dibersihkan agar aman jika HP dipakai bergantian.",
         example: "Tersedia di pojok kanan atas layar HP, di samping nama akun pada sidebar, dan di menu Pengaturan."
       },
       instal_pwa: {
@@ -6069,7 +6069,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       },
       settings: {
         name: "Pengaturan & Integrasi",
-        summary: "Hubungkan Bot Telegram dalam 1 klik, atur Gemini API Key untuk scan foto struk, ubah profil, atau atur warna tema.",
+        summary: "Hubungkan Bot Telegram dalam 1 klik, atur Assisten API Key untuk scan foto struk, ubah profil, atau atur warna tema.",
         keys: ["telegram_1klik", "gemini_key", "tema"]
       }
     };
@@ -6136,7 +6136,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         selector: "#btn-link-tg",
         title: "9. Hubungkan Bot Telegram 1-Klik",
         desc: "Ingin mencatat sambil chatting di Telegram? Masukkan username bot Telegram Anda di atas tombol ini, klik Hubungkan ke Bot Telegram (1 Klik), lalu tekan Start di Telegram.",
-        tip: "Di sebelahnya ada kolom Gemini API Key (opsional) jika ingin scan foto struk langsung dari aplikasi web/Android."
+        tip: "Di sebelahnya ada kolom Assisten API Key (opsional) jika ingin scan foto struk langsung dari aplikasi web/Android."
       },
       {
         view: "dashboard",
@@ -6954,7 +6954,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         tg_connected: "Terhubung",
         tg_not_connected: "Belum Terhubung",
         set_gemini_title: "Assisten AI (Scan Foto Struk)",
-        set_gemini_lbl: "Gemini API Key (Opsional untuk foto struk di web)",
+        set_gemini_lbl: "Assisten API Key (Opsional untuk foto struk di web)",
         btn_save_key: "Simpan API Key",
         btn_delete: "Hapus",
         set_profile_title: "Profil & Akun",
@@ -7170,7 +7170,7 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         tg_connected: "Connected",
         tg_not_connected: "Not Connected",
         set_gemini_title: "Assisten AI (Receipt Photo Scanner)",
-        set_gemini_lbl: "Gemini API Key (Optional for in-app receipt scanning)",
+        set_gemini_lbl: "Assisten API Key (Optional for in-app receipt scanning)",
         btn_save_key: "Save API Key",
         btn_delete: "Clear",
         set_profile_title: "Profile & Account",
