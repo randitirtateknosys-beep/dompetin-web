@@ -443,7 +443,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      padding: 20px 24px 36px;
+      padding: 20px 24px 86px;
       max-width: 1360px;
       margin: 0 auto;
       width: 100%;
@@ -1804,43 +1804,72 @@
 
 
     /* ==================== ASISTEN DOMPETIN (SMART GUIDE & TOUR) ==================== */
-    .assistant-fab {
+    .assistant-fab-wrap {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
-      height: 48px;
-      padding: 0 16px 0 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: linear-gradient(135deg, var(--accent), var(--indigo));
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.84rem;
+      right: 18px;
+      bottom: 18px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      z-index: 75;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.20);
+      z-index: 55;
       transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
     }
 
-    .assistant-fab:hover {
+    .assistant-fab-wrap:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.26);
+    }
+
+    .assistant-fab {
+      height: 36px;
+      padding: 0 10px 0 6px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.81rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
     }
 
     .assistant-fab:active { transform: scale(0.97); }
 
     .assistant-fab-pulse {
-      width: 28px;
-      height: 28px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .assistant-fab-dismiss {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.22);
+      color: rgba(255, 255, 255, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .assistant-fab-dismiss:hover {
+      background: rgba(15, 23, 42, 0.42);
     }
 
     /* Assistant Hub Modal / Sheet */
@@ -2440,10 +2469,12 @@
       border-right: 1px solid var(--border-color);
     }
 
-    html[dir="rtl"] .assistant-fab {
+    html[dir="rtl"] .assistant-fab-wrap {
       right: auto;
-      left: 22px;
-      padding: 0 12px 0 16px;
+      left: 18px;
+    }
+    html[dir="rtl"] .assistant-fab {
+      padding: 0 6px 0 10px;
     }
 
     html[dir="rtl"] .support-popup {
@@ -2487,7 +2518,7 @@
       .bottom-nav { display: grid; }
       #app-shell { flex-direction: column; }
       .main-area {
-        padding: 14px 13px calc(92px + var(--safe-bottom));
+        padding: 14px 13px calc(114px + var(--safe-bottom));
       }
       .bento-top, .grid-2, .grid-2-eq {
         grid-template-columns: 1fr;
@@ -2520,17 +2551,19 @@
         width: auto;
       }
       .welcome-banner { padding: 14px; }
+      .assistant-fab-wrap {
+        right: 12px;
+        bottom: calc(84px + var(--safe-bottom));
+      }
       .assistant-fab {
-        right: 14px;
-        bottom: calc(82px + var(--safe-bottom));
-        height: 44px;
-        padding: 0 14px 0 10px;
-        font-size: 0.8rem;
+        height: 34px;
+        padding: 0 8px 0 5px;
+        font-size: 0.77rem;
       }
       .assistant-mode-grid { grid-template-columns: 1fr; }
       .assistant-panel { max-height: 90dvh; border-radius: 20px; }
       .lang-grid { grid-template-columns: repeat(2, 1fr); }
-      html[dir="rtl"] .assistant-fab { left: 14px; right: auto; }
+      html[dir="rtl"] .assistant-fab-wrap { left: 12px; right: auto; }
       html[dir="rtl"] .support-popup { left: 12px; right: 12px; }
     }
   </style>
@@ -2959,6 +2992,10 @@
               </div>
             </div>
             <div style="display:flex;gap:7px;align-items:center;">
+              <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:0.75rem;" data-help="asisten" onclick="openAssistantModal()" title="Panduan Asisten Dompetin">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span data-i18n="fab_assistant">Asisten</span>
+              </button>
               <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:0.75rem;" data-i18n="btn_clear_chat" onclick="clearChatDisplay()" title="Bersihkan layar chat (data transaksi tetap aman)">
                 Bersihkan
               </button>
@@ -3554,12 +3591,17 @@
   </div>
 
   <!-- ==================== TOMBOL MELAYANG ASISTEN DOMPETIN ==================== -->
-  <button type="button" id="assistant-fab" class="assistant-fab hidden" onclick="openAssistantModal()" aria-label="Buka Asisten Dompetin">
-    <span class="assistant-fab-pulse" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    </span>
-    <span data-i18n="fab_assistant">Asisten</span>
-  </button>
+  <div id="assistant-fab" class="assistant-fab-wrap hidden">
+    <button type="button" class="assistant-fab" onclick="openAssistantModal()" aria-label="Buka Asisten Dompetin">
+      <span class="assistant-fab-pulse" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </span>
+      <span data-i18n="fab_assistant">Asisten</span>
+    </button>
+    <button type="button" class="assistant-fab-dismiss" onclick="dismissAssistantFab()" aria-label="Sembunyikan tombol Asisten" title="Sembunyikan">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
 
   <!-- ==================== PANEL HUB ASISTEN DOMPETIN ==================== -->
   <div id="assistant-modal" class="assistant-backdrop hidden" onclick="if(event.target===this) closeAssistantModal()">
@@ -3775,6 +3817,10 @@
       inspectMode: false,
       inspectTargetEl: null,
       currentExplainInfo: null,
+      assistantFabDismissed: false,
+      isTypingInput: false,
+      keyboardOpen: false,
+      focusOutTimer: null,
       deferredInstallPrompt: null,
       isAppInstalled: false,
       lang: safeStorage.get("dompetin_lang", "id"),
@@ -3981,8 +4027,8 @@
       }
     }
 
-    function openThemeDrawer() { document.getElementById("theme-drawer").classList.remove("hidden"); }
-    function closeThemeDrawer() { document.getElementById("theme-drawer").classList.add("hidden"); }
+    function openThemeDrawer() { document.getElementById("theme-drawer").classList.remove("hidden"); updateAssistantFabVisibility(); }
+    function closeThemeDrawer() { document.getElementById("theme-drawer").classList.add("hidden"); updateAssistantFabVisibility(); }
 
     /* ==================== AUTHENTICATION ==================== */
     function setAuthMode(mode) {
@@ -4061,10 +4107,12 @@
       const emailEl = document.getElementById("logout-email-preview");
       if (emailEl) emailEl.textContent = state.user.email || "Akun Dompetin";
       document.getElementById("logout-modal").classList.remove("hidden");
+      updateAssistantFabVisibility();
     }
 
     function closeLogoutModal() {
       document.getElementById("logout-modal").classList.add("hidden");
+      updateAssistantFabVisibility();
     }
 
     async function performLogout() {
@@ -4296,6 +4344,7 @@
         renderStarPicker("feed-star-picker", state.feedRating, "setFeedRating");
         renderFeedList();
       }
+      updateAssistantFabVisibility();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -4611,10 +4660,12 @@
         document.getElementById("tx-notes").value = "";
       }
       document.getElementById("tx-modal").classList.remove("hidden");
+      updateAssistantFabVisibility();
     }
 
     function closeTxModal() {
       document.getElementById("tx-modal").classList.add("hidden");
+      updateAssistantFabVisibility();
     }
 
     async function handleSaveTxForm(e) {
@@ -6216,13 +6267,41 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       }
     }
 
+    function isAnyOverlayOpen() {
+      const overlayIds = [
+        "tx-modal",
+        "logout-modal",
+        "pwa-guide-modal",
+        "theme-drawer",
+        "assistant-modal",
+        "support-popup"
+      ];
+      return overlayIds.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains("hidden");
+      });
+    }
+
     function updateAssistantFabVisibility() {
       const fab = document.getElementById("assistant-fab");
       if (!fab) return;
-      const pop = document.getElementById("support-popup");
-      const popOpen = pop && !pop.classList.contains("hidden");
-      const shouldShow = Boolean(state.user) && !popOpen && !state.tourActive && !state.inspectMode;
+      // Otomatis sembunyikan saat di halaman Chat Cepat, sedang mengetik / input transaksi, keyboard aktif, atau modal terbuka
+      const blockedByContext =
+        state.currentView === "chat" ||
+        state.isTypingInput ||
+        state.keyboardOpen ||
+        state.assistantFabDismissed ||
+        state.tourActive ||
+        state.inspectMode ||
+        isAnyOverlayOpen();
+      const shouldShow = Boolean(state.user) && !blockedByContext;
       fab.classList.toggle("hidden", !shouldShow);
+    }
+
+    function dismissAssistantFab() {
+      state.assistantFabDismissed = true;
+      updateAssistantFabVisibility();
+      showToast("Tombol Asisten disembunyikan. Buka lagi kapan saja lewat tombol Panduan Pemula.");
     }
 
     function openAssistantModal() {
@@ -6232,11 +6311,13 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       renderAssistantContext();
       renderAssistantGuideList();
       document.getElementById("assistant-modal").classList.remove("hidden");
+      updateAssistantFabVisibility();
     }
 
     function closeAssistantModal() {
       stopAssistantVoice();
       document.getElementById("assistant-modal").classList.add("hidden");
+      updateAssistantFabVisibility();
     }
 
     function renderAssistantContext() {
@@ -6697,10 +6778,12 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         `;
       }
       document.getElementById("pwa-guide-modal").classList.remove("hidden");
+      updateAssistantFabVisibility();
     }
 
     function closePwaGuideModal() {
       document.getElementById("pwa-guide-modal").classList.add("hidden");
+      updateAssistantFabVisibility();
     }
 
     /* ==================== MULTI-LANGUAGE (i18n: ID, EN, ZH, AR + RTL) ==================== */
@@ -7762,6 +7845,51 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       if (saveCloud && state.user && fbDb) {
         fbDb.collection("users").doc(state.user.uid).set({ lang }, { merge: true }).catch(() => {});
       }
+    }
+
+    /* ==================== AUTO-HIDE ASISTEN SAAT MENGETIK / KEYBOARD AKTIF ==================== */
+    function isEditableField(el) {
+      if (!el || el.nodeType !== 1) return false;
+      const tag = el.tagName;
+      if (tag === "TEXTAREA" || tag === "SELECT") return true;
+      if (tag === "INPUT") {
+        const tp = (el.type || "text").toLowerCase();
+        return !["button", "submit", "reset", "checkbox", "radio", "file", "color"].includes(tp);
+      }
+      return Boolean(el.isContentEditable);
+    }
+
+    document.addEventListener("focusin", (e) => {
+      if (isEditableField(e.target)) {
+        if (state.focusOutTimer) {
+          clearTimeout(state.focusOutTimer);
+          state.focusOutTimer = null;
+        }
+        state.isTypingInput = true;
+        updateAssistantFabVisibility();
+      }
+    });
+
+    document.addEventListener("focusout", () => {
+      if (state.focusOutTimer) clearTimeout(state.focusOutTimer);
+      state.focusOutTimer = setTimeout(() => {
+        state.isTypingInput = isEditableField(document.activeElement);
+        updateAssistantFabVisibility();
+      }, 180);
+    });
+
+    if (window.visualViewport) {
+      let baseViewportH = window.visualViewport.height;
+      window.visualViewport.addEventListener("resize", () => {
+        const curH = window.visualViewport.height;
+        if (curH > baseViewportH) baseViewportH = curH;
+        const heightDrop = baseViewportH - curH;
+        const kbNow = heightDrop > 140;
+        if (kbNow !== state.keyboardOpen) {
+          state.keyboardOpen = kbNow;
+          updateAssistantFabVisibility();
+        }
+      });
     }
 
     /* ==================== BOOTSTRAP ==================== */
