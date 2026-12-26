@@ -2501,6 +2501,275 @@
       text-align: left;
     }
 
+
+    /* ==================== LAB PENGOLAHAN CITRA (UAS CV MODULE) ==================== */
+    .cv-toolbar {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .cv-param-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .cv-param-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+
+    .cv-param-box label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .cv-param-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .cv-camera-wrap {
+      margin: 12px 0;
+      padding: 12px;
+      border-radius: 16px;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cv-camera-wrap video {
+      width: 100%;
+      max-width: 480px;
+      max-height: 320px;
+      border-radius: 12px;
+      background: #020617;
+      object-fit: cover;
+    }
+
+    .cv-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cv-metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent);
+      border-radius: 15px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cv-metric-card.indigo { border-top-color: var(--indigo); }
+    .cv-metric-card.amber { border-top-color: var(--amber); }
+    .cv-metric-card.violet { border-top-color: var(--violet); }
+    .cv-metric-card.pass { border-top-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+    .cv-metric-card.fail { border-top-color: #e11d48; background: rgba(225, 29, 72, 0.09); }
+
+    .cv-metric-lbl {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .cv-metric-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .cv-metric-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .cv-stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cv-stage-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cv-stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cv-stage-step {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cv-stage-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin: 2px 0 0;
+    }
+
+    .cv-stage-desc {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .cv-canvas-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cv-canvas-box canvas {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .cv-canvas-empty {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 12px;
+    }
+
+    .cv-alarm-banner {
+      padding: 12px 15px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .cv-alarm-banner.warn {
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+
+    .cv-alarm-banner.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+    }
+
+    .cv-alarm-banner.ok {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+    }
+
+    .cv-test-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .cv-test-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+      background: var(--bg-surface);
+    }
+
+    .cv-test-table th {
+      text-align: left;
+      padding: 10px 11px;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .cv-test-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .cv-test-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cv-status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .cv-status-pill.pass { background: var(--accent-soft); color: var(--accent); }
+    .cv-status-pill.fail { background: var(--danger-soft); color: var(--danger); }
+
+    html[dir="rtl"] .cv-test-table th,
+    html[dir="rtl"] .cv-test-table td {
+      text-align: right;
+    }
+
     /* Responsive: Tablet Rail */
     @media (max-width: 1080px) and (min-width: 769px) {
       .sidebar { width: 82px; padding: 18px 10px; align-items: center; }
@@ -2509,6 +2778,9 @@
       .nav-item { justify-content: center; width: 52px; height: 50px; padding: 0; }
       .side-user { padding: 8px; flex-direction: column; gap: 8px; justify-content: center; }
       .bento-top, .grid-2 { grid-template-columns: 1fr; }
+      .cv-stages-grid { grid-template-columns: repeat(2, 1fr); }
+      .cv-param-grid { grid-template-columns: repeat(2, 1fr); }
+      .cv-metrics-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     /* Responsive: Mobile / Android */
@@ -2563,6 +2835,9 @@
       .assistant-mode-grid { grid-template-columns: 1fr; }
       .assistant-panel { max-height: 90dvh; border-radius: 20px; }
       .lang-grid { grid-template-columns: repeat(2, 1fr); }
+      .cv-stages-grid { grid-template-columns: 1fr; }
+      .cv-param-grid { grid-template-columns: 1fr 1fr; }
+      .cv-metrics-grid { grid-template-columns: repeat(2, 1fr); }
       html[dir="rtl"] .assistant-fab-wrap { left: 12px; right: auto; }
       html[dir="rtl"] .support-popup { left: 12px; right: 12px; }
     }
@@ -2652,6 +2927,9 @@
           <option value="zh">中文</option>
           <option value="ar">عربي</option>
         </select>
+        <button type="button" class="icon-btn" data-help="menu_imagelab" title="Lab Pengolahan Citra Struk" aria-label="Lab Citra" onclick="switchView('imagelab')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
         <button type="button" class="mobile-feed-btn" data-help="menu_feed" title="Catatan & Saran (Feed)" onclick="switchView('feed')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span>Feed</span>
@@ -2703,6 +2981,12 @@
         <button type="button" class="nav-item" data-view="safedana" data-help="menu_safedana" onclick="switchView('safedana')" title="Safe Dana">
           <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></span>
           <span data-i18n="nav_safedana">Safe Dana</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="imagelab" data-help="menu_imagelab" onclick="switchView('imagelab')" title="Lab Pengolahan Citra Struk">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          <span data-i18n="nav_imagelab">Lab Citra</span>
+          <span class="nav-badge">CV</span>
         </button>
 
         <button type="button" class="nav-item" data-view="feed" data-help="menu_feed" onclick="switchView('feed')" title="Catatan & Saran (Feed)">
@@ -2833,9 +3117,9 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 <span data-i18n="btn_quick_chat">Catat Chat</span>
               </button>
-              <button type="button" class="hero-btn" data-help="scan_struk" onclick="triggerChatPhotoScan()">
+              <button type="button" class="hero-btn" data-help="menu_imagelab" onclick="switchView('imagelab')">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                <span data-i18n="btn_scan_receipt">Scan Struk</span>
+                <span data-i18n="btn_scan_lab">Lab Scan Citra</span>
               </button>
               <button type="button" class="hero-btn" data-help="form_manual" onclick="openTxModal()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -3276,6 +3560,331 @@
             </div>
           </div>
           <div id="feed-list-container" class="feed-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: LAB PENGOLAHAN CITRA (UAS OTOMASI & KONTROL) ==================== -->
+      <section id="view-imagelab" class="app-view hidden">
+        <div class="page-header">
+          <div>
+            <div class="greeting-row">
+              <h2 style="margin:0;" data-i18n="cv_page_title">Lab Pengolahan Citra Struk</h2>
+              <span class="maker-chip" data-i18n="cv_badge_pipeline">5 Tahap CV &bull; Otomasi &amp; Kontrol</span>
+            </div>
+            <p class="header-sub" data-i18n="cv_page_sub">Akuisisi citra, perbaikan kontras, filtering derau, binerisasi &amp; morfologi, deteksi tepi ROI, keputusan otomatis, serta log pengujian terukur.</p>
+          </div>
+          <div class="header-controls">
+            <button type="button" class="btn-secondary" onclick="downloadCompositeStagesPNG()" id="btn-cv-download-png" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="cv_btn_dl_stages">Unduh 5 Tahap (.png)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Alarm / Status Banner -->
+        <div id="cv-alarm-banner" class="cv-alarm-banner hidden"></div>
+
+        <!-- Card 1: Akuisisi Citra & Parameter Pengolahan -->
+        <div class="card" style="margin-bottom:16px;" data-help="cv_acquisition">
+          <div class="card-head">
+            <div>
+              <h3 data-i18n="cv_acq_title">1. Akuisisi Citra &amp; Parameter Pengolahan</h3>
+              <p data-i18n="cv_acq_sub">Ambil foto langsung dari kamera, unggah file struk, atau gunakan struk uji simulasi</p>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:700;cursor:pointer;color:var(--text-muted);">
+              <input type="checkbox" id="cv-alarm-sound" checked />
+              <span data-i18n="cv_alarm_audio">Alarm Suara</span>
+            </label>
+          </div>
+
+          <input type="file" id="cv-file-input" accept="image/*" class="hidden" onchange="handleCvFileUpload(event)" />
+
+          <div class="cv-toolbar">
+            <button type="button" class="btn-primary" style="width:auto;padding:10px 15px;font-size:0.84rem;" onclick="document.getElementById('cv-file-input').click()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span data-i18n="cv_btn_upload">Unggah Foto Struk</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btn-cv-camera" onclick="toggleCvCamera()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span data-i18n="cv_btn_camera">Buka Kamera Live</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="loadSyntheticReceipt(false)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+              <span data-i18n="cv_btn_sample_ok">Struk Contoh (Normal)</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="loadSyntheticReceipt(true)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span data-i18n="cv_btn_sample_noisy">Struk Contoh (Pudar + Derau)</span>
+            </button>
+          </div>
+
+          <!-- Live Camera Viewport -->
+          <div id="cv-camera-wrap" class="cv-camera-wrap hidden">
+            <video id="cv-video" autoplay playsinline muted></video>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="btn-primary" style="width:auto;padding:9px 18px;font-size:0.84rem;" onclick="captureCvCameraFrame()" data-i18n="cv_btn_capture">Ambil Bingkai Struk</button>
+              <button type="button" class="btn-danger" onclick="stopCvCamera()" data-i18n="cv_btn_stop_cam">Tutup Kamera</button>
+            </div>
+          </div>
+
+          <!-- Interactive Image Processing Parameters -->
+          <div class="cv-param-grid">
+            <div class="cv-param-box">
+              <label for="cv-contrast">
+                <span data-i18n="cv_param_contrast">Penguatan Kontras</span>
+                <span class="mono" id="cv-contrast-val">1.35x</span>
+              </label>
+              <input type="range" id="cv-contrast" min="0.8" max="2.4" step="0.05" value="1.35" oninput="onCvParamChange()" />
+            </div>
+
+            <div class="cv-param-box">
+              <label for="cv-filter-mode"><span data-i18n="cv_param_filter">Filter Derau</span></label>
+              <select id="cv-filter-mode" class="select-compact" style="width:100%;" onchange="onCvParamChange()">
+                <option value="median">Median Filter 3x3</option>
+                <option value="gaussian">Gaussian Filter 3x3</option>
+                <option value="none">Tanpa Filter</option>
+              </select>
+            </div>
+
+            <div class="cv-param-box">
+              <label for="cv-thresh-mode"><span data-i18n="cv_param_thresh">Metode Thresholding</span></label>
+              <select id="cv-thresh-mode" class="select-compact" style="width:100%;" onchange="onCvParamChange()">
+                <option value="adaptive">Adaptive Mean (Bayangan)</option>
+                <option value="otsu">Otsu Otomatis</option>
+              </select>
+            </div>
+
+            <div class="cv-param-box">
+              <label for="cv-morph-mode"><span data-i18n="cv_param_morph">Operasi Morfologi</span></label>
+              <select id="cv-morph-mode" class="select-compact" style="width:100%;" onchange="onCvParamChange()">
+                <option value="closing">Closing (Sambung Huruf)</option>
+                <option value="dilate">Dilasi (Tebalkan Teks)</option>
+                <option value="opening">Opening (Hapus Bintik)</option>
+                <option value="none">Tanpa Morfologi</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:11px;">
+            <div style="flex:1;min-width:190px;">
+              <label for="cv-adaptive-c" style="font-size:0.74rem;font-weight:700;color:var(--text-muted);display:flex;justify-content:space-between;">
+                <span data-i18n="cv_param_offset">Offset Ambang (Sensitivitas Tinta)</span>
+                <span class="mono" id="cv-adaptive-c-val">10</span>
+              </label>
+              <input type="range" id="cv-adaptive-c" min="2" max="28" step="1" value="10" style="width:100%;accent-color:var(--accent);" oninput="onCvParamChange()" />
+            </div>
+            <div style="flex:1;min-width:190px;">
+              <label for="cv-blur-thresh" style="font-size:0.74rem;font-weight:700;color:var(--text-muted);display:flex;justify-content:space-between;">
+                <span data-i18n="cv_param_blur_min">Ambang Ketajaman Minimum (Lolos/Tolak)</span>
+                <span class="mono" id="cv-blur-thresh-val">45</span>
+              </label>
+              <input type="range" id="cv-blur-thresh" min="15" max="200" step="5" value="45" style="width:100%;accent-color:var(--indigo);" oninput="onCvParamChange()" />
+            </div>
+            <div style="min-width:185px;">
+              <label for="cv-budget-limit" style="font-size:0.74rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;" data-i18n="cv_param_budget">Batas Alarm Belanja (Rp)</label>
+              <input type="number" id="cv-budget-limit" class="select-compact mono" style="width:100%;" value="150000" min="0" step="10000" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="cv-metrics-grid" data-help="cv_metrics">
+          <div class="cv-metric-card" id="cv-card-quality">
+            <div class="cv-metric-lbl" data-i18n="cv_met_quality">Keputusan Kualitas</div>
+            <div class="cv-metric-val" id="cv-met-quality">-</div>
+            <div class="cv-metric-sub" id="cv-met-quality-sub">Menunggu citra uji</div>
+          </div>
+          <div class="cv-metric-card indigo">
+            <div class="cv-metric-lbl" data-i18n="cv_met_sharpness">Skor Ketajaman</div>
+            <div class="cv-metric-val mono" id="cv-met-sharpness">-</div>
+            <div class="cv-metric-sub">Laplacian Variance</div>
+          </div>
+          <div class="cv-metric-card amber">
+            <div class="cv-metric-lbl" data-i18n="cv_met_otsu">Nilai Ambang Otsu</div>
+            <div class="cv-metric-val mono" id="cv-met-otsu">-</div>
+            <div class="cv-metric-sub" id="cv-met-ink">Kepadatan Teks: -</div>
+          </div>
+          <div class="cv-metric-card violet">
+            <div class="cv-metric-lbl" data-i18n="cv_met_roi">Area Teks (ROI)</div>
+            <div class="cv-metric-val mono" id="cv-met-roi">-</div>
+            <div class="cv-metric-sub" id="cv-met-res">Resolusi: -</div>
+          </div>
+          <div class="cv-metric-card">
+            <div class="cv-metric-lbl" data-i18n="cv_met_time">Waktu Proses</div>
+            <div class="cv-metric-val mono" id="cv-met-time">-</div>
+            <div class="cv-metric-sub">Pipeline Canvas JS</div>
+          </div>
+        </div>
+
+        <!-- Visualisasi 5 Tahap Pengolahan Citra + Hasil Akhir -->
+        <div class="cv-stages-grid" data-help="cv_stages">
+          <div class="cv-stage-card">
+            <div class="cv-stage-head">
+              <div>
+                <span class="cv-stage-step">Tahap 1</span>
+                <div class="cv-stage-title" data-i18n="cv_s1_title">Citra Asli (Akuisisi)</div>
+              </div>
+            </div>
+            <div class="cv-canvas-box">
+              <canvas id="cv-canvas-1" class="hidden"></canvas>
+              <div class="cv-canvas-empty" id="cv-empty-1">Belum ada foto struk dimuat</div>
+            </div>
+            <p class="cv-stage-desc" data-i18n="cv_s1_desc">Citra RGB asli hasil tangkapan kamera atau unggahan file sebelum pra-pengolahan.</p>
+          </div>
+
+          <div class="cv-stage-card">
+            <div class="cv-stage-head">
+              <div>
+                <span class="cv-stage-step">Tahap 2</span>
+                <div class="cv-stage-title" data-i18n="cv_s2_title">Grayscale &amp; Contrast Stretching</div>
+              </div>
+            </div>
+            <div class="cv-canvas-box">
+              <canvas id="cv-canvas-2" class="hidden"></canvas>
+              <div class="cv-canvas-empty" id="cv-empty-2">Menunggu citra...</div>
+            </div>
+            <p class="cv-stage-desc" data-i18n="cv_s2_desc">Konversi intensitas keabuan (0.299R + 0.587G + 0.114B) + peregangan kontras untuk memperjelas tinta pudar.</p>
+          </div>
+
+          <div class="cv-stage-card">
+            <div class="cv-stage-head">
+              <div>
+                <span class="cv-stage-step">Tahap 3</span>
+                <div class="cv-stage-title" data-i18n="cv_s3_title">Filtering Derau (Median / Gaussian)</div>
+              </div>
+            </div>
+            <div class="cv-canvas-box">
+              <canvas id="cv-canvas-3" class="hidden"></canvas>
+              <div class="cv-canvas-empty" id="cv-empty-3">Menunggu citra...</div>
+            </div>
+            <p class="cv-stage-desc" data-i18n="cv_s3_desc">Meredam bintik derau pencahayaan redup dan lipatan kertas tanpa menghilangkan tepi angka.</p>
+          </div>
+
+          <div class="cv-stage-card">
+            <div class="cv-stage-head">
+              <div>
+                <span class="cv-stage-step">Tahap 4</span>
+                <div class="cv-stage-title" data-i18n="cv_s4_title">Binerisasi &amp; Morfologi</div>
+              </div>
+            </div>
+            <div class="cv-canvas-box">
+              <canvas id="cv-canvas-4" class="hidden"></canvas>
+              <div class="cv-canvas-empty" id="cv-empty-4">Menunggu citra...</div>
+            </div>
+            <p class="cv-stage-desc" data-i18n="cv_s4_desc">Memisahkan karakter teks dari latar kertas (Otsu/Adaptive) diikuti operasi morfologi untuk menyambung huruf tipis.</p>
+          </div>
+
+          <div class="cv-stage-card">
+            <div class="cv-stage-head">
+              <div>
+                <span class="cv-stage-step">Tahap 5</span>
+                <div class="cv-stage-title" data-i18n="cv_s5_title">Deteksi Tepi Sobel &amp; ROI Teks</div>
+              </div>
+            </div>
+            <div class="cv-canvas-box">
+              <canvas id="cv-canvas-5" class="hidden"></canvas>
+              <div class="cv-canvas-empty" id="cv-empty-5">Menunggu citra...</div>
+            </div>
+            <p class="cv-stage-desc" data-i18n="cv_s5_desc">Deteksi tepi gradien Sobel untuk memetakan kotak pembatas (ROI) area tulisan struk secara otomatis.</p>
+          </div>
+
+          <div class="cv-stage-card" style="border-top:3px solid var(--accent);">
+            <div class="cv-stage-head">
+              <div>
+                <span class="cv-stage-step" style="background:var(--indigo-soft);color:var(--indigo);">Tahap 6</span>
+                <div class="cv-stage-title" data-i18n="cv_s6_title">Keputusan &amp; Aksi Otomatis</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+              <button type="button" class="btn-primary" id="btn-cv-extract" onclick="extractReceiptFromLab()" disabled style="padding:10px 14px;font-size:0.84rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span data-i18n="cv_btn_extract">Baca Teks &amp; Klasifikasi Otomatis</span>
+              </button>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                <input type="text" id="cv-res-title" class="input-base" style="padding:8px 10px;font-size:0.82rem;" placeholder="Nama Toko / Judul" />
+                <input type="number" id="cv-res-amount" class="input-base mono" style="padding:8px 10px;font-size:0.82rem;" placeholder="Nominal (Rp)" min="0" />
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                <select id="cv-res-cat" class="input-base" style="padding:8px 10px;font-size:0.8rem;"></select>
+                <input type="date" id="cv-res-date" class="input-base" style="padding:8px 10px;font-size:0.8rem;" />
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                <select id="cv-res-type" class="input-base" style="padding:8px 10px;font-size:0.8rem;">
+                  <option value="expense">Pengeluaran</option>
+                  <option value="income">Pemasukan</option>
+                </select>
+                <input type="text" id="cv-res-notes" class="input-base" style="padding:8px 10px;font-size:0.8rem;" placeholder="Catatan hasil validasi..." />
+              </div>
+
+              <div id="cv-validation-msg" style="font-size:0.75rem;color:var(--text-muted);min-height:18px;"></div>
+
+              <button type="button" class="btn-primary" id="btn-cv-save-tx" onclick="saveCvResultToFirestore()" style="padding:9px 14px;font-size:0.83rem;margin-top:auto;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                <span data-i18n="cv_btn_save_tx">Simpan ke Dompetin (Cloud)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Log Pengujian Terukur UAS (Min. 10 Sampel) -->
+        <div class="card" data-help="cv_testlog">
+          <div class="card-head" style="flex-wrap:wrap;">
+            <div>
+              <h3 data-i18n="cv_test_title">Log Pengujian Terukur (Minimal 10 Sampel UAS)</h3>
+              <p id="cv-test-summary">0 sampel dicatat &bull; Akurasi: 0% (Target UAS: min. 10 sampel bervariasi)</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.78rem;" onclick="exportCvTestLogCSV()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="cv_btn_export_log">Ekspor Log Uji (.csv)</span>
+              </button>
+              <button type="button" class="btn-danger" style="padding:7px 12px;font-size:0.78rem;" onclick="clearCvTestLogs()" data-i18n="cv_btn_reset_log">Reset Log</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:14px;" class="tx-filter-grid">
+            <select id="cv-log-condition" class="input-base" style="padding:9px 11px;font-size:0.82rem;">
+              <option value="Normal (Terang)">Kondisi: Normal (Terang)</option>
+              <option value="Cahaya Redup">Kondisi: Cahaya Redup</option>
+              <option value="Bayangan Tidak Merata">Kondisi: Bayangan Tidak Merata</option>
+              <option value="Tinta Pudar">Kondisi: Tinta Thermal Pudar</option>
+              <option value="Kertas Kusut / Terlipat">Kondisi: Kertas Kusut / Terlipat</option>
+              <option value="Posisi Miring">Kondisi: Posisi Miring (25-35 deg)</option>
+              <option value="Fokus Buram (Blur)">Kondisi: Fokus Buram (Blur)</option>
+              <option value="Latar Ramai">Kondisi: Latar Bermotif Ramai</option>
+            </select>
+            <input type="number" id="cv-log-groundtruth" class="input-base mono" style="padding:9px 11px;font-size:0.82rem;" placeholder="Nominal Asli Struk (Rp)" min="0" />
+            <select id="cv-log-status" class="input-base" style="padding:9px 11px;font-size:0.82rem;">
+              <option value="auto">Status: Cek Otomatis</option>
+              <option value="berhasil">Status: Berhasil</option>
+              <option value="gagal">Status: Gagal</option>
+            </select>
+            <input type="text" id="cv-log-note" class="input-base" style="padding:9px 11px;font-size:0.82rem;" placeholder="Catatan analisis..." />
+            <button type="button" class="btn-primary" style="width:auto;padding:9px 14px;font-size:0.81rem;white-space:nowrap;" onclick="addCvTestLogEntry()" data-i18n="cv_btn_add_log">+ Catat Sampel</button>
+          </div>
+
+          <div class="cv-test-table-wrap">
+            <table class="cv-test-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Kondisi Uji</th>
+                  <th>Ketajaman</th>
+                  <th>Otsu T</th>
+                  <th>Waktu</th>
+                  <th>Asli vs Sistem</th>
+                  <th>Kualitas</th>
+                  <th>Hasil</th>
+                  <th>Catatan</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cv-test-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -3823,6 +4432,10 @@
       focusOutTimer: null,
       deferredInstallPrompt: null,
       isAppInstalled: false,
+      cvStream: null,
+      cvLastMetrics: null,
+      cvSyntheticExpected: null,
+      cvTestLogs: [],
       lang: safeStorage.get("dompetin_lang", "id"),
       unsubs: [],
       charts: { cashflow: null, category: null }
@@ -4343,6 +4956,12 @@
       } else if (viewName === "feed") {
         renderStarPicker("feed-star-picker", state.feedRating, "setFeedRating");
         renderFeedList();
+      } else if (viewName === "imagelab") {
+        initCvLabSelectors();
+        renderCvTestLogs();
+      }
+      if (viewName !== "imagelab") {
+        stopCvCamera();
       }
       updateAssistantFabVisibility();
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -4488,6 +5107,7 @@
         web_chat: "src_chat",
         web_chat_ai: "src_chat_ai",
         web_photo_ai: "src_photo",
+        web_imagelab: "src_imagelab",
         web_manual: "src_manual",
         telegram_photo: "src_tg_photo",
         telegram_text: "src_tg"
@@ -6089,6 +6709,36 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         view: "settings",
         desc: "Mengubah bahasa seluruh aplikasi Dompetin ke Bahasa Indonesia, Inggris, Mandarin (China), atau Arab (otomatis menyesuaikan tata letak kanan-ke-kiri / RTL dan suara Asisten).",
         example: "Pilihan bahasa tersimpan otomatis ke akun Anda."
+      },
+      menu_imagelab: {
+        title: "Menu Lab Pengolahan Citra Struk (CV)",
+        view: "imagelab",
+        desc: "Modul pengolahan citra 5 tahap (Grayscale & Contrast Stretching, Median/Gaussian Filter, Otsu/Adaptive Thresholding & Morfologi, Deteksi Tepi Sobel & ROI, Uji Blur Laplacian) lengkap dengan keputusan Lolos/Tolak, alarm anggaran, dan tabel pengujian terukur.",
+        example: "Cocok untuk demo langsung alur pengolahan citra struk dan mengekspor bukti gambar 5 tahap (.png) serta log uji (.csv)."
+      },
+      cv_acquisition: {
+        title: "Panel Akuisisi & Parameter Citra",
+        view: "imagelab",
+        desc: "Ambil foto struk dari kamera live atau unggah file, lalu atur kontras, filter derau, metode thresholding, morfologi, dan batas alarm anggaran secara langsung.",
+        example: "Gunakan tombol Struk Contoh jika ingin menguji pipeline secara instan."
+      },
+      cv_metrics: {
+        title: "Metrik & Keputusan Kualitas Citra",
+        view: "imagelab",
+        desc: "Menampilkan keputusan otomatis LOLOS atau TOLAK berdasarkan skor ketajaman (Laplacian Variance), nilai ambang Otsu, rasio area teks (ROI), dan waktu pemrosesan.",
+        example: "Foto yang terlalu buram otomatis ditandai TOLAK disertai peringatan."
+      },
+      cv_stages: {
+        title: "Visualisasi 5 Tahap Pengolahan Citra",
+        view: "imagelab",
+        desc: "Menampilkan perbandingan langsung citra asli, hasil perbaikan kontras, hasil filtering derau, binerisasi & morfologi, deteksi tepi Sobel + kotak ROI, serta panel ekstraksi dan penyimpanan.",
+        example: "Klik Unduh 5 Tahap (.png) di kanan atas untuk menyimpan gambar gabungan."
+      },
+      cv_testlog: {
+        title: "Log Pengujian Terukur (10+ Sampel)",
+        view: "imagelab",
+        desc: "Mencatat hasil pengujian setiap sampel struk dalam berbagai kondisi pencahayaan/fisik, menghitung persentase keberhasilan otomatis, dan mengekspornya ke file .csv.",
+        example: "Catat minimal 10 sampel bervariasi termasuk contoh gagal untuk analisis evaluasi."
       }
     };
 
@@ -6117,6 +6767,11 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         name: "Catatan & Saran (Kolom Feed)",
         summary: "Sampaikan saran fitur, keluhan, atau rating untuk Randi (pembuat Dompetin), atau tulis Catatan Pribadi Anda.",
         keys: ["form_feed", "menu_feed"]
+      },
+      imagelab: {
+        name: "Lab Pengolahan Citra Struk",
+        summary: "Uji alur pengolahan citra 5 tahap dari kamera/foto, cek skor ketajaman (Lolos/Tolak), ekstrak & simpan transaksi otomatis, serta ekspor log pengujian.",
+        keys: ["cv_acquisition", "cv_metrics", "cv_stages", "cv_testlog"]
       },
       settings: {
         name: "Pengaturan & Integrasi",
@@ -7090,7 +7745,52 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         src_manual: "Manual",
         src_tg_photo: "Telegram Foto",
         src_tg: "Telegram",
-        toast_lang_changed: "Bahasa diubah ke Bahasa Indonesia"
+        toast_lang_changed: "Bahasa diubah ke Bahasa Indonesia",
+        nav_imagelab: "Lab Citra",
+        btn_scan_lab: "Lab Scan Citra",
+        src_imagelab: "Lab Citra CV",
+        cv_page_title: "Lab Pengolahan Citra Struk",
+        cv_badge_pipeline: "5 Tahap CV • Otomasi & Kontrol",
+        cv_page_sub: "Akuisisi citra, perbaikan kontras, filtering derau, binerisasi & morfologi, deteksi tepi ROI, keputusan otomatis, serta log pengujian terukur.",
+        cv_btn_dl_stages: "Unduh 5 Tahap (.png)",
+        cv_acq_title: "1. Akuisisi Citra & Parameter Pengolahan",
+        cv_acq_sub: "Ambil foto langsung dari kamera, unggah file struk, atau gunakan struk uji simulasi",
+        cv_alarm_audio: "Alarm Suara",
+        cv_btn_upload: "Unggah Foto Struk",
+        cv_btn_camera: "Buka Kamera Live",
+        cv_btn_sample_ok: "Struk Contoh (Normal)",
+        cv_btn_sample_noisy: "Struk Contoh (Pudar + Derau)",
+        cv_btn_capture: "Ambil Bingkai Struk",
+        cv_btn_stop_cam: "Tutup Kamera",
+        cv_param_contrast: "Penguatan Kontras",
+        cv_param_filter: "Filter Derau",
+        cv_param_thresh: "Metode Thresholding",
+        cv_param_morph: "Operasi Morfologi",
+        cv_param_offset: "Offset Ambang (Sensitivitas Tinta)",
+        cv_param_blur_min: "Ambang Ketajaman Minimum (Lolos/Tolak)",
+        cv_param_budget: "Batas Alarm Belanja (Rp)",
+        cv_met_quality: "Keputusan Kualitas",
+        cv_met_sharpness: "Skor Ketajaman",
+        cv_met_otsu: "Nilai Ambang Otsu",
+        cv_met_roi: "Area Teks (ROI)",
+        cv_met_time: "Waktu Proses",
+        cv_s1_title: "Citra Asli (Akuisisi)",
+        cv_s1_desc: "Citra RGB asli hasil tangkapan kamera atau unggahan file sebelum pra-pengolahan.",
+        cv_s2_title: "Grayscale & Contrast Stretching",
+        cv_s2_desc: "Konversi intensitas keabuan (0.299R + 0.587G + 0.114B) + peregangan kontras untuk memperjelas tinta pudar.",
+        cv_s3_title: "Filtering Derau (Median / Gaussian)",
+        cv_s3_desc: "Meredam bintik derau pencahayaan redup dan lipatan kertas tanpa menghilangkan tepi angka.",
+        cv_s4_title: "Binerisasi & Morfologi",
+        cv_s4_desc: "Memisahkan karakter teks dari latar kertas (Otsu/Adaptive) diikuti operasi morfologi untuk menyambung huruf tipis.",
+        cv_s5_title: "Deteksi Tepi Sobel & ROI Teks",
+        cv_s5_desc: "Deteksi tepi gradien Sobel untuk memetakan kotak pembatas (ROI) area tulisan struk secara otomatis.",
+        cv_s6_title: "Keputusan & Aksi Otomatis",
+        cv_btn_extract: "Baca Teks & Klasifikasi Otomatis",
+        cv_btn_save_tx: "Simpan ke Dompetin (Cloud)",
+        cv_test_title: "Log Pengujian Terukur (Minimal 10 Sampel UAS)",
+        cv_btn_export_log: "Ekspor Log Uji (.csv)",
+        cv_btn_reset_log: "Reset Log",
+        cv_btn_add_log: "+ Catat Sampel"
       },
 
       en: {
@@ -7306,7 +8006,52 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         src_manual: "Manual",
         src_tg_photo: "Telegram Photo",
         src_tg: "Telegram",
-        toast_lang_changed: "Language switched to English"
+        toast_lang_changed: "Language switched to English",
+        nav_imagelab: "Image Lab",
+        btn_scan_lab: "CV Scan Lab",
+        src_imagelab: "Image Lab CV",
+        cv_page_title: "Receipt Image Processing Lab",
+        cv_badge_pipeline: "5-Stage CV • Automation & Control",
+        cv_page_sub: "Image acquisition, contrast enhancement, noise filtering, thresholding & morphology, Sobel edge ROI, automated decision, and measurable test logs.",
+        cv_btn_dl_stages: "Download 5 Stages (.png)",
+        cv_acq_title: "1. Image Acquisition & Processing Parameters",
+        cv_acq_sub: "Capture directly from live camera, upload a receipt image, or load a synthetic test receipt",
+        cv_alarm_audio: "Audio Alarm",
+        cv_btn_upload: "Upload Receipt Photo",
+        cv_btn_camera: "Open Live Camera",
+        cv_btn_sample_ok: "Sample Receipt (Clean)",
+        cv_btn_sample_noisy: "Sample Receipt (Faded + Noisy)",
+        cv_btn_capture: "Capture Receipt Frame",
+        cv_btn_stop_cam: "Close Camera",
+        cv_param_contrast: "Contrast Boost",
+        cv_param_filter: "Noise Filter",
+        cv_param_thresh: "Thresholding Method",
+        cv_param_morph: "Morphology Op",
+        cv_param_offset: "Threshold Offset (Ink Sensitivity)",
+        cv_param_blur_min: "Minimum Sharpness Threshold (Pass/Reject)",
+        cv_param_budget: "Spending Alarm Limit (Rp)",
+        cv_met_quality: "Quality Decision",
+        cv_met_sharpness: "Sharpness Score",
+        cv_met_otsu: "Otsu Threshold",
+        cv_met_roi: "Text Region (ROI)",
+        cv_met_time: "Process Time",
+        cv_s1_title: "Original Image (Acquisition)",
+        cv_s1_desc: "Raw RGB image captured from live camera or uploaded file before preprocessing.",
+        cv_s2_title: "Grayscale & Contrast Stretching",
+        cv_s2_desc: "Luminance grayscale (0.299R + 0.587G + 0.114B) + contrast stretching to boost faded thermal ink.",
+        cv_s3_title: "Noise Filtering (Median / Gaussian)",
+        cv_s3_desc: "Suppresses low-light speckle noise and paper creases while preserving digit edges.",
+        cv_s4_title: "Binarization & Morphology",
+        cv_s4_desc: "Separates text ink from background (Otsu/Adaptive) followed by morphology to reconnect thin strokes.",
+        cv_s5_title: "Sobel Edge & Text ROI Detection",
+        cv_s5_desc: "Sobel gradient edge detection automatically maps the receipt text bounding box (ROI).",
+        cv_s6_title: "Automated Decision & Action",
+        cv_btn_extract: "Read Text & Auto-Classify",
+        cv_btn_save_tx: "Save to Dompetin (Cloud)",
+        cv_test_title: "Measurable Evaluation Log (Min. 10 Samples)",
+        cv_btn_export_log: "Export Test Log (.csv)",
+        cv_btn_reset_log: "Reset Log",
+        cv_btn_add_log: "+ Record Sample"
       },
 
       zh: {
@@ -7522,7 +8267,52 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         src_manual: "手动输入",
         src_tg_photo: "Telegram 识图",
         src_tg: "Telegram",
-        toast_lang_changed: "已切换为简体中文"
+        toast_lang_changed: "已切换为简体中文",
+        nav_imagelab: "图像实验室",
+        btn_scan_lab: "CV 扫小票",
+        src_imagelab: "图像处理 CV",
+        cv_page_title: "小票图像处理实验室",
+        cv_badge_pipeline: "5 阶段 CV • 自动化与控制",
+        cv_page_sub: "图像采集、对比度增强、去噪滤波、二值化与形态学、Sobel 边缘与 ROI 检测、自动决策及量化测试日志。",
+        cv_btn_dl_stages: "下载 5 阶段图 (.png)",
+        cv_acq_title: "1. 图像采集与处理参数",
+        cv_acq_sub: "实时摄像头拍照、上传小票图片，或加载模拟测试小票",
+        cv_alarm_audio: "声音警报",
+        cv_btn_upload: "上传小票照片",
+        cv_btn_camera: "打开实时相机",
+        cv_btn_sample_ok: "示例小票（清晰）",
+        cv_btn_sample_noisy: "示例小票（褪色+噪点）",
+        cv_btn_capture: "截取当前画面",
+        cv_btn_stop_cam: "关闭相机",
+        cv_param_contrast: "对比度增强",
+        cv_param_filter: "去噪滤波器",
+        cv_param_thresh: "阈值分割方法",
+        cv_param_morph: "形态学操作",
+        cv_param_offset: "阈值偏移（字迹灵敏度）",
+        cv_param_blur_min: "最低清晰度阈值（通过/拒绝）",
+        cv_param_budget: "消费警报上限 (Rp)",
+        cv_met_quality: "质量判定",
+        cv_met_sharpness: "清晰度评分",
+        cv_met_otsu: "Otsu 自动阈值",
+        cv_met_roi: "文本区域 (ROI)",
+        cv_met_time: "处理耗时",
+        cv_s1_title: "原始图像（采集）",
+        cv_s1_desc: "预处理前来自相机拍摄或本地上传的原始 RGB 图像。",
+        cv_s2_title: "灰度化与对比度拉伸",
+        cv_s2_desc: "亮度灰度转换 (0.299R + 0.587G + 0.114B) 与对比度拉伸，增强褪色热敏字迹。",
+        cv_s3_title: "去噪滤波（中值 / 高斯）",
+        cv_s3_desc: "抑制暗光噪点与纸张褶皱，同时保留数字边缘清晰度。",
+        cv_s4_title: "二值化与形态学",
+        cv_s4_desc: "通过 Otsu/自适应阈值分离文字与背景，并用形态学连接断裂笔画。",
+        cv_s5_title: "Sobel 边缘与文本 ROI 检测",
+        cv_s5_desc: "利用 Sobel 梯度检测边缘，自动定位小票文字区域边界框 (ROI)。",
+        cv_s6_title: "自动决策与执行动作",
+        cv_btn_extract: "自动识别文字并分类",
+        cv_btn_save_tx: "保存到 Dompetin 云端",
+        cv_test_title: "量化测试日志（至少 10 个样本）",
+        cv_btn_export_log: "导出测试表 (.csv)",
+        cv_btn_reset_log: "清空日志",
+        cv_btn_add_log: "+ 记录样本"
       },
 
       ar: {
@@ -7738,7 +8528,52 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
         src_manual: "يدوي",
         src_tg_photo: "صورة تيليجرام",
         src_tg: "تيليجرام",
-        toast_lang_changed: "تم تغيير اللغة إلى العربية"
+        toast_lang_changed: "تم تغيير اللغة إلى العربية",
+        nav_imagelab: "مختبر الصور",
+        btn_scan_lab: "مختبر مسح الفاتورة",
+        src_imagelab: "مختبر الصور CV",
+        cv_page_title: "مختبر معالجة صور الفواتير",
+        cv_badge_pipeline: "5 مراحل CV • الأتمتة والتحكم",
+        cv_page_sub: "التقاط الصورة، تحسين التباين، تصفية الضوضاء، العتبة والمورفولوجيا، كشف الحواف و ROI، القرار التلقائي، وسجل الاختبارات.",
+        cv_btn_dl_stages: "تنزيل المراحل الخمس (.png)",
+        cv_acq_title: "1. التقاط الصورة ومعاملات المعالجة",
+        cv_acq_sub: "التقط من الكاميرا المباشرة أو ارفع صورة فاتورة أو جرّب فاتورة اختبار محاكاة",
+        cv_alarm_audio: "تنبيه صوتي",
+        cv_btn_upload: "رفع صورة فاتورة",
+        cv_btn_camera: "فتح الكاميرا المباشرة",
+        cv_btn_sample_ok: "فاتورة اختبار (واضحة)",
+        cv_btn_sample_noisy: "فاتورة اختبار (باهتة + ضوضاء)",
+        cv_btn_capture: "التقاط الإطار",
+        cv_btn_stop_cam: "إغلاق الكاميرا",
+        cv_param_contrast: "تعزيز التباين",
+        cv_param_filter: "فلتر الضوضاء",
+        cv_param_thresh: "طريقة العتبة",
+        cv_param_morph: "العملية المورفولوجية",
+        cv_param_offset: "إزاحة العتبة (حساسية الحبر)",
+        cv_param_blur_min: "الحد الأدنى للحدة (قبول/رفض)",
+        cv_param_budget: "حد تنبيه الإنفاق (Rp)",
+        cv_met_quality: "قرار الجودة",
+        cv_met_sharpness: "درجة الحدة",
+        cv_met_otsu: "عتبة Otsu",
+        cv_met_roi: "منطقة النص (ROI)",
+        cv_met_time: "زمن المعالجة",
+        cv_s1_title: "الصورة الأصلية (الالتقاط)",
+        cv_s1_desc: "صورة RGB الأصلية من الكاميرا أو الملف قبل المعالجة المسبقة.",
+        cv_s2_title: "التدرج الرمادي وتمديد التباين",
+        cv_s2_desc: "تحويل للرمادي (0.299R + 0.587G + 0.114B) وتمديد التباين لإظهار الحبر الباهت.",
+        cv_s3_title: "تصفية الضوضاء (Median / Gaussian)",
+        cv_s3_desc: "تقليل الضوضاء النقطية وتجاعيد الورق مع الحفاظ على حواف الأرقام.",
+        cv_s4_title: "التحويل الثنائي والمورفولوجيا",
+        cv_s4_desc: "فصل النص عن الخلفية (Otsu/Adaptive) مع المورفولوجيا لوصل الخطوط الدقيقة.",
+        cv_s5_title: "حواف Sobel وتحديد منطقة النص ROI",
+        cv_s5_desc: "كشف الحواف بتدرج Sobel لتحديد مربع منطقة النص في الفاتورة تلقائياً.",
+        cv_s6_title: "القرار التلقائي والإجراء",
+        cv_btn_extract: "قراءة النص والتصنيف التلقائي",
+        cv_btn_save_tx: "حفظ في Dompetin (السحابة)",
+        cv_test_title: "سجل الاختبارات القياسية (10 عينات على الأقل)",
+        cv_btn_export_log: "تصدير السجل (.csv)",
+        cv_btn_reset_log: "مسح السجل",
+        cv_btn_add_log: "+ تسجيل عينة"
       }
     };
 
@@ -7774,6 +8609,12 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       if (txCat) {
         const curCat = txCat.value || CATEGORIES[0];
         txCat.innerHTML = CATEGORIES.map(c => `<option value="${c}" ${c === curCat ? "selected" : ""}>${esc(tCategory(c))}</option>`).join("");
+      }
+
+      const cvCat = document.getElementById("cv-res-cat");
+      if (cvCat) {
+        const curCvCat = cvCat.value || CATEGORIES[0];
+        cvCat.innerHTML = CATEGORIES.map(c => `<option value="${c}" ${c === curCvCat ? "selected" : ""}>${esc(tCategory(c))}</option>`).join("");
       }
 
       const fCat = document.getElementById("tx-filter-cat");
@@ -7892,8 +8733,993 @@ Jika tanggal tidak terlihat jelas gunakan ${today}.`;
       });
     }
 
+    /* ==================== LAB PENGOLAHAN CITRA (HTML5 CANVAS CV ENGINE) ==================== */
+    const cvInternal = {
+      sourceCanvas: document.createElement("canvas"),
+      hasImage: false,
+      reprocessTimer: null
+    };
+
+    function initCvLabSelectors() {
+      const catEl = document.getElementById("cv-res-cat");
+      if (catEl && !catEl.options.length) {
+        catEl.innerHTML = CATEGORIES.map(c => `<option value="${c}">${esc(tCategory(c))}</option>`).join("");
+      }
+      const dateEl = document.getElementById("cv-res-date");
+      if (dateEl && !dateEl.value) {
+        dateEl.value = todayISO();
+      }
+      loadCvTestLogsFromStorage();
+    }
+
+    function playCvAlarmTone(kind = "warn") {
+      const chk = document.getElementById("cv-alarm-sound");
+      if (chk && !chk.checked) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = kind === "danger" ? [880, 620, 880] : (kind === "ok" ? [587, 880] : [740, 740]);
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = kind === "ok" ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.12);
+        });
+      } catch {}
+    }
+
+    function showCvAlarmBanner(type, message) {
+      const el = document.getElementById("cv-alarm-banner");
+      if (!el) return;
+      el.className = `cv-alarm-banner ${type}`;
+      el.innerHTML = `<span>${message}</span><button type="button" class="mini-action" onclick="document.getElementById('cv-alarm-banner').classList.add('hidden')" aria-label="Tutup">&times;</button>`;
+      el.classList.remove("hidden");
+    }
+
+    function onCvParamChange() {
+      const cVal = Number(document.getElementById("cv-contrast").value || 1.35);
+      const cLbl = document.getElementById("cv-contrast-val");
+      if (cLbl) cLbl.textContent = `${cVal.toFixed(2)}x`;
+
+      const offLbl = document.getElementById("cv-adaptive-c-val");
+      if (offLbl) offLbl.textContent = document.getElementById("cv-adaptive-c").value;
+
+      const blurLbl = document.getElementById("cv-blur-thresh-val");
+      if (blurLbl) blurLbl.textContent = document.getElementById("cv-blur-thresh").value;
+
+      if (!cvInternal.hasImage) return;
+      if (cvInternal.reprocessTimer) clearTimeout(cvInternal.reprocessTimer);
+      cvInternal.reprocessTimer = setTimeout(() => runCvImagePipeline(), 60);
+    }
+
+    function loadSourceImageToLab(imgSource, syntheticMeta = null) {
+      const maxDim = 640;
+      const rawW = imgSource.naturalWidth || imgSource.videoWidth || imgSource.width || 640;
+      const rawH = imgSource.naturalHeight || imgSource.videoHeight || imgSource.height || 480;
+      const scale = Math.min(1, maxDim / Math.max(rawW, rawH));
+      const w = Math.max(80, Math.round(rawW * scale));
+      const h = Math.max(80, Math.round(rawH * scale));
+
+      cvInternal.sourceCanvas.width = w;
+      cvInternal.sourceCanvas.height = h;
+      const sctx = cvInternal.sourceCanvas.getContext("2d", { willReadFrequently: true });
+      sctx.drawImage(imgSource, 0, 0, w, h);
+      cvInternal.hasImage = true;
+      state.cvSyntheticExpected = syntheticMeta;
+
+      document.getElementById("btn-cv-extract").disabled = false;
+      document.getElementById("btn-cv-download-png").disabled = false;
+      runCvImagePipeline();
+    }
+
+    function handleCvFileUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => loadSourceImageToLab(img, null);
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleCvCamera() {
+      if (state.cvStream) {
+        stopCvCamera();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("Browser tidak mendukung akses kamera live. Gunakan tombol Unggah Foto Struk.");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        state.cvStream = stream;
+        const vid = document.getElementById("cv-video");
+        vid.srcObject = stream;
+        document.getElementById("cv-camera-wrap").classList.remove("hidden");
+        showToast("Kamera aktif — arahkan ke struk lalu tekan Ambil Bingkai");
+      } catch (err) {
+        showToast("Gagal membuka kamera: " + (err && err.message ? err.message : "Izin ditolak"));
+      }
+    }
+
+    function stopCvCamera() {
+      if (state.cvStream) {
+        state.cvStream.getTracks().forEach(tr => { try { tr.stop(); } catch {} });
+        state.cvStream = null;
+      }
+      const vid = document.getElementById("cv-video");
+      if (vid) vid.srcObject = null;
+      document.getElementById("cv-camera-wrap")?.classList.add("hidden");
+    }
+
+    function captureCvCameraFrame() {
+      const vid = document.getElementById("cv-video");
+      if (!vid || !vid.videoWidth) return;
+      loadSourceImageToLab(vid, null);
+      stopCvCamera();
+      showToast("Bingkai struk berhasil diambil dan diproses!");
+    }
+
+    function loadSyntheticReceipt(withNoise = false) {
+      const c = document.createElement("canvas");
+      c.width = 480;
+      c.height = 600;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = withNoise ? "#9ea7a3" : "#cbd5e1";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.fillStyle = withNoise ? "#dfe4df" : "#f8fafc";
+      ctx.fillRect(58, 36, 364, 528);
+
+      if (withNoise) {
+        const grad = ctx.createLinearGradient(58, 36, 422, 564);
+        grad.addColorStop(0, "rgba(15, 23, 42, 0.34)");
+        grad.addColorStop(0.55, "rgba(15, 23, 42, 0.04)");
+        grad.addColorStop(1, "rgba(15, 23, 42, 0.28)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(58, 36, 364, 528);
+      }
+
+      const inkColor = withNoise ? "#525860" : "#111827";
+      ctx.fillStyle = inkColor;
+      ctx.textAlign = "center";
+      ctx.font = "bold 22px monospace";
+      ctx.fillText(withNoise ? "WARUNG KOPI NUSANTARA" : "INDOMARET TEKNO JAYA", 240, 88);
+      ctx.font = "14px monospace";
+      ctx.fillText("JL. MERDEKA NO. 45 JAKARTA", 240, 112);
+      ctx.fillText("--------------------------------", 240, 136);
+
+      const today = todayISO();
+      ctx.textAlign = "left";
+      ctx.font = "14px monospace";
+      ctx.fillText(`TGL : ${today}  14:25`, 84, 164);
+      ctx.fillText("KASIR: SINTA  NO: #04821", 84, 186);
+      ctx.fillText("--------------------------------", 84, 210);
+
+      const items = withNoise
+        ? [
+            ["KOPI SUSU GULA AREN", "24.000"],
+            ["ROTI BAKAR COKLAT", "18.000"],
+            ["AIR MINERAL 600ML", "6.000"]
+          ]
+        : [
+            ["NASI AYAM GEPREK", "28.000"],
+            ["ES TEH MANIS", "7.000"],
+            ["SNACK KERUPUK", "10.000"]
+          ];
+
+      let y = 242;
+      items.forEach(([name, price]) => {
+        ctx.textAlign = "left";
+        ctx.fillText(name, 84, y);
+        ctx.textAlign = "right";
+        ctx.fillText(price, 396, y);
+        y += 30;
+      });
+
+      ctx.textAlign = "left";
+      ctx.fillText("--------------------------------", 84, y + 10);
+      ctx.font = "bold 19px monospace";
+      ctx.fillText("TOTAL BAYAR", 84, y + 44);
+      ctx.textAlign = "right";
+      ctx.fillText(withNoise ? "Rp 48.000" : "Rp 45.000", 396, y + 44);
+
+      ctx.textAlign = "center";
+      ctx.font = "13px monospace";
+      ctx.fillText("TUNAI       : Rp 50.000", 240, y + 84);
+      ctx.fillText(withNoise ? "KEMBALI     : Rp  2.000" : "KEMBALI     : Rp  5.000", 240, y + 106);
+      ctx.fillText("*** TERIMA KASIH ***", 240, y + 150);
+
+      if (withNoise) {
+        const imgData = ctx.getImageData(0, 0, c.width, c.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const rnd = Math.random();
+          if (rnd < 0.025) {
+            d[i] = d[i + 1] = d[i + 2] = 25;
+          } else if (rnd > 0.975) {
+            d[i] = d[i + 1] = d[i + 2] = 245;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      const expected = withNoise
+        ? {
+            type: "expense",
+            title: "Warung Kopi Nusantara",
+            amount: 48000,
+            category: "Makanan & Minuman",
+            date: today,
+            notes: "Kopi Susu 24rb, Roti Bakar 18rb, Air Mineral 6rb (Simulasi Pudar+Derau)",
+            condition: "Tinta Pudar"
+          }
+        : {
+            type: "expense",
+            title: "Indomaret Tekno Jaya",
+            amount: 45000,
+            category: "Makanan & Minuman",
+            date: today,
+            notes: "Nasi Ayam Geprek 28rb, Es Teh 7rb, Snack 10rb (Simulasi Normal)",
+            condition: "Normal (Terang)"
+          };
+
+      document.getElementById("cv-log-condition").value = expected.condition;
+      document.getElementById("cv-log-groundtruth").value = expected.amount;
+      loadSourceImageToLab(c, expected);
+      showToast(withNoise ? "Struk uji pudar & berderau dimuat!" : "Struk uji normal dimuat!");
+    }
+
+    function showCvCanvas(stageNum, width, height) {
+      const canvas = document.getElementById(`cv-canvas-${stageNum}`);
+      const empty = document.getElementById(`cv-empty-${stageNum}`);
+      if (!canvas) return null;
+      canvas.width = width;
+      canvas.height = height;
+      canvas.classList.remove("hidden");
+      if (empty) empty.classList.add("hidden");
+      return canvas.getContext("2d", { willReadFrequently: true });
+    }
+
+    function writeGrayToCanvas(stageNum, grayArr, w, h) {
+      const ctx = showCvCanvas(stageNum, w, h);
+      if (!ctx) return;
+      const out = ctx.createImageData(w, h);
+      const d = out.data;
+      for (let i = 0, p = 0; i < grayArr.length; i++, p += 4) {
+        const v = grayArr[i];
+        d[p] = v;
+        d[p + 1] = v;
+        d[p + 2] = v;
+        d[p + 3] = 255;
+      }
+      ctx.putImageData(out, 0, 0);
+    }
+
+    function computeOtsuThreshold(grayArr) {
+      const hist = new Uint32Array(256);
+      const total = grayArr.length;
+      for (let i = 0; i < total; i++) hist[grayArr[i]]++;
+
+      let sum = 0;
+      for (let tVal = 0; tVal < 256; tVal++) sum += tVal * hist[tVal];
+
+      let sumB = 0;
+      let wB = 0;
+      let maxVar = -1;
+      let threshold = 128;
+
+      for (let tVal = 0; tVal < 256; tVal++) {
+        wB += hist[tVal];
+        if (wB === 0) continue;
+        const wF = total - wB;
+        if (wF === 0) break;
+        sumB += tVal * hist[tVal];
+        const mB = sumB / wB;
+        const mF = (sum - sumB) / wF;
+        const betweenVar = wB * wF * (mB - mF) * (mB - mF);
+        if (betweenVar > maxVar) {
+          maxVar = betweenVar;
+          threshold = tVal;
+        }
+      }
+      return threshold;
+    }
+
+    function applyAdaptiveThreshold(grayArr, w, h, radius, offsetC) {
+      const integral = new Float64Array((w + 1) * (h + 1));
+      const stride = w + 1;
+      for (let y = 1; y <= h; y++) {
+        let rowSum = 0;
+        const gRow = (y - 1) * w;
+        const iRow = y * stride;
+        const prevRow = (y - 1) * stride;
+        for (let x = 1; x <= w; x++) {
+          rowSum += grayArr[gRow + x - 1];
+          integral[iRow + x] = integral[prevRow + x] + rowSum;
+        }
+      }
+
+      const bin = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) {
+        const y1 = Math.max(0, y - radius);
+        const y2 = Math.min(h - 1, y + radius);
+        const r1 = y1 * stride;
+        const r2 = (y2 + 1) * stride;
+        const rowOff = y * w;
+        for (let x = 0; x < w; x++) {
+          const x1 = Math.max(0, x - radius);
+          const x2 = Math.min(w - 1, x + radius);
+          const area = (x2 - x1 + 1) * (y2 - y1 + 1);
+          const sum = integral[r2 + x2 + 1] - integral[r1 + x2 + 1] - integral[r2 + x1] + integral[r1 + x1];
+          const localMean = sum / area;
+          bin[rowOff + x] = grayArr[rowOff + x] < (localMean - offsetC) ? 0 : 255;
+        }
+      }
+      return bin;
+    }
+
+    function applyMedian3x3(src, w, h) {
+      const dst = new Uint8Array(src.length);
+      const win = new Uint8Array(9);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+            dst[y * w + x] = src[y * w + x];
+            continue;
+          }
+          let k = 0;
+          for (let dy = -1; dy <= 1; dy++) {
+            const row = (y + dy) * w;
+            for (let dx = -1; dx <= 1; dx++) {
+              win[k++] = src[row + x + dx];
+            }
+          }
+          win.sort();
+          dst[y * w + x] = win[4];
+        }
+      }
+      return dst;
+    }
+
+    function applyGaussian3x3(src, w, h) {
+      const dst = new Uint8Array(src.length);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+            dst[y * w + x] = src[y * w + x];
+            continue;
+          }
+          const r0 = (y - 1) * w;
+          const r1 = y * w;
+          const r2 = (y + 1) * w;
+          const sum =
+            src[r0 + x - 1] + 2 * src[r0 + x] + src[r0 + x + 1] +
+            2 * src[r1 + x - 1] + 4 * src[r1 + x] + 2 * src[r1 + x + 1] +
+            src[r2 + x - 1] + 2 * src[r2 + x] + src[r2 + x + 1];
+          dst[r1 + x] = sum >> 4;
+        }
+      }
+      return dst;
+    }
+
+    function morphInkDilate(bin, w, h) {
+      const out = new Uint8Array(bin.length);
+      out.fill(255);
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          let hasInk = false;
+          for (let dy = -1; dy <= 1 && !hasInk; dy++) {
+            const row = (y + dy) * w;
+            if (bin[row + x - 1] === 0 || bin[row + x] === 0 || bin[row + x + 1] === 0) hasInk = true;
+          }
+          out[y * w + x] = hasInk ? 0 : 255;
+        }
+      }
+      return out;
+    }
+
+    function morphInkErode(bin, w, h) {
+      const out = new Uint8Array(bin.length);
+      out.fill(255);
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          let allInk = true;
+          for (let dy = -1; dy <= 1 && allInk; dy++) {
+            const row = (y + dy) * w;
+            if (bin[row + x - 1] !== 0 || bin[row + x] !== 0 || bin[row + x + 1] !== 0) allInk = false;
+          }
+          out[y * w + x] = allInk ? 0 : 255;
+        }
+      }
+      return out;
+    }
+
+    function computeLaplacianVariance(grayArr, w, h) {
+      let sum = 0;
+      let sumSq = 0;
+      let count = 0;
+      for (let y = 1; y < h - 1; y++) {
+        const r0 = (y - 1) * w;
+        const r1 = y * w;
+        const r2 = (y + 1) * w;
+        for (let x = 1; x < w - 1; x++) {
+          const lap = grayArr[r0 + x] + grayArr[r2 + x] + grayArr[r1 + x - 1] + grayArr[r1 + x + 1] - 4 * grayArr[r1 + x];
+          sum += lap;
+          sumSq += lap * lap;
+          count++;
+        }
+      }
+      if (!count) return 0;
+      const mean = sum / count;
+      return Math.max(0, (sumSq / count) - mean * mean);
+    }
+
+    function runCvImagePipeline() {
+      if (!cvInternal.hasImage) return;
+      const t0 = performance.now();
+
+      const w = cvInternal.sourceCanvas.width;
+      const h = cvInternal.sourceCanvas.height;
+      const sctx = cvInternal.sourceCanvas.getContext("2d", { willReadFrequently: true });
+      const rawImg = sctx.getImageData(0, 0, w, h);
+      const rawData = rawImg.data;
+
+      // Stage 1: Original Image
+      const ctx1 = showCvCanvas(1, w, h);
+      if (ctx1) ctx1.putImageData(rawImg, 0, 0);
+
+      // Stage 2: Grayscale + Percentile Contrast Stretching
+      const n = w * h;
+      const gray = new Uint8Array(n);
+      const hist = new Uint32Array(256);
+      for (let i = 0, p = 0; i < n; i++, p += 4) {
+        const lum = Math.round(0.299 * rawData[p] + 0.587 * rawData[p + 1] + 0.114 * rawData[p + 2]);
+        gray[i] = lum;
+        hist[lum]++;
+      }
+
+      let pLow = 0, pHigh = 255, acc = 0;
+      const lowCut = n * 0.02;
+      const highCut = n * 0.98;
+      for (let v = 0; v < 256; v++) {
+        acc += hist[v];
+        if (acc >= lowCut) { pLow = v; break; }
+      }
+      acc = 0;
+      for (let v = 0; v < 256; v++) {
+        acc += hist[v];
+        if (acc >= highCut) { pHigh = v; break; }
+      }
+      const span = Math.max(10, pHigh - pLow);
+      const contrastBoost = Number(document.getElementById("cv-contrast").value || 1.35);
+
+      const stretched = new Uint8Array(n);
+      for (let i = 0; i < n; i++) {
+        const norm = ((gray[i] - pLow) / span) * 255;
+        const boosted = (norm - 128) * contrastBoost + 128;
+        stretched[i] = Math.max(0, Math.min(255, Math.round(boosted)));
+      }
+      writeGrayToCanvas(2, stretched, w, h);
+
+      // Stage 3: Noise Filtering (Median / Gaussian / None)
+      const filterMode = document.getElementById("cv-filter-mode").value;
+      let filtered;
+      if (filterMode === "median") filtered = applyMedian3x3(stretched, w, h);
+      else if (filterMode === "gaussian") filtered = applyGaussian3x3(stretched, w, h);
+      else filtered = new Uint8Array(stretched);
+      writeGrayToCanvas(3, filtered, w, h);
+
+      // Sharpness (Laplacian Variance)
+      const sharpness = computeLaplacianVariance(filtered, w, h);
+      const blurMin = Number(document.getElementById("cv-blur-thresh").value || 45);
+
+      // Stage 4: Binarization (Otsu / Adaptive) + Morphology
+      const otsuT = computeOtsuThreshold(filtered);
+      const threshMode = document.getElementById("cv-thresh-mode").value;
+      const offsetC = Number(document.getElementById("cv-adaptive-c").value || 10);
+
+      let binary;
+      if (threshMode === "adaptive") {
+        binary = applyAdaptiveThreshold(filtered, w, h, 9, offsetC);
+      } else {
+        binary = new Uint8Array(n);
+        const adjT = Math.max(10, Math.min(245, otsuT - (offsetC - 10)));
+        for (let i = 0; i < n; i++) binary[i] = filtered[i] < adjT ? 0 : 255;
+      }
+
+      const morphMode = document.getElementById("cv-morph-mode").value;
+      let morphed = binary;
+      if (morphMode === "closing") {
+        morphed = morphInkErode(morphInkDilate(binary, w, h), w, h);
+      } else if (morphMode === "dilate") {
+        morphed = morphInkDilate(binary, w, h);
+      } else if (morphMode === "opening") {
+        morphed = morphInkDilate(morphInkErode(binary, w, h), w, h);
+      }
+      writeGrayToCanvas(4, morphed, w, h);
+
+      // Ink density & Sobel Edge Detection + ROI Bounding Box (Stage 5)
+      let inkPixels = 0;
+      const rowInk = new Uint32Array(h);
+      const colInk = new Uint32Array(w);
+      for (let y = 0; y < h; y++) {
+        const off = y * w;
+        for (let x = 0; x < w; x++) {
+          if (morphed[off + x] === 0) {
+            inkPixels++;
+            rowInk[y]++;
+            colInk[x]++;
+          }
+        }
+      }
+      const inkRatio = (inkPixels / n) * 100;
+
+      const ctx5 = showCvCanvas(5, w, h);
+      const edgeImg = ctx5.createImageData(w, h);
+      const ed = edgeImg.data;
+      for (let y = 1; y < h - 1; y++) {
+        const r0 = (y - 1) * w;
+        const r1 = y * w;
+        const r2 = (y + 1) * w;
+        for (let x = 1; x < w - 1; x++) {
+          const gx =
+            -filtered[r0 + x - 1] + filtered[r0 + x + 1]
+            - 2 * filtered[r1 + x - 1] + 2 * filtered[r1 + x + 1]
+            - filtered[r2 + x - 1] + filtered[r2 + x + 1];
+          const gy =
+            -filtered[r0 + x - 1] - 2 * filtered[r0 + x] - filtered[r0 + x + 1]
+            + filtered[r2 + x - 1] + 2 * filtered[r2 + x] + filtered[r2 + x + 1];
+          const mag = Math.min(255, Math.round(Math.hypot(gx, gy) * 0.5));
+          const p = (r1 + x) * 4;
+          ed[p] = Math.round(mag * 0.15);
+          ed[p + 1] = mag;
+          ed[p + 2] = Math.round(mag * 0.72);
+          ed[p + 3] = 255;
+        }
+      }
+      ctx5.putImageData(edgeImg, 0, 0);
+
+      const rowMin = Math.max(3, Math.round(w * 0.015));
+      const colMin = Math.max(3, Math.round(h * 0.015));
+      let minY = h, maxY = 0, minX = w, maxX = 0;
+      for (let y = 4; y < h - 4; y++) {
+        if (rowInk[y] >= rowMin) {
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+      for (let x = 4; x < w - 4; x++) {
+        if (colInk[x] >= colMin) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+        }
+      }
+
+      let roiCoverage = 0;
+      if (maxX > minX && maxY > minY) {
+        const rw = maxX - minX;
+        const rh = maxY - minY;
+        roiCoverage = ((rw * rh) / n) * 100;
+
+        ctx5.strokeStyle = "#10b981";
+        ctx5.lineWidth = Math.max(2, Math.round(w / 220));
+        ctx5.strokeRect(minX, minY, rw, rh);
+
+        ctx5.fillStyle = "rgba(16, 185, 129, 0.88)";
+        const lblW = Math.min(rw, 155);
+        ctx5.fillRect(minX, Math.max(0, minY - 20), lblW, 20);
+        ctx5.fillStyle = "#ffffff";
+        ctx5.font = "bold 11px monospace";
+        ctx5.fillText(`ROI TEXT ${rw}x${rh}`, minX + 6, Math.max(14, minY - 6));
+      }
+
+      const elapsedMs = Math.round(performance.now() - t0);
+
+      const isSharpOk = sharpness >= blurMin;
+      const isInkOk = inkRatio >= 0.8 && inkRatio <= 68;
+      const qualityPass = isSharpOk && isInkOk;
+      let qualityReason = "Citra tajam & area teks terdeteksi";
+      if (!isSharpOk) qualityReason = `Terlalu buram (< ${blurMin})`;
+      else if (!isInkOk) qualityReason = "Area teks terlalu kosong / gelap";
+
+      state.cvLastMetrics = {
+        width: w,
+        height: h,
+        sharpness: Math.round(sharpness),
+        otsuT,
+        inkRatio: Number(inkRatio.toFixed(1)),
+        roiCoverage: Number(roiCoverage.toFixed(1)),
+        elapsedMs,
+        qualityPass,
+        qualityReason
+      };
+
+      const qCard = document.getElementById("cv-card-quality");
+      qCard.classList.remove("pass", "fail");
+      qCard.classList.add(qualityPass ? "pass" : "fail");
+      document.getElementById("cv-met-quality").textContent = qualityPass ? "LOLOS" : "TOLAK";
+      document.getElementById("cv-met-quality-sub").textContent = qualityReason;
+      document.getElementById("cv-met-sharpness").textContent = `${Math.round(sharpness)}`;
+      document.getElementById("cv-met-otsu").textContent = `T = ${otsuT}`;
+      document.getElementById("cv-met-ink").textContent = `Kepadatan Teks: ${inkRatio.toFixed(1)}%`;
+      document.getElementById("cv-met-roi").textContent = `${roiCoverage.toFixed(0)}% area`;
+      document.getElementById("cv-met-res").textContent = `Resolusi: ${w}x${h} px`;
+      document.getElementById("cv-met-time").textContent = `${elapsedMs} ms`;
+
+      if (!qualityPass) {
+        showCvAlarmBanner("danger", `KEPUTUSAN OTOMATIS: CITRA DITOLAK (${qualityReason}). Ambil ulang foto struk dengan fokus lebih jelas.`);
+        playCvAlarmTone("danger");
+      } else {
+        showCvAlarmBanner("ok", `KEPUTUSAN OTOMATIS: CITRA LOLOS UJI KUALITAS (Skor Ketajaman ${Math.round(sharpness)}, Otsu T=${otsuT}, ${elapsedMs} ms). Siap diekstraksi.`);
+      }
+    }
+
+    function validateCvExtractedData(title, amount, dateStr) {
+      const errors = [];
+      if (!title || title.trim().length < 2) errors.push("Judul/nama toko kosong");
+      if (!amount || amount <= 0 || !Number.isFinite(amount)) errors.push("Nominal tidak valid (<= 0)");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || "")) {
+        errors.push("Format tanggal tidak sah");
+      } else {
+        const [yy, mm, dd] = dateStr.split("-").map(Number);
+        const dt = new Date(yy, mm - 1, dd);
+        if (dt.getFullYear() !== yy || dt.getMonth() + 1 !== mm || dt.getDate() !== dd) {
+          errors.push("Tanggal tidak valid di kalender");
+        }
+      }
+      return errors;
+    }
+
+    function checkCvBudgetAlarm(type, amount) {
+      const limit = Number(document.getElementById("cv-budget-limit").value || 0);
+      if (type === "expense" && limit > 0 && amount > limit) {
+        showCvAlarmBanner("warn", `PERINGATAN ANGGARAN: Pengeluaran ${formatRp(amount)} melebihi batas kontrol ${formatRp(limit)}!`);
+        playCvAlarmTone("warn");
+        return true;
+      }
+      return false;
+    }
+
+    async function extractReceiptFromLab() {
+      if (!cvInternal.hasImage) return;
+      const btn = document.getElementById("btn-cv-extract");
+      const valBox = document.getElementById("cv-validation-msg");
+      btn.disabled = true;
+
+      try {
+        const geminiKey = safeStorage.get("dompetin_gemini_key", "").trim();
+        let res = null;
+
+        if (geminiKey) {
+          valBox.textContent = "Membaca citra hasil pra-pengolahan (Tahap 3) dengan Assisten AI...";
+          const c3 = document.getElementById("cv-canvas-3");
+          const dataUrl = c3.toDataURL("image/jpeg", 0.92);
+          const base64 = dataUrl.split(",")[1];
+          res = await callGeminiParsePhoto(base64, "image/jpeg", geminiKey);
+        } else if (state.cvSyntheticExpected) {
+          res = { ...state.cvSyntheticExpected };
+          valBox.textContent = "Ekstraksi simulasi lokal berhasil (isi Assisten API Key di Pengaturan untuk foto struk nyata).";
+        } else {
+          valBox.innerHTML = `<span style="color:var(--amber);">Assisten API Key belum diisi di Pengaturan. Silakan isi API Key untuk OCR otomatis foto nyata, atau isi nominal hasil baca di atas lalu tekan Simpan.</span>`;
+          showToast("Isi Assisten API Key di Pengaturan untuk membaca foto struk nyata secara otomatis");
+          return;
+        }
+
+        const cleanType = res.type === "income" ? "income" : "expense";
+        const cleanAmount = Math.round(Number(res.amount) || 0);
+        const cleanCat = CATEGORIES.includes(res.category) ? res.category : "Lainnya";
+        const cleanTitle = String(res.title || "Struk Belanja").trim();
+        const cleanDate = res.date || todayISO();
+        const cleanNotes = String(res.notes || "").trim();
+
+        document.getElementById("cv-res-type").value = cleanType;
+        document.getElementById("cv-res-title").value = cleanTitle;
+        document.getElementById("cv-res-amount").value = cleanAmount;
+        document.getElementById("cv-res-cat").value = cleanCat;
+        document.getElementById("cv-res-date").value = cleanDate;
+        document.getElementById("cv-res-notes").value = cleanNotes;
+
+        const errs = validateCvExtractedData(cleanTitle, cleanAmount, cleanDate);
+        if (errs.length) {
+          valBox.innerHTML = `<span style="color:var(--danger);font-weight:700;">Validasi Gagal: ${esc(errs.join(", "))}</span>`;
+          playCvAlarmTone("danger");
+        } else {
+          valBox.innerHTML = `<span style="color:var(--accent);font-weight:700;">Validasi Lolos: ${esc(cleanTitle)} &bull; ${formatRp(cleanAmount)} (${esc(tCategory(cleanCat))})</span>`;
+          if (!checkCvBudgetAlarm(cleanType, cleanAmount)) {
+            playCvAlarmTone("ok");
+          }
+        }
+      } catch (err) {
+        valBox.innerHTML = `<span style="color:var(--danger);">Gagal membaca citra: ${esc(err.message)}</span>`;
+        playCvAlarmTone("danger");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function saveCvResultToFirestore() {
+      if (!state.user) return;
+      const type = document.getElementById("cv-res-type").value;
+      const title = document.getElementById("cv-res-title").value.trim();
+      const amount = Math.round(Number(document.getElementById("cv-res-amount").value) || 0);
+      const category = document.getElementById("cv-res-cat").value || "Lainnya";
+      const date = document.getElementById("cv-res-date").value || todayISO();
+      const notes = document.getElementById("cv-res-notes").value.trim();
+
+      const errs = validateCvExtractedData(title, amount, date);
+      const valBox = document.getElementById("cv-validation-msg");
+      if (errs.length) {
+        valBox.innerHTML = `<span style="color:var(--danger);font-weight:700;">Tidak bisa simpan: ${esc(errs.join(", "))}</span>`;
+        playCvAlarmTone("danger");
+        return;
+      }
+
+      const btn = document.getElementById("btn-cv-save-tx");
+      btn.disabled = true;
+      try {
+        const m = state.cvLastMetrics;
+        const cvMeta = m ? ` [CV Sharpness:${m.sharpness}, Otsu:${m.otsuT}, ${m.elapsedMs}ms]` : "";
+        await fbDb.collection("users").doc(state.user.uid).collection("transactions").add({
+          type,
+          title,
+          amount,
+          category,
+          date,
+          notes: (notes + cvMeta).trim(),
+          source: "web_imagelab",
+          created_at: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        checkCvBudgetAlarm(type, amount);
+        showToast(`Tersimpan ke Dompetin: ${title} (${formatRp(amount)})`);
+        valBox.innerHTML = `<span style="color:var(--accent);font-weight:700;">Berhasil disimpan ke Cloud Firestore &amp; Dashboard diperbarui!</span>`;
+      } catch (err) {
+        showToast("Gagal menyimpan: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function downloadCompositeStagesPNG() {
+      if (!cvInternal.hasImage) return;
+      const c1 = document.getElementById("cv-canvas-1");
+      const tileW = 360;
+      const tileH = Math.round((c1.height / c1.width) * tileW);
+      const pad = 18;
+      const hdrH = 54;
+      const lblH = 26;
+
+      const comp = document.createElement("canvas");
+      comp.width = pad * 4 + tileW * 3;
+      comp.height = hdrH + pad * 3 + (tileH + lblH) * 2;
+      const ctx = comp.getContext("2d");
+
+      ctx.fillStyle = "#f4faf7";
+      ctx.fillRect(0, 0, comp.width, comp.height);
+
+      ctx.fillStyle = "#064e3b";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText("Dompetin — Visualisasi 5 Tahap Pengolahan Citra Struk", pad, 34);
+
+      const m = state.cvLastMetrics || {};
+      const titles = [
+        "1. Citra Asli (RGB)",
+        "2. Grayscale & Contrast Stretching",
+        `3. Noise Filter (${document.getElementById("cv-filter-mode").value})`,
+        `4. Binerisasi (${document.getElementById("cv-thresh-mode").value}, T=${m.otsuT || "-"}) & Morfologi`,
+        `5. Deteksi Tepi Sobel & ROI (${m.roiCoverage || 0}%)`
+      ];
+
+      for (let i = 0; i < 5; i++) {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const x = pad + col * (tileW + pad);
+        const y = hdrH + pad + row * (tileH + lblH + pad);
+        const srcC = document.getElementById(`cv-canvas-${i + 1}`);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(x - 4, y - 4, tileW + 8, tileH + lblH + 8);
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.strokeRect(x - 4, y - 4, tileW + 8, tileH + lblH + 8);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText(titles[i], x + 4, y + 16);
+        if (srcC && srcC.width) {
+          ctx.drawImage(srcC, x, y + lblH, tileW, tileH);
+        }
+      }
+
+      const x6 = pad + 2 * (tileW + pad);
+      const y6 = hdrH + pad + (tileH + lblH + pad);
+      ctx.fillStyle = "#064e3b";
+      ctx.fillRect(x6 - 4, y6 - 4, tileW + 8, tileH + lblH + 8);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText("6. Ringkasan Metrik & Keputusan", x6 + 14, y6 + 32);
+      ctx.font = "14px monospace";
+      const lines = [
+        `Resolusi   : ${m.width || 0} x ${m.height || 0} px`,
+        `Ketajaman  : ${m.sharpness || 0} (Laplacian Var)`,
+        `Otsu T     : ${m.otsuT || 0}`,
+        `Teks (Ink) : ${m.inkRatio || 0}%`,
+        `Waktu      : ${m.elapsedMs || 0} ms`,
+        `Keputusan  : ${m.qualityPass ? "LOLOS" : "TOLAK"}`,
+        `Judul      : ${document.getElementById("cv-res-title").value || "-"}`,
+        `Nominal    : ${formatRp(document.getElementById("cv-res-amount").value || 0)}`
+      ];
+      lines.forEach((ln, idx) => {
+        ctx.fillText(ln, x6 + 14, y6 + 68 + idx * 24);
+      });
+
+      const a = document.createElement("a");
+      a.href = comp.toDataURL("image/png");
+      a.download = `dompetin-lab-citra-5tahap-${todayISO()}.png`;
+      a.click();
+      showToast("Gambar komposit 5 tahap (.png) diunduh!");
+    }
+
+    function cvTestStorageKey() {
+      return state.user ? `dompetin_cv_logs_${state.user.uid}` : "dompetin_cv_logs_guest";
+    }
+
+    function loadCvTestLogsFromStorage() {
+      const raw = safeStorage.get(cvTestStorageKey(), "");
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.cvTestLogs = parsed;
+            return;
+          }
+        } catch {}
+      }
+      state.cvTestLogs = [];
+    }
+
+    function saveCvTestLogsToStorage() {
+      safeStorage.set(cvTestStorageKey(), JSON.stringify(state.cvTestLogs));
+    }
+
+    function addCvTestLogEntry() {
+      const m = state.cvLastMetrics;
+      if (!m) {
+        showToast("Proses minimal 1 citra struk terlebih dahulu sebelum mencatat sampel uji.");
+        return;
+      }
+      const condition = document.getElementById("cv-log-condition").value;
+      const gtVal = Math.round(Number(document.getElementById("cv-log-groundtruth").value) || 0);
+      const sysVal = Math.round(Number(document.getElementById("cv-res-amount").value) || 0);
+      const statusSel = document.getElementById("cv-log-status").value;
+      const note = document.getElementById("cv-log-note").value.trim();
+
+      let passed = false;
+      if (statusSel === "berhasil") passed = true;
+      else if (statusSel === "gagal") passed = false;
+      else {
+        passed = m.qualityPass && (gtVal > 0 ? sysVal === gtVal : sysVal > 0);
+      }
+
+      const id = `S${String(state.cvTestLogs.length + 1).padStart(2, "0")}`;
+      state.cvTestLogs.push({
+        id,
+        condition,
+        sharpness: m.sharpness,
+        otsuT: m.otsuT,
+        elapsedMs: m.elapsedMs,
+        gtVal,
+        sysVal,
+        quality: m.qualityPass ? "LOLOS" : "TOLAK",
+        passed,
+        note: note || (passed ? "Terbaca akurat" : m.qualityReason)
+      });
+
+      document.getElementById("cv-log-note").value = "";
+      saveCvTestLogsToStorage();
+      renderCvTestLogs();
+      showToast(`Sampel ${id} dicatat ke Log Pengujian UAS`);
+    }
+
+    function deleteCvTestLogEntry(idx) {
+      state.cvTestLogs.splice(idx, 1);
+      saveCvTestLogsToStorage();
+      renderCvTestLogs();
+    }
+
+    function clearCvTestLogs() {
+      if (!state.cvTestLogs.length) return;
+      if (!confirm("Hapus seluruh log pengujian sampel?")) return;
+      state.cvTestLogs = [];
+      saveCvTestLogsToStorage();
+      renderCvTestLogs();
+      showToast("Log pengujian dikosongkan");
+    }
+
+    function renderCvTestLogs() {
+      const tbody = document.getElementById("cv-test-tbody");
+      const sumEl = document.getElementById("cv-test-summary");
+      if (!tbody) return;
+
+      const total = state.cvTestLogs.length;
+      const okCount = state.cvTestLogs.filter(x => x.passed).length;
+      const failCount = total - okCount;
+      const accPct = total > 0 ? ((okCount / total) * 100).toFixed(1) : "0.0";
+
+      if (sumEl) {
+        sumEl.textContent = `${total} sampel dicatat (${okCount} berhasil, ${failCount} gagal) • Tingkat Keberhasilan: ${accPct}%`;
+      }
+
+      if (!total) {
+        tbody.innerHTML = `<tr><td colspan="10" class="empty-box">Belum ada sampel pengujian tercatat. Unggah struk uji, proses, lalu klik <strong>+ Catat Sampel</strong>.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.cvTestLogs.map((row, idx) => `
+        <tr>
+          <td class="mono"><strong>${esc(row.id)}</strong></td>
+          <td>${esc(row.condition)}</td>
+          <td class="mono">${row.sharpness}</td>
+          <td class="mono">${row.otsuT}</td>
+          <td class="mono">${row.elapsedMs} ms</td>
+          <td class="mono">${row.gtVal ? formatRp(row.gtVal) : "-"} / <strong>${formatRp(row.sysVal)}</strong></td>
+          <td><span class="cv-status-pill ${row.quality === "LOLOS" ? "pass" : "fail"}">${esc(row.quality)}</span></td>
+          <td><span class="cv-status-pill ${row.passed ? "pass" : "fail"}">${row.passed ? "Berhasil" : "Gagal"}</span></td>
+          <td>${esc(row.note)}</td>
+          <td>
+            <button type="button" class="mini-action del" onclick="deleteCvTestLogEntry(${idx})" title="Hapus">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function exportCvTestLogCSV() {
+      if (!state.cvTestLogs.length) return showToast("Belum ada data sampel uji untuk diekspor");
+      const header = ["ID_Sampel", "Kondisi_Uji", "Skor_Ketajaman", "Otsu_T", "Waktu_ms", "Nominal_Asli", "Nominal_Sistem", "Keputusan_Kualitas", "Status_Uji", "Catatan_Analisis"];
+      const csv = [
+        header.join(","),
+        ...state.cvTestLogs.map(r => [
+          r.id,
+          `"${String(r.condition).replace(/"/g, '""')}"`,
+          r.sharpness,
+          r.otsuT,
+          r.elapsedMs,
+          r.gtVal,
+          r.sysVal,
+          r.quality,
+          r.passed ? "Berhasil" : "Gagal",
+          `"${String(r.note || "").replace(/"/g, '""')}"`
+        ].join(","))
+      ].join("\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `dompetin-log-uji-citra-uas-${todayISO()}.csv`;
+      a.click();
+      showToast("Log pengujian UAS (.csv) diunduh!");
+    }
+
     /* ==================== BOOTSTRAP ==================== */
     initSelectors();
+    initCvLabSelectors();
     applyTheme(false);
     applyLanguageUI();
     renderStarPicker("feed-star-picker", state.feedRating, "setFeedRating");
